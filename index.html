@@ -868,62 +868,40 @@
   .guided-empty p{ color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
 
   /* ============ CELEBRATION ANIMATION ============ */
-  .celebration-overlay{ position:fixed; inset:0; z-index:2000;
-    pointer-events:none; display:flex; flex-direction:column;
-    align-items:center; justify-content:center;
-    background:rgba(20, 15, 5, 0);
-    transition:background 0.3s ease;
-  }
-  .celebration-overlay:not(.hidden){ background:rgba(20, 15, 5, 0.35);
-    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
-  .celebration-check{ width:120px; height:120px; color:var(--stocked);
-    opacity:0; transform:scale(0.4); }
-  .celebration-check circle{ stroke-dasharray:290; stroke-dashoffset:290; }
-  .celebration-check polyline{ stroke-dasharray:80; stroke-dashoffset:80; }
-  .celebration-text{ margin-top:24px; font-family:var(--font-stencil);
-    font-size:32px; font-weight:900; letter-spacing:0.04em; text-transform:uppercase;
-    color:#fff; opacity:0; transform:translateY(12px); }
-  .celebration-burst{ position:absolute; width:200px; height:200px;
-    display:flex; align-items:center; justify-content:center; pointer-events:none; }
-  .celebration-burst .cb{ position:absolute; width:8px; height:8px; border-radius:50%;
-    background:var(--accent); opacity:0; }
-  .celebration-burst .cb1{ background:#DA4E1F; }
-  .celebration-burst .cb2{ background:#F0C742; }
-  .celebration-burst .cb3{ background:#5FDD82; }
-  .celebration-burst .cb4{ background:#4EA8F5; }
-  .celebration-burst .cb5{ background:#DA4E1F; }
-  .celebration-burst .cb6{ background:#F0C742; }
-  .celebration-burst .cb7{ background:#5FDD82; }
-  .celebration-burst .cb8{ background:#4EA8F5; }
-  .celebration-overlay.active .celebration-check{
-    animation:cel-check-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-  .celebration-overlay.active .celebration-check circle{
-    animation:cel-circle-draw 0.55s ease-out 0.05s forwards; }
-  .celebration-overlay.active .celebration-check polyline{
-    animation:cel-check-draw 0.4s ease-out 0.4s forwards; }
-  .celebration-overlay.active .celebration-text{
-    animation:cel-text-in 0.5s ease-out 0.55s forwards; }
-  .celebration-overlay.active .cb{ animation:cel-burst 0.9s ease-out 0.1s forwards; }
-  .celebration-overlay.active .cb1{ --tx:80px;  --ty:-60px; }
-  .celebration-overlay.active .cb2{ --tx:110px; --ty:0px; }
-  .celebration-overlay.active .cb3{ --tx:80px;  --ty:60px; }
-  .celebration-overlay.active .cb4{ --tx:0px;   --ty:100px; }
-  .celebration-overlay.active .cb5{ --tx:-80px; --ty:60px; }
-  .celebration-overlay.active .cb6{ --tx:-110px;--ty:0px; }
-  .celebration-overlay.active .cb7{ --tx:-80px; --ty:-60px; }
-  .celebration-overlay.active .cb8{ --tx:0px;   --ty:-100px; }
-  @keyframes cel-check-pop {
-    0%   { opacity:0; transform:scale(0.4) rotate(-20deg); }
-    60%  { opacity:1; transform:scale(1.15) rotate(4deg); }
-    100% { opacity:1; transform:scale(1) rotate(0deg); }
-  }
-  @keyframes cel-circle-draw { to { stroke-dashoffset:0; } }
-  @keyframes cel-check-draw  { to { stroke-dashoffset:0; } }
-  @keyframes cel-text-in { to { opacity:1; transform:translateY(0); } }
-  @keyframes cel-burst {
-    0% { opacity:1; transform:translate(0, 0) scale(1); }
-    100% { opacity:0; transform:translate(var(--tx, 0), var(--ty, 0)) scale(0.3); }
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* Copy-format bubble (past order Copy button) */
   .copy-format-bubble{ position:fixed; z-index:1200; width:220px;
@@ -2125,7 +2103,6 @@
   .ga-main,
   .ga-sub,
   .guided-empty h3,
-  .celebration-text,
   .cfb-opt .cfb-sub,
   .hist-import-btn,
   .paste-floor-label,
@@ -2198,7 +2175,7 @@
   .guided-item .gi-name{ font-weight:700; letter-spacing:-0.025em; }
   .ga-main{ font-weight:700; letter-spacing:-0.03em; }
   .guided-empty h3{ font-weight:700; letter-spacing:-0.03em; }
-  .celebration-text{ font-weight:700; letter-spacing:-0.03em; }
+  
   .item-name{ font-size:15px; font-weight:600; letter-spacing:-0.015em; }
   @media (min-width:640px){
     .cat-header .name{ font-size:22px; }
@@ -2590,10 +2567,10 @@
   :root[data-theme="dark"] .status-stamp.stamp-over{ color:var(--over); }
   .gap-slot:hover::before, .gap-slot.gap-hover::before,
   .gap-slot.gap-selected::before{ background:var(--over); }
-  .celebration-burst .cb1, .celebration-burst .cb5{ background:var(--accent); }
-  .celebration-burst .cb2, .celebration-burst .cb6{ background:var(--low); }
-  .celebration-burst .cb3, .celebration-burst .cb7{ background:var(--stocked); }
-  .celebration-burst .cb4, .celebration-burst .cb8{ background:var(--over); }
+  
+  
+  
+  
 
   /* square corners the skin missed */
   .btn-claude{ border-radius:var(--radius-sm); font-weight:600; letter-spacing:-0.01em; }
@@ -3276,6 +3253,21 @@
   }
   @media (max-width:640px) and (prefers-reduced-motion: reduce){ .search-row .search-btn{ transition:none !important; } }
 
+
+  /* ============ v5.8: order complete, on the card ============ */
+  #historyBody .history-entry{ position:relative; overflow:hidden; }
+  /* a faint tint laid over the card (text shows through); the check sits above it */
+  #historyBody .history-entry::after{ content:''; position:absolute; inset:0; z-index:3; pointer-events:none;
+    transform-origin:left center; transform:scaleX(0); opacity:0; border-radius:inherit;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--stocked) 16%, transparent), color-mix(in srgb, var(--stocked) 7%, transparent)); }
+  #historyBody .history-entry.hc-done::after{ animation:hc-wash 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes hc-wash{ 0%{ transform:scaleX(0); opacity:1; } 45%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
+  .hc-tick{ position:absolute; z-index:4; width:30px; height:30px; border-radius:999px; pointer-events:none;
+    background:var(--stocked); color:#fff; display:flex; align-items:center; justify-content:center;
+    transform:translate(-50%, -50%); box-shadow:0 4px 12px -4px color-mix(in srgb, var(--stocked) 60%, transparent); }
+  .hc-tick svg{ width:16px; height:16px; }
+  #historyBody .history-entry-head{ position:relative; }
+
 </style>
 </head>
 <body>
@@ -3931,20 +3923,6 @@
   </div>
 </div>
 
-<!-- Celebration overlay (order marked complete) -->
-<div class="celebration-overlay hidden" id="celebrationOverlay" aria-hidden="true">
-  <svg class="celebration-check" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4"/>
-    <polyline points="30,52 45,66 72,38" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-  <div class="celebration-burst">
-    <span class="cb cb1"></span><span class="cb cb2"></span><span class="cb cb3"></span>
-    <span class="cb cb4"></span><span class="cb cb5"></span><span class="cb cb6"></span>
-    <span class="cb cb7"></span><span class="cb cb8"></span>
-  </div>
-  <div class="celebration-text">Order complete</div>
-</div>
-
 <div class="modal-overlay hidden" id="notesOverlay">
   <div class="modal notes-modal">
     <div class="modal-head">
@@ -4325,7 +4303,7 @@ const FLOORS = ["11","20","24","25","26"];
 const STATUSES = ["out","low","ok","over"];
 const STATUS_LABEL = {out:"Out", low:"Low", ok:"Stocked", over:"Over"};
 const STATUS_STAMP_LABEL = {out:"OUT", low:"LOW", ok:"OK", over:"OVER"};
-const VERSION = "5.7";
+const VERSION = "5.8";
 
 let allItems = [];
 let sessionItems = [];
@@ -6587,26 +6565,47 @@ async function guidedFinishAndCelebrate(){
   h.notes = h.notes ? `${logLine}\n${h.notes}` : logLine;
   await storageSet('history-log', historyLog);
   $('#guidedOrderOverlay').classList.add('hidden');
-  playCelebration();
   renderHistoryScreen();
+  setTimeout(() => histCelebrate(_guidedIdx), 220);   // once the sheet has slid away
 }
 
-// ============ CELEBRATION ANIMATION ============
-let _celTimer = null;
-function playCelebration(){
-  const overlay = $('#celebrationOverlay');
-  if(!overlay) return;
-  overlay.classList.remove('active');
-  overlay.classList.remove('hidden');
-  // Force reflow so the removed animation classes reset
-  void overlay.offsetWidth;
-  overlay.classList.add('active');
+// ============ ORDER COMPLETE: ON THE CARD (v5.8) ============
+// Plays on the order's own card, in about 0.65s: a soft green wash sweeps
+// across it and fades, and a small check pops in where the gear sits, then
+// fades to reveal the gear again — while the border eases to green.
+// Transform and opacity only; nothing covers the screen, nothing blurs.
+const HIST_DONE_MS = 680;
+function histCelebrate(idx){
   haptic('success');
-  clearTimeout(_celTimer);
-  _celTimer = setTimeout(() => {
-    overlay.classList.remove('active');
-    setTimeout(() => overlay.classList.add('hidden'), 300);
-  }, 1700);
+  const card = document.querySelector(`.history-entry[data-idx="${idx}"]`);
+  if(!card || typeof card.animate !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  // The wash is drawn on the card's own ::after layer. (An element added inside
+  // the card went into the <details> content area, which a collapsed card
+  // hides — so on collapsed cards the wash never showed.)
+  card.classList.remove('hc-done');
+  void card.offsetWidth;                      // restart if it's played before
+  card.classList.add('hc-done');
+  clearTimeout(card._hcT);
+  card._hcT = setTimeout(() => card.classList.remove('hc-done'), 700);
+  const gear = card.querySelector('[data-hist-gear]');
+  if(gear){
+    const tick = document.createElement('span');
+    tick.className = 'hc-tick';
+    tick.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    gear.parentElement.appendChild(tick);
+    const g = gear.getBoundingClientRect(), host = gear.parentElement.getBoundingClientRect();
+    tick.style.left = (g.left - host.left + g.width / 2) + 'px';
+    tick.style.top = (g.top - host.top + g.height / 2) + 'px';
+    gear.animate([{ opacity:1 }, { opacity:0, offset:0.15 }, { opacity:0, offset:0.75 }, { opacity:1 }], { duration:HIST_DONE_MS });
+    tick.animate([
+      { transform:'translate(-50%, -50%) scale(0.4)', opacity:0 },
+      { transform:'translate(-50%, -50%) scale(1.12)', opacity:1, offset:0.3 },
+      { transform:'translate(-50%, -50%) scale(1)', opacity:1, offset:0.5 },
+      { transform:'translate(-50%, -50%) scale(1)', opacity:1, offset:0.75 },
+      { transform:'translate(-50%, -50%) scale(0.9)', opacity:0 }
+    ], { duration:HIST_DONE_MS, easing:'ease-out' }).onfinish = () => tick.remove();
+  }
 }
 async function deleteHistoryEntry(idx){
   const removed = historyLog[idx];
@@ -8245,12 +8244,14 @@ async function histSetStatus(idx, next){
   if(done){
     const logLine = `[${shortTimestamp()}] Order marked complete`;
     h.notes = h.notes ? `${logLine}\n${h.notes}` : logLine;
-    playCelebration();
   }
   await storageSet('history-log', historyLog);
   const el = document.querySelector(`.history-entry[data-idx="${idx}"]`);
   if(el) el.dataset.status = next;                    // the border eases to its new color
-  if(done) setTimeout(() => renderHistoryScreen(), 100);   // its notes now show the log line
+  if(done){
+    histCelebrate(idx);
+    setTimeout(() => renderHistoryScreen(), HIST_DONE_MS + 40);   // then show the note's new log line
+  }
 }
 function histCopy(idx, kind){
   const h = historyLog[idx];
