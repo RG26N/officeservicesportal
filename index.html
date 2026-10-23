@@ -154,16 +154,10 @@
   @media (min-width:640px){ .home-inner{ padding:80px 0 60px; } }
 
   /* ============ MANIFEST STRIPE (top of home + checklist) ============ */
-  .manifest-stripe{ display:flex; justify-content:space-between; align-items:center;
-    padding:8px 0 10px;
-    border-bottom:1px solid var(--ink);
-    margin-bottom:14px;
-    font-family:var(--font-mono); font-size:9.5px; font-weight:600;
-    letter-spacing:0.16em; text-transform:uppercase;
-    color:var(--muted); gap:12px; flex-wrap:wrap; }
-  .manifest-stripe .ms-left{ color:var(--ink); font-weight:700; }
-  .manifest-stripe .ms-mid{ letter-spacing:0.14em; }
-  .manifest-stripe .ms-right{ text-align:right; }
+  
+  
+  
+  
   .home-manifest-stripe{ max-width:400px; }
 
   .home-eyebrow{ display:inline-flex; align-items:center; gap:10px;
@@ -711,11 +705,9 @@
   .hist-time-stamp{ font-family:var(--font-mono); font-size:10.5px; color:var(--muted);
     letter-spacing:0.05em; margin-left:6px; padding:2px 6px;
     background:var(--paper-alt); border:1px solid var(--rule); border-radius:2px; }
-  .del-btn{ background:transparent; border:1px solid var(--rule-strong); color:var(--muted);
-    font-family:var(--font-mono); font-size:10px; font-weight:700; padding:6px 10px;
-    letter-spacing:0.06em; cursor:pointer; flex-shrink:0; text-transform:uppercase; min-height:32px; }
-  .del-btn:hover{ border-color:var(--danger); color:var(--danger); }
-  .del-btn.confirming{ background:var(--oos-tint); border-color:var(--oos); color:var(--oos); }
+  
+  
+  
 
   /* Toast + Undo */
   .toast{ position:fixed; bottom:78px; left:50%; transform:translateX(-50%);
@@ -1722,8 +1714,11 @@
   @media (max-width:640px){
     /* Nothing should be able to push the page sideways. */
     .topbar-inner, .checklist-main, .home-inner{ max-width:100%; }
-    .search-row, .quickjump-row, .status-row, .cl-header-top,
-    .floor-display, .manifest-stripe{ max-width:100%; }
+    .search-row,
+  .quickjump-row,
+  .status-row,
+  .cl-header-top,
+  .floor-display{ max-width:100%; }
 
     /* Search row: an input plus four icon buttons is tight on a phone. Narrow
        the buttons so the notes/history icons can't be pushed off the right
@@ -1776,7 +1771,10 @@
     .history-entry-actions{ flex-shrink:1; flex-wrap:wrap; gap:6px; width:100%; }
     /* Buttons share the row and wrap to a second line instead of overflowing. */
     .history-entry-actions > *{ flex:1 1 auto; min-width:0; justify-content:center; }
-    .order-status-pill, .guide-btn, .reopen-btn, .copy-btn, .del-btn{
+    .order-status-pill,
+  .guide-btn,
+  .reopen-btn,
+  .copy-btn{
       padding:6px 8px; font-size:9.5px; letter-spacing:0.04em; }
 
     /* Item table: tighter columns so all five fit without clipping.
@@ -1807,323 +1805,212 @@
     .gauge button{ font-size:9px; padding:10px 1px; }
   }
 
-  /* ============================================================
-     RESTOCK LOG  (added v1.6)
-     Only genuinely new components live here. Anything the app
-     already defines — .topbar, .modal, .btn-primary, .del-btn,
-     .history-floor-pill, .hist-time-stamp, .status-stamp, .toast,
-     .theme-toggle, .minimize-fixed, .scroll-top-btn — is inherited,
-     not redeclared. Restock-specific overrides of shared classes are
-     scoped to #restockScreen so the Fresh Direct screens can't shift.
-     ============================================================ */
 
   /* --- fixed chrome, visible only on this screen --- */
-  .rs-fixed-btn{ position:fixed; right:14px; z-index:100;
-    width:32px; height:32px; border-radius:50%; border:1px solid var(--rule-strong);
-    background:var(--surface); color:var(--ink); cursor:pointer; padding:0;
-    display:none; align-items:center; justify-content:center;
-    transition:border-color 0.2s, transform 0.2s; }
-  body.on-restock .rs-fixed-btn{ display:flex; }
-  .rs-fixed-btn:hover{ border-color:var(--ink); }
-  #rsGearBtn{ top:12px; }
-  #rsGearBtn svg{ width:15px; height:15px; }
-  #rsGearBtn:hover{ transform:rotate(15deg); }
-  #rsMinimizeBtn{ top:52px; }
-  #rsMinimizeBtn svg{ width:13px; height:13px; position:absolute; transition:opacity 0.2s; }
-  #rsMinimizeBtn .min-icon{ opacity:1; }
-  #rsMinimizeBtn .max-icon{ opacity:0; }
-  body.rs-header-min #rsMinimizeBtn .min-icon{ opacity:0; }
-  body.rs-header-min #rsMinimizeBtn .max-icon{ opacity:1; }
-  @media (max-width:640px){ #rsGearBtn{ top:10px; right:12px; } #rsMinimizeBtn{ top:50px; right:12px; } }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   body.no-scrolltop .scroll-top-btn,
   body.no-scrolltop .scroll-top-btn.show{ display:none !important; }
 
   /* --- header --- */
-  #restockScreen .topbar{ transition:padding 0.25s ease; }
-  #restockScreen .cl-header-top{ padding-right:56px; }
-  @media (min-width:640px){ #restockScreen .cl-header-top{ padding-right:56px; } }
-  .rs-eyebrow{ font-family:var(--font-mono); font-size:10.5px; color:var(--muted);
-    text-transform:uppercase; letter-spacing:0.14em; font-weight:600; margin-bottom:4px; }
-  .rs-title{ font-family:var(--font-stencil); font-weight:900;
-    font-size:clamp(44px, 12vw, 74px); line-height:0.85; letter-spacing:-0.005em;
-    color:var(--ink); text-transform:uppercase; transition:font-size 0.25s ease; }
-  .rs-title .accent{ color:var(--accent); }
+  
+  
+  
+  
+  
+  
 
-  .rs-legend{ display:flex; gap:14px; flex-wrap:wrap; margin-top:14px; padding-top:12px;
-    border-top:1px dashed var(--rule); font-family:var(--font-mono); font-size:9.5px;
-    letter-spacing:0.08em; text-transform:uppercase; font-weight:600; color:var(--muted);
-    align-items:center; }
-  .rs-legend > span{ display:inline-flex; align-items:center; gap:6px; }
-  .rs-legend i{ width:8px; height:8px; display:inline-block; border-radius:50%; }
-  .rs-legend i.stocked{ background:var(--stocked); }
-  .rs-legend i.low{ background:var(--low); }
-  .rs-legend i.due{ background:var(--oos); }
-  .rs-link-group{ margin-left:auto; display:flex; gap:12px; align-items:center; }
-  .rs-link{ background:none; border:none; cursor:pointer; font-family:var(--font-mono);
-    font-size:9.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
-    color:var(--accent); padding:4px 0; border-bottom:1px solid transparent; }
-  .rs-link:hover{ border-bottom-color:var(--accent); }
-  .open-chip{ color:var(--muted); font-weight:500; letter-spacing:0.1em; }
-  .open-chip.warn{ color:var(--low); font-weight:700; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* collapsed header */
-  #restockScreen .topbar.minimized{ padding-top:14px; padding-bottom:10px; }
-  #restockScreen .topbar.minimized .manifest-stripe{ padding:4px 0 8px; margin-bottom:10px; }
-  #restockScreen .topbar.minimized .cl-header-top{ margin-bottom:0; }
-  #restockScreen .topbar.minimized .rs-head-block{ display:flex; align-items:baseline;
-    gap:9px; flex-wrap:wrap; }
-  #restockScreen .topbar.minimized .rs-eyebrow{ order:2; margin-bottom:0; font-size:9.5px; }
-  #restockScreen .topbar.minimized .rs-eyebrow::before{ content:'· '; }
-  #restockScreen .topbar.minimized .rs-title{ order:1; font-size:clamp(22px, 5.5vw, 30px);
-    line-height:1; letter-spacing:-0.015em; }
-  #restockScreen .topbar.minimized .rs-legend{ margin-top:9px; padding-top:9px; }
-  #restockScreen .topbar.minimized .rs-legend > span:not(.rs-link-group){ display:none; }
-  #restockScreen .topbar.minimized .rs-link-group{ margin-left:0; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* --- main --- */
-  .restock-main{ max-width:720px; margin:0 auto; padding:0 20px 120px; }
-  @media (min-width:640px){ .restock-main{ padding:0 24px 120px; } }
-  .rs-section-head{ display:flex; align-items:baseline; justify-content:space-between;
-    gap:12px; padding:26px 0 14px; }
-  .rs-section-head .name{ font-weight:800; font-size:22px; letter-spacing:-0.02em; margin:0; }
-  .rs-section-head .count{ font-family:var(--font-mono); font-size:10.5px; color:var(--muted);
-    letter-spacing:0.08em; text-transform:uppercase; }
+  
+  
+  
+  
+  
 
   /* --- seal nudge banner --- */
-  .seal-banner{ display:none; align-items:flex-start; gap:12px; margin-top:20px;
-    padding:13px 14px; background:var(--low-tint); border:1px solid var(--low); color:var(--low); }
-  .seal-banner.show{ display:flex; }
-  .seal-banner.imminent{ background:var(--oos-tint); border-color:var(--oos); color:var(--oos); }
-  .seal-banner .rb-icon{ flex-shrink:0; margin-top:1px; }
-  .seal-banner .rb-icon svg{ width:16px; height:16px; }
-  .seal-banner .rb-body{ flex:1; min-width:0; }
-  .seal-banner .rb-title{ display:block; font-family:var(--font-mono); font-size:10px;
-    font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:5px; }
-  .seal-banner .rb-text{ display:block; font-size:12.5px; line-height:1.45; color:var(--ink); }
-  .seal-banner .rb-text strong{ font-family:var(--font-mono); font-weight:700; }
-  .seal-banner .rb-dismiss{ background:none; border:none; color:inherit; cursor:pointer;
-    font-family:var(--font-mono); font-size:11px; font-weight:700; padding:2px 4px;
-    flex-shrink:0; opacity:0.7; line-height:1; }
-  .seal-banner .rb-cta{ display:inline-flex; align-items:center; gap:6px; margin-top:9px;
-    background:var(--ink); color:var(--paper); border:none; cursor:pointer;
-    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.1em;
-    text-transform:uppercase; padding:0 12px; min-height:34px; }
-  .seal-banner .rb-cta:hover{ background:var(--accent); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* --- floor cards --- */
-  .card-stack{ display:flex; flex-direction:column; gap:14px; }
-  @media (min-width:820px){ .card-stack{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } }
-  .rs-card{ background:var(--surface); border:1px solid var(--rule);
-    border-top:3px solid var(--rule-strong);
-    transition:border-color 0.3s ease, box-shadow 0.2s ease; }
-  .rs-card.stocked{ border-top-color:var(--stocked); }
-  .rs-card.low{ border-top-color:var(--low); }
-  .rs-card.due{ border-top-color:var(--oos); }
-  .rs-card.pending{ border-top-style:dashed; }
-  .rs-card:hover{ box-shadow:0 2px 10px rgba(0,0,0,0.06); }
-  :root[data-theme="dark"] .rs-card:hover{ box-shadow:0 2px 10px rgba(0,0,0,0.45); }
+  
+  @media (min-width:820px){  }
+  
+  
+  
+  
+  
+  
+  
 
-  .card-head{ display:flex; align-items:center; gap:10px; padding:14px 16px 12px;
-    border-bottom:1px solid var(--rule); }
-  .card-head .fname{ font-weight:800; font-size:15px; letter-spacing:-0.015em; }
+  
+  
   /* own class — .status-stamp is FD's rotated rubber-stamp effect and cannot
      be shared (it is position:absolute and opacity:0 until .shown) */
-  .rs-status{ margin-left:auto; font-size:12.5px; font-weight:600;
-    color:var(--muted); white-space:nowrap; }
+  
 
-  .card-body{ padding:14px 16px 4px; }
-  .readout{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:7px 0; }
-  .readout + .readout{ border-top:1px dashed var(--rule); }
-  .readout .rlabel{ font-family:var(--font-mono); font-size:9px; color:var(--muted);
-    text-transform:uppercase; letter-spacing:0.16em; font-weight:600; flex-shrink:0; }
-  #restockScreen .hist-time-stamp{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink);
-    letter-spacing:0.04em; padding:3px 7px; background:var(--paper-alt);
-    border:1px solid var(--rule); border-radius:2px; white-space:nowrap; }
-  .elapsed-big{ font-family:var(--font-mono); font-feature-settings:"tnum","zero";
-    font-size:22px; font-weight:700; letter-spacing:-0.01em; line-height:1; color:var(--ink); }
-  .rs-card.stocked .elapsed-big{ color:var(--stocked); }
-  .rs-card.low .elapsed-big{ color:var(--low); }
-  .rs-card.due .elapsed-big{ color:var(--oos); }
-  .rs-card.pending .elapsed-big, .rs-card.before .elapsed-big,
-  .rs-card.offday .elapsed-big, .rs-card.closed .elapsed-big{ color:var(--muted); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
-  .rule-line{ display:flex; align-items:center; gap:8px; padding:8px 16px 0;
-    font-family:var(--font-mono); font-size:9.5px; color:var(--muted);
-    letter-spacing:0.06em; text-transform:uppercase; }
-  .rule-line .custom-tag{ color:var(--accent); font-weight:700; border:1px solid var(--accent);
-    padding:1px 5px; border-radius:2px; letter-spacing:0.08em; }
-  .rule-line .today-count{ margin-left:auto; font-weight:700; letter-spacing:0.08em; }
+  
+  
+  
 
-  .card-actions{ display:flex; gap:8px; padding:14px 16px 16px; }
-  .log-btn{ flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    background:var(--ink); color:var(--paper); border:none; border-radius:0;
-    font-size:13.5px; font-weight:700; padding:0 14px; min-height:48px; cursor:pointer;
-    transition:background 0.2s; }
-  .log-btn:hover{ background:var(--accent); }
-  .log-btn:active{ transform:translateY(1px); }
-  .log-btn svg{ width:14px; height:14px; }
-  .log-btn.spun svg{ animation:rs-spin-once 0.5s cubic-bezier(0.34,1.4,0.64,1); }
+  
+  
+  
+  
+  
+  
   @keyframes rs-spin-once{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
-  .hist-btn{ background:transparent; border:1px solid var(--rule-strong); color:var(--muted);
-    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.08em;
-    text-transform:uppercase; padding:0 12px; min-height:48px; cursor:pointer;
-    display:inline-flex; align-items:center; gap:6px; }
-  .hist-btn:hover{ border-color:var(--ink); color:var(--ink); }
-  .hist-btn svg{ width:11px; height:11px; transition:transform 0.25s ease; }
-  .rs-card.open .hist-btn svg{ transform:rotate(180deg); }
+  
+  
+  
+  
 
-  .card-detail{ display:none; padding:0 16px 16px; border-top:1px dashed var(--rule); }
-  .rs-card.open .card-detail{ display:block; }
-  .week-scope{ display:flex; align-items:center; justify-content:space-between; gap:10px;
-    font-family:var(--font-mono); font-size:9px; color:var(--muted); text-transform:uppercase;
-    letter-spacing:0.14em; font-weight:600; padding:12px 0 6px; }
-  .hist-line{ display:flex; align-items:center; gap:10px; padding:7px 0;
-    border-bottom:1px solid var(--rule); }
-  .hist-line:last-of-type{ border-bottom:none; }
-  .hist-line .hl-when{ font-family:var(--font-mono); font-size:11px; color:var(--ink); letter-spacing:0.03em; }
-  .hist-line .hl-ago{ font-family:var(--font-mono); font-size:10px; color:var(--muted);
-    letter-spacing:0.04em; margin-left:auto; }
-  #restockScreen .del-btn{ font-family:var(--font-mono); font-size:10px; font-weight:700;
-    padding:5px 9px; letter-spacing:0.06em; flex-shrink:0; text-transform:uppercase; min-height:30px; }
-  .earlier-note{ font-family:var(--font-mono); font-size:9.5px; color:var(--muted);
-    letter-spacing:0.05em; padding:9px 0 0; border-top:1px dashed var(--rule); margin-top:8px; }
-  .backdate-row{ display:flex; gap:8px; align-items:stretch; margin-top:12px;
-    padding-top:12px; border-top:1px dashed var(--rule); flex-wrap:wrap; }
-  .backdate-row input{ flex:1; min-width:170px; padding:8px 10px; border:1px solid var(--rule-strong);
-    background:var(--surface); color:var(--ink); font-family:var(--font-mono); font-size:12px;
-    outline:none; border-radius:0; }
-  .backdate-row input:focus{ border-color:var(--accent); }
-  .backdate-btn{ background:transparent; border:1px solid var(--rule-strong); color:var(--ink);
-    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.08em;
-    text-transform:uppercase; padding:8px 12px; cursor:pointer; min-height:36px; }
-  .backdate-btn:hover{ border-color:var(--accent); color:var(--accent); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* --- settings switches --- */
-  .set-row{ display:flex; align-items:flex-start; gap:14px; padding:14px 0;
-    border-bottom:1px solid var(--rule); }
-  .set-row:last-of-type{ border-bottom:none; }
-  .set-row .sr-body{ flex:1; min-width:0; }
-  .set-row .sr-name{ display:block; font-size:13.5px; font-weight:700;
-    letter-spacing:-0.005em; color:var(--ink); margin-bottom:4px; }
-  .set-row .sr-help{ display:block; font-size:12px; color:var(--muted); line-height:1.45; }
+  
+  
+  
+  
+  
   .switch{ position:relative; flex-shrink:0; width:46px; height:28px; margin-top:2px;
     background:var(--paper-alt); border:1px solid var(--rule-strong); cursor:pointer; padding:0;
     transition:background 0.2s ease, border-color 0.2s ease; }
-  .switch .knob{ position:absolute; top:3px; left:3px; width:20px; height:20px;
-    background:var(--rule-strong);
-    transition:transform 0.2s cubic-bezier(0.34,1.4,0.64,1), background 0.2s ease; }
+  
   .switch[aria-checked="true"]{ background:var(--stocked-tint); border-color:var(--stocked); }
-  .switch[aria-checked="true"] .knob{ transform:translateX(18px); background:var(--stocked); }
-  .nudge-block{ display:flex; align-items:center; gap:8px; padding:12px 0 0; flex-wrap:wrap; }
-  .nudge-block .db-label{ font-family:var(--font-mono); font-size:9px; color:var(--muted);
-    text-transform:uppercase; letter-spacing:0.14em; font-weight:700; }
-  .nudge-block select, .nudge-block input{ padding:7px 8px; border:1px solid var(--rule-strong);
-    background:var(--surface); color:var(--ink); font-family:var(--font-mono); font-size:12.5px;
-    outline:none; border-radius:0; }
-  .nudge-block input{ width:58px; text-align:center; }
+  
+  
+  
+  
+  
 
   /* --- rules editor --- */
-  .day-block{ padding:12px; border:1px dashed var(--rule-strong); margin-bottom:14px; }
-  .day-block .db-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .day-block .db-label{ font-family:var(--font-mono); font-size:9px; color:var(--ink);
-    text-transform:uppercase; letter-spacing:0.14em; font-weight:700; }
-  .day-block select{ padding:7px 8px; border:1px solid var(--rule-strong);
-    background:var(--surface); color:var(--ink); font-family:var(--font-mono);
-    font-size:12.5px; outline:none; border-radius:0; }
-  .wd-row{ display:flex; gap:5px; margin-top:10px; padding-top:10px;
-    border-top:1px dashed var(--rule); flex-wrap:wrap; }
-  .wd-btn{ flex:1 1 0; min-width:38px; background:transparent; border:1px solid var(--rule-strong);
-    color:var(--muted); font-family:var(--font-mono); font-size:9.5px; font-weight:700;
-    letter-spacing:0.06em; text-transform:uppercase; padding:7px 2px; cursor:pointer; min-height:34px; }
-  .wd-btn[aria-pressed="true"]{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
-  .default-block{ display:flex; align-items:center; gap:10px; padding:12px;
-    border:1px dashed var(--rule-strong); margin-bottom:14px; flex-wrap:wrap; }
-  .default-block .db-label{ font-family:var(--font-mono); font-size:9px; color:var(--ink);
-    text-transform:uppercase; letter-spacing:0.14em; font-weight:700; }
-  .rule-row{ display:flex; align-items:center; gap:8px; padding:10px 12px;
-    background:var(--paper-alt); border:1px solid var(--rule); margin-bottom:6px; flex-wrap:wrap; }
-  .rule-row .rr-pill{ background:var(--ink); color:var(--paper); font-family:var(--font-mono);
-    font-size:10px; font-weight:700; padding:3px 8px; letter-spacing:0.05em; }
-  .rule-row .rr-field{ display:flex; align-items:center; gap:5px; }
-  .rule-row .rr-field label{ font-family:var(--font-mono); font-size:9px; color:var(--muted);
-    text-transform:uppercase; letter-spacing:0.12em; font-weight:600; }
-  .rule-row input, .default-block input{ width:64px; padding:7px 8px;
-    border:1px solid var(--rule-strong); background:var(--surface); color:var(--ink);
-    font-family:var(--font-mono); font-size:12.5px; outline:none; border-radius:0; text-align:center; }
-  .rule-row input.invalid{ border-color:var(--danger); background:var(--oos-tint); }
-  .rr-unit{ font-family:var(--font-mono); font-size:9.5px; color:var(--muted); letter-spacing:0.08em; }
-  .rule-row .rr-reset{ margin-left:auto; background:none; border:none; color:var(--muted);
-    font-family:var(--font-mono); font-size:9px; font-weight:700; letter-spacing:0.1em;
-    text-transform:uppercase; cursor:pointer; padding:6px 4px; }
-  .rule-row .rr-reset:hover{ color:var(--accent); }
-  .rule-warn{ background:var(--oos-tint); color:var(--oos); border:1px solid var(--oos);
-    padding:10px 12px; font-size:12px; line-height:1.45; margin-top:10px; display:none; }
-  .rule-warn.show{ display:block; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* --- digest --- */
-  .modal.wide{ max-width:640px; }
-  .dg-tabs{ display:flex; border-bottom:1px solid var(--rule); margin-bottom:14px; }
-  .dg-tab{ background:none; border:none; border-bottom:2px solid transparent; cursor:pointer;
-    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em;
-    text-transform:uppercase; color:var(--muted); padding:10px 12px; margin-bottom:-1px; }
-  .dg-tab.active{ color:var(--ink); border-bottom-color:var(--accent); }
-  .dg-pane{ display:none; }
-  .dg-pane.active{ display:block; }
-  .dg-sheet{ background:var(--paper-alt); border:1px solid var(--rule); padding:12px;
-    overflow-x:auto; -webkit-overflow-scrolling:touch; }
-  .dg-sheet pre{ margin:0; font-family:var(--font-mono); font-feature-settings:"tnum","zero";
-    font-size:10.5px; line-height:1.6; color:var(--ink); white-space:pre; }
-  .dg-note-label{ font-family:var(--font-mono); font-size:9px; color:var(--muted);
-    text-transform:uppercase; letter-spacing:0.16em; font-weight:600; padding:16px 0 6px; }
-  .dg-note{ width:100%; min-height:76px; resize:vertical; padding:10px;
-    border:1px solid var(--rule-strong); background:var(--surface); color:var(--ink);
-    font-size:13px; line-height:1.5; outline:none; border-radius:0; }
-  .dg-note:focus{ border-color:var(--accent); }
-  .dg-note-count{ font-family:var(--font-mono); font-size:9px; color:var(--muted);
-    letter-spacing:0.08em; text-align:right; padding-top:4px; }
-  .dg-seal-warn{ display:flex; gap:10px; align-items:flex-start; margin-top:14px;
-    padding:11px 12px; background:var(--low-tint); border:1px solid var(--low); }
-  .dg-seal-warn .sw-text{ font-size:12px; line-height:1.45; color:var(--ink); }
-  .dg-seal-warn strong{ font-family:var(--font-mono); }
-  .dg-arch-row{ display:flex; align-items:center; gap:10px; padding:11px 12px;
-    background:var(--paper-alt); border:1px solid var(--rule); margin-bottom:6px;
-    cursor:pointer; text-align:left; width:100%; font-family:inherit; }
-  .dg-arch-row:hover{ border-color:var(--ink); }
-  .dg-arch-row .ar-seq{ background:var(--ink); color:var(--paper); font-family:var(--font-mono);
-    font-size:10px; font-weight:700; padding:3px 7px; letter-spacing:0.05em; flex-shrink:0; }
-  .dg-arch-row .ar-span{ font-family:var(--font-mono); font-size:11px; color:var(--ink);
-    letter-spacing:0.03em; }
-  .dg-arch-row .ar-meta{ font-family:var(--font-mono); font-size:9.5px; color:var(--muted);
-    letter-spacing:0.06em; margin-left:auto; text-align:right; flex-shrink:0; }
-  .dg-empty{ font-family:var(--font-mono); font-size:11px; color:var(--muted);
-    letter-spacing:0.04em; padding:18px 0; text-align:center; }
-  .dg-back{ background:none; border:none; color:var(--muted); cursor:pointer;
-    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.1em;
-    text-transform:uppercase; padding:6px 0; margin-bottom:8px; }
-  .dg-back:hover{ color:var(--ink); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* --- receipt (keeps its own paper palette in dark mode on purpose) --- */
-  .receipt-modal{ background:transparent; border:none; padding:0; max-width:400px; }
-  .receipt-scroll{ max-height:70vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
-    padding:10px 0 14px; }
-  .receipt{ --rc-paper:#F7F5EF; --rc-ink:#14120E; --rc-faint:#8C877C;
-    position:relative; background:var(--rc-paper); color:var(--rc-ink);
-    padding:22px 18px 26px; margin:0 auto; max-width:340px;
-    box-shadow:0 6px 22px rgba(0,0,0,0.28); }
-  .receipt::before, .receipt::after{ content:''; position:absolute; left:0; right:0; height:9px;
-    background-image:
-      linear-gradient(-45deg, var(--rc-paper) 50%, transparent 50%),
-      linear-gradient(45deg, var(--rc-paper) 50%, transparent 50%);
-    background-size:11px 11px; background-repeat:repeat-x; }
-  .receipt::before{ top:-9px; transform:scaleY(-1); }
-  .receipt::after{ bottom:-9px; }
-  .receipt pre{ margin:0; font-family:var(--font-mono); font-feature-settings:"tnum","zero";
-    font-size:10.5px; line-height:1.62; white-space:pre; color:var(--rc-ink); }
-  .rc-barcode{ height:34px; margin-top:14px; background-repeat:repeat-x; background-size:auto 100%; }
-  .rc-code{ font-family:var(--font-mono); font-size:9px; letter-spacing:0.18em;
-    text-align:center; color:var(--rc-faint); margin-top:6px; }
-  .receipt-actions{ display:flex; gap:8px; padding:14px 4px 0; flex-wrap:wrap; }
-  .receipt-actions .btn-primary{ flex:1 1 150px; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
 
   /* ============================================================================
@@ -2199,49 +2086,102 @@
   /* ---------- 3. DE-CAPS / DE-TRACK ----------
      93 rules used uppercase + 0.08–0.16em tracking. That was the single
      strongest dated signal in the file. Sentence case, normal tracking. */
-  .manifest-stripe, .home-eyebrow, .amazon-embed-title, .meta-row .label, .util-link,
-  .back-link, .cl-header-progress .label, .req-progress .req-label,
-  .floor-display-left > div:first-child, .floor-num, .cl-subtitle,
-  .search-row .search-btn, .quickjump-clear, .titleblock h1, .titleblock .sub,
-  .cat-header .name, .item-last, .session-badge, .stock-note-row label, .gauge button,
-  .modal-head h2, .field label, .floor-btn .fstatus, .menu-divider, .order-table th,
-  .tag, .del-btn, .toast-action, .home-logo .logo-placeholder, .reset-stocks-btn,
-  .total-bubble .label, .total-inline .label, .copy-btn, .guided-eyebrow,
-  .guided-item .gi-action-tag, .guided-item .gi-oos-tag, .guided-item .gi-name,
-  .guided-item .gi-qty-label, .ga-main, .ga-sub, .guided-empty h3, .celebration-text,
-  .cfb-opt .cfb-sub, .hist-import-btn, .paste-floor-label, .reopen-btn, .guide-btn,
-  .hist-sold-badge, .order-status-pill, .hist-notes-label, .hist-notes-edit,
-  .header-total .label, .floor-color-label, .swatch-clear, .back-to-order-btn,
-  .added-item-type, .added-item-actions button, .pdf-btn, .filter-section-title,
-  .inv-row .cat, .inv-row .actions button,
-  .floor-dot-label, .thresh-badge, .thresh-input-wrap label, .thresh-suggest .sub,
-  .rs-eyebrow, .rs-title, .rs-legend, .rs-link, .rs-section-head .count,
-  .seal-banner .rb-title, .seal-banner .rb-cta, .rs-status, .readout .rlabel,
-  .rule-line, .hist-btn, .week-scope, #restockScreen .del-btn, .backdate-btn,
-  .nudge-block .db-label, .day-block .db-label, .wd-btn, .default-block .db-label,
-  .rule-row .rr-field label, .rule-row .rr-reset, .dg-tab, .dg-note-label, .dg-back,
-  .required-badge, .pack-badge, .count-badge, .qj-btn, .quickjump button{
+  .home-eyebrow,
+  .amazon-embed-title,
+  .meta-row .label,
+  .util-link,
+  .back-link,
+  .cl-header-progress .label,
+  .req-progress .req-label,
+  .floor-display-left > div:first-child,
+  .floor-num,
+  .cl-subtitle,
+  .search-row .search-btn,
+  .quickjump-clear,
+  .titleblock h1,
+  .titleblock .sub,
+  .cat-header .name,
+  .item-last,
+  .session-badge,
+  .stock-note-row label,
+  .gauge button,
+  .modal-head h2,
+  .field label,
+  .floor-btn .fstatus,
+  .menu-divider,
+  .order-table th,
+  .tag,
+  .toast-action,
+  .home-logo .logo-placeholder,
+  .reset-stocks-btn,
+  .total-bubble .label,
+  .total-inline .label,
+  .copy-btn,
+  .guided-eyebrow,
+  .guided-item .gi-action-tag,
+  .guided-item .gi-oos-tag,
+  .guided-item .gi-name,
+  .guided-item .gi-qty-label,
+  .ga-main,
+  .ga-sub,
+  .guided-empty h3,
+  .celebration-text,
+  .cfb-opt .cfb-sub,
+  .hist-import-btn,
+  .paste-floor-label,
+  .reopen-btn,
+  .guide-btn,
+  .hist-sold-badge,
+  .order-status-pill,
+  .hist-notes-label,
+  .hist-notes-edit,
+  .header-total .label,
+  .floor-color-label,
+  .swatch-clear,
+  .back-to-order-btn,
+  .added-item-type,
+  .added-item-actions button,
+  .pdf-btn,
+  .filter-section-title,
+  .inv-row .cat,
+  .inv-row .actions button,
+  .floor-dot-label,
+  .thresh-badge,
+  .thresh-input-wrap label,
+  .thresh-suggest .sub,
+  .required-badge,
+  .pack-badge,
+  .count-badge,
+  .qj-btn,
+  .quickjump button{
     text-transform:none;
     letter-spacing:normal;
   }
   /* labels become quiet sans rather than shouty mono */
-  .meta-row, .meta-row .label, .cl-header-progress .label, .req-progress .req-label,
-  .floor-display-left > div:first-child, .cl-subtitle, .home-eyebrow, .field label,
-  .stock-note-row label, .header-total .label, .total-bubble .label, .total-inline .label,
-  .filter-section-title, .guided-eyebrow, .rs-eyebrow, .readout .rlabel, .week-scope,
-  .dg-note-label, .titleblock .sub, .floor-color-label, .thresh-input-wrap label,
-  .day-block .db-label, .default-block .db-label,
-  .nudge-block .db-label, .rule-row .rr-field label{
+  .meta-row,
+  .meta-row .label,
+  .cl-header-progress .label,
+  .req-progress .req-label,
+  .floor-display-left > div:first-child,
+  .cl-subtitle,
+  .home-eyebrow,
+  .field label,
+  .stock-note-row label,
+  .header-total .label,
+  .total-bubble .label,
+  .total-inline .label,
+  .filter-section-title,
+  .guided-eyebrow,
+  .titleblock .sub,
+  .floor-color-label,
+  .thresh-input-wrap label{
     font-family:var(--font-sans);
     font-size:12.5px;
     font-weight:500;
     color:var(--muted);
   }
-  .manifest-stripe{
-    font-family:var(--font-sans); font-size:12px; font-weight:500;
-    color:var(--muted); border-bottom:none;
-  }
-  .manifest-stripe .ms-left{ color:var(--muted); font-weight:500; }
+  
+  
 
   /* ---------- 4. DISPLAY TYPE ---------- */
   .home-title{ letter-spacing:-0.035em; font-weight:700; }
@@ -2250,9 +2190,8 @@
   /* base sets this one with !important, so match it */
   .topbar.minimized .floor-num{ font-size:clamp(24px, 5vw, 30px) !important;
     letter-spacing:-0.03em; }
-  .topbar.minimized .rs-title{ font-size:clamp(22px, 5.5vw, 30px);
-    letter-spacing:-0.03em; }
-  .rs-title{ font-weight:700; font-size:clamp(30px, 8.5vw, 38px); letter-spacing:-0.035em; }
+  
+  
   .titleblock h1{ font-weight:700; letter-spacing:-0.035em; }
   .cat-header .name{ font-weight:700; font-size:20px; letter-spacing:-0.03em; }
   .modal-head h2{ font-weight:700; font-size:17px; letter-spacing:-0.025em; }
@@ -2305,15 +2244,11 @@
   .item-note{ border-left:none; border-radius:var(--radius-sm);
     background:var(--paper-alt); font-style:normal; padding:8px 11px; }
 
-  .rs-card{ border-radius:var(--radius); border-color:var(--rule);
-    border-top-width:1px; box-shadow:var(--shadow-sm); overflow:hidden; }
-  .rs-card.stocked, .rs-card.low, .rs-card.due,
-  .rs-card.pending, .rs-card.before, .rs-card.closed, .rs-card.offday{
-    border-top-color:var(--rule);
-  }
-  .rs-card.pending{ border-top-style:solid; }
-  .rs-card:hover{ border-color:var(--rule-strong); box-shadow:var(--shadow); }
-  .card-detail{ background:var(--paper-alt); border-top:none; }
+  
+  
+  
+  
+  
 
   .modal{ border-radius:var(--radius); border-color:var(--rule);
     background:var(--surface); box-shadow:var(--shadow); }
@@ -2358,14 +2293,19 @@
   }
   .search-row .search-btn{ color:var(--muted); }
   .search-row .search-btn:hover{ color:var(--ink); }
-  .del-btn, #restockScreen .del-btn{ border-radius:var(--radius-xs);
-    border-color:var(--rule-strong); font-weight:600; font-family:var(--font-sans);
-    font-size:11.5px; }
+  
   .reset-stocks-btn{ border-radius:var(--radius-sm); font-family:var(--font-sans);
     font-size:13px; font-weight:500; }
-  .copy-btn, .pdf-btn, .guide-btn, .reopen-btn, .hist-import-btn,
-  .added-item-actions button, .inv-row .actions button, .swatch-clear,
-  .back-to-order-btn, .hist-notes-edit, .backdate-btn{
+  .copy-btn,
+  .pdf-btn,
+  .guide-btn,
+  .reopen-btn,
+  .hist-import-btn,
+  .added-item-actions button,
+  .inv-row .actions button,
+  .swatch-clear,
+  .back-to-order-btn,
+  .hist-notes-edit{
     border-radius:var(--radius-xs); font-family:var(--font-sans);
     font-size:12.5px; font-weight:600;
   }
@@ -2373,18 +2313,24 @@
   .ellipsis-btn:hover{ background:var(--paper-alt); color:var(--ink); }
 
   /* ---------- 9. INPUTS ---------- */
-  .field input, .field select, .field textarea,
-  #searchInput, .stock-note-input, .order-qty-input, .qtywrap input,
-  .backdate-row input, .rule-row input, .default-block input,
-  .day-block select, .nudge-block select, .nudge-block input, .dg-note{
+  .field input,
+  .field select,
+  .field textarea,
+  #searchInput,
+  .stock-note-input,
+  .order-qty-input,
+  .qtywrap input{
     border-radius:var(--radius-sm);
     border-color:var(--rule);
     background:var(--surface);
   }
-  .field input:focus, .field select:focus, .field textarea:focus,
-  #searchInput:focus, .stock-note-input:focus, .order-qty-input:focus,
-  .qtywrap input:focus, .backdate-row input:focus, .rule-row input:focus,
-  .dg-note:focus{ border-color:var(--rule-strong); }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus,
+  #searchInput:focus,
+  .stock-note-input:focus,
+  .order-qty-input:focus,
+  .qtywrap input:focus{ border-color:var(--rule-strong); }
   .search-input-wrap input{ box-shadow:var(--shadow-sm); }
   .stock-note-input{ background:var(--paper-alt); }
   .stock-note-input::placeholder{ font-style:normal; color:var(--faint); }
@@ -2398,10 +2344,10 @@
   .quickjump button.active, .qj-btn.active{
     background:var(--ink); border-color:var(--ink); color:var(--paper); font-weight:600;
   }
-  .history-floor-pill, .rr-pill{ border-radius:var(--radius-xs);
+  .history-floor-pill{ border-radius:var(--radius-xs);
     background:var(--paper-alt); border:1px solid var(--rule); color:var(--ink-2);
     font-weight:600; letter-spacing:normal; }
-  .hist-time-stamp, #restockScreen .hist-time-stamp{ border-radius:var(--radius-xs);
+  .hist-time-stamp{ border-radius:var(--radius-xs);
     border-color:var(--rule); background:var(--paper-alt); }
   .required-badge{ border-radius:var(--radius-xs); font-weight:600; }
   .pack-badge, .session-badge{ border-radius:var(--radius-xs); font-weight:600;
@@ -2455,91 +2401,54 @@
   /* ---------- 12. RESTOCK STATUS → DOT + TEXT ----------
      Tinted fills made the cards busy. A dot plus coloured text reads
      calmer and survives fluorescent light better. */
-  .rs-status{
-    margin-left:auto;
-    font-family:var(--font-sans);
-    font-size:12.5px;
-    font-weight:600;
-    color:var(--muted);
-    background:transparent;
-    border:none;
-    padding:0;
-    white-space:nowrap;
-  }
-  .rs-status::before{
-    content:'';
-    display:inline-block;
-    width:7px; height:7px;
-    border-radius:999px;
-    background:var(--rule-strong);
-    margin-right:6px;
-    vertical-align:1px;
-  }
-  .rs-card.stocked .rs-status{ color:var(--stocked); }
-  .rs-card.stocked .rs-status::before{ background:var(--stocked); }
-  .rs-card.low .rs-status{ color:var(--low); }
-  .rs-card.low .rs-status::before{ background:var(--low); }
-  .rs-card.due .rs-status{ color:var(--oos); }
-  .rs-card.due .rs-status::before{ background:var(--oos); }
-  .rs-card.pending .rs-status{ color:var(--muted); }
-  .rs-card.pending .rs-status::before{
-    background:transparent; box-shadow:inset 0 0 0 1.5px var(--faint);
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   /* the elapsed figure is the loudest thing on the card */
-  .elapsed-big{ font-size:26px; font-weight:600; }
-  .rs-card.pending .elapsed-big, .rs-card.before .elapsed-big,
-  .rs-card.closed .elapsed-big, .rs-card.offday .elapsed-big{ color:var(--faint); }
-  .rule-line{ font-family:var(--font-sans); font-size:12px; color:var(--faint); }
-  .rule-line .custom-tag{ border:none; padding:0; color:var(--accent); font-weight:600; }
-  .rule-line .today-count{ font-weight:500; color:var(--muted); }
-  .log-btn{ border-radius:var(--radius-sm); font-size:14px; font-weight:600; }
-  .hist-btn{ border-radius:var(--radius-sm); font-family:var(--font-sans);
-    font-size:12.5px; font-weight:600; background:var(--paper-alt);
-    border-color:var(--rule); }
-  .seal-banner{ border:none; border-radius:var(--radius);
-    background:var(--low-tint);
-    background:color-mix(in srgb, var(--low) 11%, var(--surface)); color:var(--low); }
-  .seal-banner.imminent{ background:var(--oos-tint);
-    background:color-mix(in srgb, var(--oos) 11%, var(--surface)); color:var(--oos); }
-  .seal-banner .rb-title{ font-family:var(--font-sans); font-size:13.5px; font-weight:600; }
-  .seal-banner .rb-cta{ border-radius:999px; font-family:var(--font-sans);
-    font-size:12.5px; font-weight:600; }
-  .rs-link{ background:var(--surface); border:1px solid var(--rule);
-    border-radius:999px; padding:6px 13px; font-family:var(--font-sans);
-    font-size:12.5px; font-weight:600; color:var(--ink); box-shadow:var(--shadow-sm); }
-  .rs-link:hover{ border-color:var(--rule-strong); }
-  .rs-legend{ border-top:none; font-family:var(--font-sans); font-size:12px;
-    font-weight:500; }
-  .rs-section-head .name{ font-size:19px; font-weight:700; letter-spacing:-0.025em; }
-  .rs-section-head .count{ font-family:var(--font-sans); font-size:12.5px;
-    font-weight:500; }
-  .dg-tab{ font-family:var(--font-sans); font-size:13px; font-weight:600; }
-  .dg-sheet{ border-radius:var(--radius); border-color:var(--rule);
-    background:var(--paper-alt); }
-  .dg-arch-row{ border-radius:var(--radius-sm); border-color:var(--rule); }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .switch{ border-radius:999px; border-color:var(--rule-strong); }
-  .switch .knob{ border-radius:999px; }
+  
   .switch[aria-checked="true"]{ background:var(--stocked); border-color:var(--stocked); }
-  .switch[aria-checked="true"] .knob{ background:#fff; }
-  .wd-btn{ border-radius:var(--radius-xs); font-family:var(--font-sans);
-    font-size:12px; font-weight:600; }
-  .day-block, .default-block, .rule-row{ border-radius:var(--radius-sm); }
-  .rule-warn{ border:none; border-radius:var(--radius-sm);
-    background:var(--oos-tint);
-    background:color-mix(in srgb, var(--oos) 11%, var(--surface)); }
-  .dg-seal-warn{ border:none; border-radius:var(--radius-sm);
-    background:var(--low-tint);
-    background:color-mix(in srgb, var(--low) 11%, var(--surface)); }
+  
+  
+  
+  
+  
 
   /* ---------- 13. TOAST / MISC CHROME ---------- */
   .toast{ border-radius:999px; font-family:var(--font-sans); font-size:13px;
     font-weight:500; letter-spacing:-0.01em; box-shadow:var(--shadow); }
   .toast-action{ font-family:var(--font-sans); font-weight:600; }
-  .theme-toggle, .minimize-fixed, .rs-fixed-btn, .scroll-top-btn{
+  .theme-toggle, .minimize-fixed, .scroll-top-btn{
     border-color:var(--rule); background:var(--surface); box-shadow:var(--shadow-sm);
     color:var(--muted);
   }
-  .theme-toggle:hover, .minimize-fixed:hover, .rs-fixed-btn:hover,
+  .theme-toggle:hover, .minimize-fixed:hover,
   .scroll-top-btn:hover{ color:var(--ink); border-color:var(--rule-strong); }
   .version-stamp{ font-family:var(--font-sans); font-size:11px; letter-spacing:normal; }
   .home-meta{ border-top-color:var(--rule); }
@@ -2566,7 +2475,7 @@
     animation-duration:var(--dur-3);
     animation-timing-function:var(--ease-out);
   }
-  .btn-primary-home, .btn-link-row, .item-row, .rs-card, .floor-btn,
+  .btn-primary-home, .btn-link-row, .item-row, .floor-btn,
   .quickjump button, .gauge button, .search-row .search-btn{
     transition-duration:var(--dur-1) !important;
     transition-timing-function:var(--ease-out) !important;
@@ -2587,21 +2496,41 @@
       -webkit-touch-callout:none;
     }
     /* editable fields keep selection AND the iOS copy/paste callout */
-    input, textarea, select, [contenteditable="true"],
-    pre, .dg-sheet, .dg-sheet pre, .receipt, .receipt pre{
+    input,
+  textarea,
+  select,
+  [contenteditable="true"],
+  pre{
       -webkit-user-select:text;
       -moz-user-select:text;
       user-select:text;
       -webkit-touch-callout:default;
     }
     /* long-press targets: never selectable, never show a callout */
-    .item-row, .task-card, .cl-header-progress, .rs-card, .floor-card,
-    .gauge, .gauge button, .log-btn, .hist-btn, .quickjump button,
-    .filter-chip, .view-toggle-btn, .task-state-btn, .task-priority,
-    .qty-btn, .floor-btn, .btn-primary, .btn-secondary, .btn-danger,
-    .settings-item, .menu-item, .rs-link, .switch, .wd-btn, .dg-tab,
-    .dg-arch-row, .del-btn, .ellipsis-btn, .back-link, .cat-header,
-    .state-header, .home-logo img{
+    .item-row,
+  .task-card,
+  .cl-header-progress,
+  .floor-card,
+  .gauge,
+  .gauge button,
+  .quickjump button,
+  .filter-chip,
+  .view-toggle-btn,
+  .task-state-btn,
+  .task-priority,
+  .qty-btn,
+  .floor-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .settings-item,
+  .menu-item,
+  .switch,
+  .ellipsis-btn,
+  .back-link,
+  .cat-header,
+  .state-header,
+  .home-logo img{
       -webkit-user-select:none;
       user-select:none;
       -webkit-touch-callout:none;
@@ -2849,17 +2778,15 @@
      rendered on arrival cascades in — later re-renders (logging a restock,
      changing a status) don't replay it. */
   @keyframes os-rise{ from{ opacity:0; transform:translate3d(0,14px,0); } to{ opacity:1; transform:none; } }
-  .os-entering .rs-card,
-  .os-entering .history-entry,
-  .os-entering .seal-banner{
+    .os-entering .history-entry{
     animation:os-rise var(--dur-3) var(--ease-out) backwards;
   }
-  .os-entering :is(.rs-card, .history-entry, .checklist-main .category):nth-child(2){ animation-delay:calc(var(--stagger) * 1); }
-  .os-entering :is(.rs-card, .history-entry, .checklist-main .category):nth-child(3){ animation-delay:calc(var(--stagger) * 2); }
-  .os-entering :is(.rs-card, .history-entry, .checklist-main .category):nth-child(4){ animation-delay:calc(var(--stagger) * 3); }
-  .os-entering :is(.rs-card, .history-entry, .checklist-main .category):nth-child(5){ animation-delay:calc(var(--stagger) * 4); }
-  .os-entering :is(.rs-card, .history-entry, .checklist-main .category):nth-child(6){ animation-delay:calc(var(--stagger) * 5); }
-  .os-entering :is(.rs-card, .history-entry, .checklist-main .category):nth-child(n+7){ animation-delay:calc(var(--stagger) * 6); }
+  .os-entering :is(.history-entry, .checklist-main .category):nth-child(2){ animation-delay:calc(var(--stagger) * 1); }
+  .os-entering :is(.history-entry, .checklist-main .category):nth-child(3){ animation-delay:calc(var(--stagger) * 2); }
+  .os-entering :is(.history-entry, .checklist-main .category):nth-child(4){ animation-delay:calc(var(--stagger) * 3); }
+  .os-entering :is(.history-entry, .checklist-main .category):nth-child(5){ animation-delay:calc(var(--stagger) * 4); }
+  .os-entering :is(.history-entry, .checklist-main .category):nth-child(6){ animation-delay:calc(var(--stagger) * 5); }
+  .os-entering :is(.history-entry, .checklist-main .category):nth-child(n+7){ animation-delay:calc(var(--stagger) * 6); }
 
   /* ---------- sheets & overlays: real enter AND exit ----------
      Overlays used display:none, which can't animate, so every sheet
@@ -2929,18 +2856,21 @@
      animation each time they open. */
   @keyframes os-reveal{ from{ opacity:0; transform:translate3d(0,-6px,0); } to{ opacity:1; transform:none; } }
   .category:not(.collapsed) > .items,
-  .rs-card.open .card-detail,
   details.history-entry[open] > :not(summary){
     animation:os-reveal var(--dur-3) var(--ease-out) backwards;
   }
-  .cat-chevron, .chevron, .hist-btn svg{ transition:transform var(--dur-3) var(--ease-out); }
+  .cat-chevron,
+  .chevron{ transition:transform var(--dur-3) var(--ease-out); }
 
   /* ---------- unified press feedback ----------
      Press scaling is done in JS on the CSS `scale` property, which stacks
      with an element's own transform rather than replacing it. These older
      :active transforms would double up with it, so they hand over. */
-  .btn-primary-home:active, .btn-link-row:active, .btn-claude:active,
-  .order-btn-header:active, .log-btn:active, .qs-opt:active{ transform:none; }
+  .btn-primary-home:active,
+  .btn-link-row:active,
+  .btn-claude:active,
+  .order-btn-header:active,
+  .qs-opt:active{ transform:none; }
 
   /* theme switch crossfades the whole app (Safari 18+ / iOS 18+) */
   ::view-transition-old(root),
@@ -2951,10 +2881,11 @@
 
   /* ---------- reduced motion: keep fades, drop travel ---------- */
   @media (prefers-reduced-motion: reduce){
-    body[data-nav] .screen.active, body[data-nav] #homeScreen.active,
-    .os-entering .rs-card, .os-entering .history-entry, .os-entering .seal-banner,
-    .category:not(.collapsed) > .items, .rs-card.open .card-detail,
-    details.history-entry[open] > :not(summary){ animation:none !important; }
+    body[data-nav] .screen.active,
+  body[data-nav] #homeScreen.active,
+  .os-entering .history-entry,
+  .category:not(.collapsed) > .items,
+  details.history-entry[open] > :not(summary){ animation:none !important; }
     .modal-overlay .modal, .modal-overlay.hidden .modal, .modal-overlay.hiding .modal,
     .amazon-embed-overlay.hidden{ transform:none !important; }
     /* the toast centres itself with transform, so keep that part */
@@ -3092,14 +3023,14 @@
      sit at z-index 100, above every sheet at 50 — so they floated on top
      of the checkout and every other sheet. Fade them out while any sheet,
      the Amazon log, or the quick switcher is open. */
-  .minimize-fixed, .rs-fixed-btn, .theme-toggle{
+  .minimize-fixed, .theme-toggle{
     transition:opacity var(--dur-2) var(--ease-out), visibility 0s linear 0s,
                border-color 0.2s, transform 0.2s, color var(--dur-1);
   }
-  body:has(.modal-overlay:not(.hidden)) :is(.minimize-fixed, .rs-fixed-btn, .theme-toggle),
-  body:has(.amazon-embed-overlay:not(.hidden)) :is(.minimize-fixed, .rs-fixed-btn, .theme-toggle),
-  body:has(.qs-overlay.show) :is(.minimize-fixed, .rs-fixed-btn, .theme-toggle),
-  body.sheet-handoff :is(.minimize-fixed, .rs-fixed-btn, .theme-toggle){
+  body:has(.modal-overlay:not(.hidden)) :is(.minimize-fixed, .theme-toggle),
+  body:has(.amazon-embed-overlay:not(.hidden)) :is(.minimize-fixed, .theme-toggle),
+  body:has(.qs-overlay.show) :is(.minimize-fixed, .theme-toggle),
+  body.sheet-handoff :is(.minimize-fixed, .theme-toggle){
     opacity:0; visibility:hidden; pointer-events:none;
     transition:opacity var(--dur-2) var(--ease-in), visibility 0s linear var(--dur-2);
   }
@@ -3325,6 +3256,26 @@
   .floor-dots-reset{ width:26px; height:26px; font-size:11.5px; border-radius:7px; position:relative; }
   .floor-dots-reset::after{ content:''; position:absolute; inset:-9px; }
 
+
+  /* ============ v5.7: stock check search row ============ */
+  /* the field may shrink (it wouldn't, so the last buttons were cut off on small phones) */
+  .search-input-wrap{ min-width:0; }
+  #searchInput{ min-width:0; width:100%; }
+  /* the cart: the order list, with its count as a badge */
+  .search-row .search-btn.search-cart{ color:var(--ink); }
+  .cart-badge{ position:absolute; top:4px; right:2px; min-width:17px; height:17px; padding:0 4px; box-sizing:border-box;
+    border-radius:999px; background:var(--accent); color:#fff; font-family:var(--font-sans); font-size:10.5px; font-weight:700;
+    line-height:17px; text-align:center; pointer-events:none; font-variant-numeric:tabular-nums;
+    transition:transform var(--dur-2) var(--ease-spring), opacity var(--dur-1) var(--ease-out); }
+  .cart-badge.zero{ transform:scale(0.3); opacity:0; }
+  /* phones: slightly roomier buttons, and the field widens while typing */
+  @media (max-width:640px){
+    .search-row .search-btn{ width:38px; padding:0; max-width:38px; overflow:hidden;
+      transition:max-width 0.32s var(--ease-out), opacity 0.2s var(--ease-out), border-left-width 0.32s var(--ease-out) !important; }
+    .search-row.typing .search-btn{ max-width:0; opacity:0; border-left-width:0; pointer-events:none; }
+  }
+  @media (max-width:640px) and (prefers-reduced-motion: reduce){ .search-row .search-btn{ transition:none !important; } }
+
 </style>
 </head>
 <body>
@@ -3369,12 +3320,6 @@
         <path d="M12 13v7"/>
       </svg>
     </button>
-    <button class="qs-opt" data-qs="restock" role="radio" aria-checked="false" title="Restock Log">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="23 4 23 10 17 10"/>
-        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-      </svg>
-    </button>
   </div>
 </div>
 
@@ -3416,10 +3361,6 @@
       </div>
       <button class="btn-primary-home" id="amazonLogBtn" style="margin-top:16px;">
         <span>Amazon Log</span>
-        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </button>
-      <button class="btn-primary-home" id="restockLogBtn" style="margin-top:12px;">
-        <span>Restock Log</span>
         <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
     </div>
@@ -3492,7 +3433,7 @@
 
         <div class="search-row">
           <div class="search-input-wrap">
-            <input id="searchInput" type="text" placeholder="Search items…" autocomplete="off">
+            <input id="searchInput" type="text" placeholder="Search…" autocomplete="off" enterkeyhint="search">
             <button class="search-clear-btn" id="searchClearBtn" type="button" tabindex="-1" title="Clear search" style="display:none;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
             </button>
@@ -3510,6 +3451,8 @@
           <button class="search-btn" id="historyBtnTop" title="Past order lists">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </button>
+          <button class="search-btn search-cart" id="orderFab" title="Order list" aria-label="Order list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12.1a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.6-1.3L21 7.5H6"/></svg><span class="cart-badge zero" id="flaggedCount">0</span>
+          </button>
         </div>
         <div class="quickjump-wrap">
           <div class="quickjump-row">
@@ -3521,11 +3464,6 @@
           </div>
           <div class="quickjump-track" id="quickJumpTrack"><div class="quickjump-thumb" id="quickJumpThumb"></div></div>
         </div>
-        <button class="order-btn-header" id="orderFab">
-          <span>Order list</span>
-          <span class="badge" id="flaggedCount">0</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
       </div>
     </div>
   </div>
@@ -3896,230 +3834,6 @@
 </div>
 
 
-<!-- ============ RESTOCK LOG (added v1.6) ============ -->
-<button class="rs-fixed-btn" id="rsGearBtn" title="Restock settings" aria-label="Restock settings">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-</button>
-<button class="rs-fixed-btn" id="rsMinimizeBtn" title="Collapse header" aria-label="Toggle header">
-  <svg class="min-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-  <svg class="max-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-</button>
-
-<div class="screen" id="restockScreen">
-  <div class="topbar" id="rsTopbar">
-    <div class="topbar-inner">
-      <div class="manifest-stripe">
-        <span class="ms-left">Restock</span>
-        <span class="ms-mid">Log · <span id="rsMsWindow">8:00–17:00</span></span>
-        <span class="ms-right"><span id="rsMsDigest">No digest yet</span> · <span class="open-chip" id="rsMsOpen">—</span></span>
-      </div>
-
-      <div class="cl-header-top">
-        <button class="back-link" id="rsBackHomeBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          Home
-        </button>
-      </div>
-
-      <div class="rs-head-block">
-        <div class="rs-eyebrow">Floor Restock</div>
-        <div class="rs-title">Restock <span class="accent">Log.</span></div>
-      </div>
-
-      <div class="rs-legend">
-        <span><i class="stocked"></i>Stocked</span>
-        <span><i class="low"></i>Running low</span>
-        <span><i class="due"></i>Due</span>
-        <span class="rs-link-group">
-          <button class="rs-link" id="rsOpenDigestBtn">Digest</button>
-          <button class="rs-link" id="rsOpenRulesBtn">Rules</button>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <main class="restock-main">
-    <div class="seal-banner" id="rsSealBanner">
-      <span class="rb-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-      </span>
-      <span class="rb-body">
-        <span class="rb-title" id="rsRbTitle">Digest due</span>
-        <span class="rb-text" id="rsRbText"></span>
-        <button class="rb-cta" id="rsRbCta">Review &amp; seal</button>
-      </span>
-      <button class="rb-dismiss" id="rsRbDismiss" aria-label="Dismiss">✕</button>
-    </div>
-
-    <div class="rs-section-head">
-      <h2 class="name">Floors</h2>
-      <span class="count" id="rsSortNote">Longest elapsed first</span>
-    </div>
-    <div class="card-stack" id="rsCardStack"></div>
-  </main>
-</div>
-
-<!-- Restock: page settings -->
-<div class="modal-overlay hidden" id="rsSettingsOverlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h2>Restock log settings</h2>
-      <button class="modal-close" data-close="rsSettingsOverlay">✕</button>
-    </div>
-
-    <div class="set-row">
-      <span class="sr-body">
-        <span class="sr-name">Sort floors by status</span>
-        <span class="sr-help">Floors not yet restocked today rise to the top, then longest elapsed. Turn off to keep a fixed 11 → 26 order so cards never move under your thumb.</span>
-      </span>
-      <button class="switch" id="rsAutoSortSwitch" role="switch" aria-checked="true" aria-label="Sort floors by status"><span class="knob"></span></button>
-    </div>
-
-    <div class="set-row">
-      <span class="sr-body">
-        <span class="sr-name">Collapse header on open</span>
-        <span class="sr-help">Start with the title folded to a single line. The arrow button at the top right folds and unfolds it any time.</span>
-      </span>
-      <button class="switch" id="rsCollapseSwitch" role="switch" aria-checked="false" aria-label="Collapse header on open"><span class="knob"></span></button>
-    </div>
-
-    <div class="set-row">
-      <span class="sr-body">
-        <span class="sr-name">Scroll-to-top button</span>
-        <span class="sr-help">The round arrow at the bottom right. This hides it everywhere in the app, not just here.</span>
-      </span>
-      <button class="switch" id="rsScrollTopSwitch" role="switch" aria-checked="true" aria-label="Scroll-to-top button"><span class="knob"></span></button>
-    </div>
-
-    <div class="set-row">
-      <span class="sr-body">
-        <span class="sr-name">Digest reminder</span>
-        <span class="sr-help">When the unsealed-period banner starts appearing. It only reminds — sealing is always by hand.</span>
-        <span class="nudge-block">
-          <span class="db-label">Day</span>
-          <select id="rsNudgeDaySel">
-            <option value="0">Sunday</option><option value="1">Monday</option>
-            <option value="2">Tuesday</option><option value="3">Wednesday</option>
-            <option value="4">Thursday</option><option value="5">Friday</option>
-            <option value="6">Saturday</option>
-          </select>
-          <span class="db-label">From</span>
-          <input type="number" min="0" max="23" step="1" id="rsNudgeHourInp">
-          <span class="rr-unit">:00</span>
-        </span>
-      </span>
-      <span style="width:46px;flex-shrink:0;"></span>
-    </div>
-
-    <div class="modal-actions">
-      <button class="btn-primary" data-close="rsSettingsOverlay">Done</button>
-      <button class="btn-secondary" id="rsSettingsDigestBtn">Digest</button>
-      <button class="btn-secondary" id="rsSettingsRulesBtn">Restock rules</button>
-    </div>
-  </div>
-</div>
-
-<!-- Restock: rules -->
-<div class="modal-overlay hidden" id="rsRulesOverlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h2>Restock rules</h2>
-      <button class="modal-close" data-close="rsRulesOverlay">✕</button>
-    </div>
-    <p class="help">Timers run only inside the day window and reset each morning — nothing carries into the next day. Log history is only cleared when you seal a digest.</p>
-
-    <div class="day-block">
-      <div class="db-row">
-        <span class="db-label">Day</span>
-        <select id="rsDayStartSel"></select>
-        <span class="db-label">to</span>
-        <select id="rsDayEndSel"></select>
-      </div>
-      <div class="wd-row" id="rsWdRow"></div>
-    </div>
-
-    <div class="default-block">
-      <span class="db-label">Default</span>
-      <div class="rr-field"><label>Low</label><input type="number" min="1" step="1" id="rsDefLow"><span class="rr-unit">min</span></div>
-      <div class="rr-field"><label>Due</label><input type="number" min="2" step="1" id="rsDefDue"><span class="rr-unit">min</span></div>
-    </div>
-
-    <div id="rsRuleRows"></div>
-    <div class="rule-warn" id="rsRuleWarn"></div>
-
-    <div class="modal-actions">
-      <button class="btn-primary" id="rsRulesSaveBtn">Save rules</button>
-      <button class="btn-secondary" data-close="rsRulesOverlay">Cancel</button>
-      <button class="btn-secondary" id="rsRulesResetBtn">Reset all</button>
-    </div>
-  </div>
-</div>
-
-<!-- Restock: digest -->
-<div class="modal-overlay hidden" id="rsDigestOverlay">
-  <div class="modal wide">
-    <div class="modal-head">
-      <h2>Restock digest</h2>
-      <button class="modal-close" data-close="rsDigestOverlay">✕</button>
-    </div>
-
-    <div class="dg-tabs">
-      <button class="dg-tab active" data-rspane="rsPaneCurrent">Current</button>
-      <button class="dg-tab" data-rspane="rsPaneArchive">Archive <span id="rsArchCount"></span></button>
-    </div>
-
-    <div class="dg-pane active" id="rsPaneCurrent">
-      <div class="dg-sheet"><pre id="rsPreview"></pre></div>
-      <div class="dg-note-label">Note for this period</div>
-      <textarea class="dg-note" id="rsNote" maxlength="600" placeholder="Anything that explains the numbers — outages, deliveries missed, unusual traffic."></textarea>
-      <div class="dg-note-count" id="rsNoteCount">0 / 600</div>
-      <div class="dg-seal-warn">
-        <span class="rb-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;color:var(--low);"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </span>
-        <span class="sw-text" id="rsSealWarn"></span>
-      </div>
-      <div class="modal-actions">
-        <button class="btn-primary" id="rsSealBtn">Seal digest</button>
-        <button class="btn-secondary" id="rsCopyBtn">Copy</button>
-        <button class="btn-secondary" data-close="rsDigestOverlay">Cancel</button>
-      </div>
-    </div>
-
-    <div class="dg-pane" id="rsPaneArchive">
-      <div id="rsArchList"></div>
-      <div id="rsArchDetail" style="display:none;">
-        <button class="dg-back" id="rsArchBack">‹ All digests</button>
-        <div class="dg-sheet"><pre id="rsArchPre"></pre></div>
-        <div class="modal-actions">
-          <button class="btn-secondary" id="rsArchReceiptBtn">Receipt</button>
-          <button class="btn-secondary" id="rsArchCopyBtn">Copy</button>
-          <button class="btn-danger" id="rsUnsealBtn" style="display:none;">Unseal</button>
-        </div>
-        <p class="help" id="rsUnsealHelp" style="margin-top:10px;"></p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Restock: sealed receipt -->
-<div class="modal-overlay hidden" id="rsReceiptOverlay">
-  <div class="modal receipt-modal">
-    <div class="receipt-scroll">
-      <div class="receipt">
-        <pre id="rsReceiptPre"></pre>
-        <div class="rc-barcode" id="rsBarcode"></div>
-        <div class="rc-code" id="rsRcCode"></div>
-      </div>
-    </div>
-    <div class="receipt-actions">
-      <button class="btn-primary" id="rsSaveFileBtn">Save to Files</button>
-      <button class="btn-secondary" id="rsRcCopyBtn">Copy</button>
-      <button class="btn-secondary" data-close="rsReceiptOverlay">Done</button>
-    </div>
-  </div>
-</div>
-
 <div class="modal-overlay hidden" id="genericConfirmOverlay">
   <div class="modal">
     <div class="modal-head"><h2 id="genericConfirmTitle">Confirm</h2><button class="modal-close" data-close="genericConfirmOverlay">✕</button></div>
@@ -4320,6 +4034,7 @@
         Hides the sun/moon button, which appears on the home page only. Your current theme stays as-is.
       </p>
       <label class="filter-check"><input type="checkbox" id="prefHideVersionStamp"><span>Hide the version number</span></label>
+      <label class="filter-check"><input type="checkbox" id="prefHideScrollTop"><span>Hide the scroll-to-top button</span></label>
       <p style="font-size:11px; color:var(--muted); margin:6px 0 0; line-height:1.5;">
         Hides the small version tag in the bottom-left corner, visible on every screen.
       </p>
@@ -4610,7 +4325,7 @@ const FLOORS = ["11","20","24","25","26"];
 const STATUSES = ["out","low","ok","over"];
 const STATUS_LABEL = {out:"Out", low:"Low", ok:"Stocked", over:"Over"};
 const STATUS_STAMP_LABEL = {out:"OUT", low:"LOW", ok:"OK", over:"OVER"};
-const VERSION = "5.6";
+const VERSION = "5.7";
 
 let allItems = [];
 let sessionItems = [];
@@ -4648,6 +4363,7 @@ let prefSuggestedQty = true;
 let prefAutoFlagRecurringOOS = true;
 let prefHideThemeToggle = false;
 let prefHideVersionStamp = false;
+let prefHideScrollTop = false;      // lived in the Restock log's settings until v5.7
 let accentColor = null; // null = use CSS default
 const DEFAULT_ACCENT = '#DA4E1F';
 const DEFAULT_ACCENT_DARK = '#FF7847';
@@ -5481,6 +5197,7 @@ function buildOrderRows(){
 function renderFab(){
   const n = flaggedList().length;
   $('#flaggedCount').textContent = n;
+  $('#flaggedCount').classList.toggle('zero', n === 0);
   updateTotalBubble();
   updateResetStocksVis();
 }
@@ -7745,6 +7462,7 @@ function openPreferencesModal(){
   $('#prefAutoFlagRecurringOOS').checked = prefAutoFlagRecurringOOS;
   $('#prefHideThemeToggle').checked = prefHideThemeToggle;
   $('#prefHideVersionStamp').checked = prefHideVersionStamp;
+  $('#prefHideScrollTop').checked = prefHideScrollTop;
   $('#settingsOverlay').classList.add('hidden');
   $('#preferencesOverlay').classList.remove('hidden');
 }
@@ -7761,6 +7479,8 @@ async function savePreferences(){
   prefAutoFlagRecurringOOS = $('#prefAutoFlagRecurringOOS').checked;
   prefHideThemeToggle = $('#prefHideThemeToggle').checked;
   prefHideVersionStamp = $('#prefHideVersionStamp').checked;
+  prefHideScrollTop = $('#prefHideScrollTop').checked;
+  document.body.classList.toggle('no-scrolltop', prefHideScrollTop);
   await storageSet('pref-auto-collapse-new', prefAutoCollapseNew);
   await storageSet('pref-auto-collapse-always', prefAutoCollapseAlways);
   await storageSet('pref-auto-collapse-on-complete', prefAutoCollapseOnComplete);
@@ -7772,6 +7492,7 @@ async function savePreferences(){
   await storageSet('pref-auto-flag-oos', prefAutoFlagRecurringOOS);
   await storageSet('pref-hide-theme-toggle', prefHideThemeToggle);
   await storageSet('pref-hide-version-stamp', prefHideVersionStamp);
+  await storageSet('pref-hide-scrolltop', prefHideScrollTop);
   applyThemeToggleVisibility();
   applyVersionStampVisibility();
   document.body.classList.toggle('item-settle-on', prefItemSettle);
@@ -8931,7 +8652,6 @@ let qsCloseTimer = null;
 function qsCurrentSection(){
   const amazonOverlay = document.getElementById('amazonEmbedOverlay');
   if(amazonOverlay && !amazonOverlay.classList.contains('hidden')) return 'amazon';
-  if(document.body.classList.contains('on-restock')) return 'restock';
   return 'fd';
 }
 function qsMarkCurrent(){
@@ -8993,15 +8713,10 @@ function qsGoTo(dest){
   const amazonOpen = amazonOverlay && !amazonOverlay.classList.contains('hidden');
   if(dest === 'amazon'){
     if(!amazonOpen) openAmazonEmbed();
-  } else if(dest === 'restock'){
-    if(amazonOpen) closeAmazonEmbed();
-    if(document.body.classList.contains('on-restock') && !amazonOpen) return;
-    if(typeof openRestockScreen === 'function') openRestockScreen();
   } else if(dest === 'fd'){
     // Closing the embed reveals whichever Fresh Direct screen was underneath,
     // so someone mid-checklist isn't thrown back to Home.
     if(amazonOpen){ closeAmazonEmbed(); return; }
-    if(document.body.classList.contains('on-restock')) showScreen('homeScreen');
   }
 }
 
@@ -9340,12 +9055,7 @@ async function buildFreshDirectBackup(){
     hiddenItems,
     floorColors,
     floorDotsState,
-    floors: {},
-    // Restock Log (separate namespace; independent of the FD check data)
-    restockLog: await storageGet('restock-log', null),
-    restockRules: await storageGet('restock-rules', null),
-    restockDigests: await storageGet('restock-digests', null),
-    restockSettings: await storageGet('restock-settings', null)
+    floors: {}
   };
   for(const f of FLOORS){ backup.floors[f] = await storageGet(checkKey(f), null); }
   return backup;
@@ -9550,12 +9260,6 @@ async function performImport(){
     await storageSet('floor-dots-state', floorDotsState);
     renderFloorDots();
   }
-  // Restock Log — restored only when present, so importing an older
-  // backup can't wipe restock data that this device already has.
-  if(p.restockLog && typeof p.restockLog === 'object') await storageSet('restock-log', p.restockLog);
-  if(p.restockRules && typeof p.restockRules === 'object') await storageSet('restock-rules', p.restockRules);
-  if(Array.isArray(p.restockDigests)) await storageSet('restock-digests', p.restockDigests);
-  if(p.restockSettings && typeof p.restockSettings === 'object') await storageSet('restock-settings', p.restockSettings);
   if(p.floors){
     for(const f of Object.keys(p.floors)){
       if(p.floors[f]) await storageSet(checkKey(f), p.floors[f]);
@@ -9675,6 +9379,13 @@ async function init(){
   prefAutoFlagRecurringOOS = await storageGet('pref-auto-flag-oos', true);
   prefHideThemeToggle = await storageGet('pref-hide-theme-toggle', false);
   prefHideVersionStamp = await storageGet('pref-hide-version-stamp', false);
+  // the scroll-to-top setting used to live in the Restock log — carry it over once
+  prefHideScrollTop = await storageGet('pref-hide-scrolltop', null);
+  if(prefHideScrollTop === null){
+    const oldRs = await storageGet('restock-settings', null);
+    prefHideScrollTop = !!(oldRs && oldRs.showScrollTop === false);
+  }
+  document.body.classList.toggle('no-scrolltop', prefHideScrollTop);
   lastLogged = await storageGet('last-logged', null);
   rwResume = await storageGet('rw-resume', {}) || {};
   accentColor = await storageGet('accent-color', null);
@@ -9694,7 +9405,6 @@ async function init(){
   // Home
   $('#startNewListBtn').addEventListener('click', openFloorPicker);
   $('#amazonLogBtn').addEventListener('click', openAmazonEmbed);
-  $('#restockLogBtn').addEventListener('click', () => openRestockScreen());
   $('#amazonEmbedBack').addEventListener('click', closeAmazonEmbed);
   $('#viewPastListsBtn').addEventListener('click', openHistoryFromHome);
   const reorderCatsBtnEl = $('#reorderCatsBtn');
@@ -9803,7 +9513,7 @@ async function init(){
   $('#guidedDoneBtn').addEventListener('click', () => guidedMarkDone());
   // Preferences (save on change)
   ['#prefAutoCollapseNew','#prefAutoCollapseAlways','#prefAutoCollapseOnComplete','#prefEnterMinimizes','#prefItemSettle','#prefShakeToUndo',
-   '#prefStockCountRespectsHidden','#prefSuggestedQty','#prefAutoFlagRecurringOOS','#prefHideThemeToggle','#prefHideVersionStamp'].forEach(sel => {
+   '#prefStockCountRespectsHidden','#prefSuggestedQty','#prefAutoFlagRecurringOOS','#prefHideThemeToggle','#prefHideVersionStamp','#prefHideScrollTop'].forEach(sel => {
     $(sel).addEventListener('change', savePreferences);
   });
   $('#resetAccentBtn').addEventListener('click', resetAccentColor);
@@ -9856,6 +9566,18 @@ async function init(){
     const clearBtn = $('#searchClearBtn');
     if(clearBtn) clearBtn.style.display = $('#searchInput').value ? '' : 'none';
   });
+  // On a phone the row is crowded, so while typing the field widens to the
+  // whole row and the buttons fold away; they come back when typing ends.
+  (() => {
+    const row = document.querySelector('#checklistScreen .search-row');
+    const inp = $('#searchInput');
+    let t = null;
+    inp.addEventListener('focus', () => { clearTimeout(t); row.classList.add('typing'); });
+    // a short wait, so a tap that returns focus (e.g. the clear button) doesn't fold and unfold
+    inp.addEventListener('blur', () => { clearTimeout(t); t = setTimeout(() => { if(document.activeElement !== inp) row.classList.remove('typing'); }, 120); });
+    // the clear button keeps focus in the field instead of taking it
+    $('#searchClearBtn').addEventListener('pointerdown', (e) => e.preventDefault());
+  })();
   $('#searchClearBtn').addEventListener('click', (e) => {
     e.preventDefault();
     const inp = $('#searchInput');
@@ -9985,1035 +9707,15 @@ async function init(){
   }));
 }
 
-// ============================================================
-// RESTOCK LOG  (added v1.6)
-// Self-contained module. Reuses the app's storageGet/storageSet,
-// showToast, armUndo, appConfirm and showScreen; everything else is
-// scoped inside this IIFE so nothing collides with Fresh Direct.
-//
-// Day model: every floor's clock opens at dayStart and dies at dayEnd.
-// Nothing rolls into the next day, so today's status never reads
-// yesterday's stamps. That means sealing a digest can clear the log
-// outright — no stamp needs carrying forward.
-// ============================================================
-let openRestockScreen = () => {};   // hoisted for the home button
-let rsApplyScrollTopPref = () => {};
-
+// ============ SCREEN NAVIGATION (v5.7) ============
+// Lived inside the old Restock module; kept when that was removed because the
+// whole app relies on it. Screen depth drives transition direction: deeper
+// slides in from the right, shallower from the left, same depth swaps softly
+// in place. It also holds each screen's entrance until its first paint, and
+// keeps body.on-checklist (the fixed collapse arrow) in step with the screen.
 (function(){
-  'use strict';
-
-  const MIN = 60e3, HOUR = 3600e3, DAY_MS = 24 * HOUR;
-
-  const FACTORY = { low:60, due:90, dayStart:8, dayEnd:17, workdays:[1,2,3,4,5] };
-  const FACTORY_SETTINGS = { autoSort:true, collapseHeader:false, showScrollTop:true,
-                             nudgeDay:5, nudgeHour:17 };
-  const HIST_SHOWN = 10;
-
-  const RS_FLOORS = FLOORS.map(f => ({ id:f, label:f, name:'Floor ' + f }));
-  const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const DAY_ABBR  = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-
-  // storage keys ride the app's LS_PREFIX via storageGet/storageSet
-  const K_LOG='restock-log', K_RULES='restock-rules', K_DIGESTS='restock-digests',
-        K_SETTINGS='restock-settings', K_DISMISS='restock-nudge-dismiss',
-        K_DRAFT='restock-draft-note';
-
-  let log = {}, rules = null, digests = [], settings = null;
-  let loaded = false;
-  const openCards = new Set();
-  let archiveViewing = null, receiptDigest = null, wdDraft = [], tickTimer = null;
-
-  // ---------- load / persist ----------
-  async function loadAll(){
-    log = await storageGet(K_LOG, null) || {};
-    RS_FLOORS.forEach(f => { if(!Array.isArray(log[f.id])) log[f.id] = []; });
-
-    rules = await storageGet(K_RULES, null) || {
-      def:{ low:FACTORY.low, due:FACTORY.due }, floors:{},
-      dayStart:FACTORY.dayStart, dayEnd:FACTORY.dayEnd, workdays:FACTORY.workdays.slice()
-    };
-    if(!rules.def) rules.def = { low:FACTORY.low, due:FACTORY.due };
-    if(!rules.floors) rules.floors = {};
-    if(rules.dayStart == null) rules.dayStart = FACTORY.dayStart;
-    if(rules.dayEnd == null) rules.dayEnd = FACTORY.dayEnd;
-    if(!Array.isArray(rules.workdays)) rules.workdays = FACTORY.workdays.slice();
-
-    digests = await storageGet(K_DIGESTS, null) || [];
-
-    settings = await storageGet(K_SETTINGS, null) || {};
-    Object.keys(FACTORY_SETTINGS).forEach(k => {
-      if(settings[k] == null) settings[k] = FACTORY_SETTINGS[k];
-    });
-    loaded = true;
-  }
-  const saveLog = () => storageSet(K_LOG, log);
-  const saveRules = () => storageSet(K_RULES, rules);
-  const saveDigests = () => storageSet(K_DIGESTS, digests);
-  const saveSettings = () => storageSet(K_SETTINGS, settings);
-
-  function ruleFor(id){
-    const o = rules.floors[id];
-    return {
-      low: o && o.low != null ? o.low : rules.def.low,
-      due: o && o.due != null ? o.due : rules.def.due,
-      custom: !!(o && (o.low != null || o.due != null))
-    };
-  }
-
-  // ---------- day model ----------
-  const isWorkday = ts => rules.workdays.indexOf(new Date(ts).getDay()) !== -1;
-  // setHours on the local date, so a DST change can't shift the window
-  function dayOpenTs(ts){ const d=new Date(ts); d.setHours(rules.dayStart,0,0,0); return d.getTime(); }
-  function dayCloseTs(ts){ const d=new Date(ts); d.setHours(rules.dayEnd,0,0,0); return d.getTime(); }
-  function midnightTs(ts){ const d=new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
-  const sameDay = (a,b) => midnightTs(a) === midnightTs(b);
-
-  const allEntries = id => log[id] || [];
-  // excludes future-dated stamps: the backdate field can produce one, and a
-  // stamp that hasn't happened yet must not drive the current status
-  function todayStamps(id){
-    const now = Date.now();
-    return allEntries(id).filter(t => sameDay(t, now) && t <= now);
-  }
-
-  const STATE_LABEL = {
-    pending:'Not yet today', stocked:'Stocked', low:'Running low', due:'Due',
-    before:'Day not started', closed:'Day closed', offday:'Not a workday'
-  };
-
-  function floorState(id){
-    const now = Date.now();
-    const open = dayOpenTs(now), close = dayCloseTs(now);
-    const today = todayStamps(id);
-    const last = today.length ? today[0] : null;
-    const elapsedMs = last != null ? Math.max(0, Math.min(now, close) - last) : null;
-
-    if(!isWorkday(now)) return { key:'offday', last, elapsedMs, count:today.length };
-    if(now < open)      return { key:'before', last, elapsedMs, count:today.length };
-    if(now > close)     return { key:'closed', last, elapsedMs, count:today.length };
-    if(last == null)    return { key:'pending', last:null, elapsedMs:null, count:0 };
-
-    const r = ruleFor(id), mins = elapsedMs / MIN;
-    return { key: mins >= r.due ? 'due' : (mins >= r.low ? 'low' : 'stocked'),
-             last, elapsedMs, count:today.length };
-  }
-
-  const periodStamps = id => allEntries(id);
-  const lastSealedAt = () => digests.length ? digests[0].sealedAt : null;
-
-  function periodStart(){
-    const sealed = lastSealedAt();
-    if(sealed != null) return sealed;
-    let min = null;
-    RS_FLOORS.forEach(f => periodStamps(f.id).forEach(t => { if(min===null||t<min) min=t; }));
-    return min !== null ? min : Date.now();
-  }
-  function periodTotals(){
-    let logs = 0, floorsLogged = 0;
-    RS_FLOORS.forEach(f => { const n = periodStamps(f.id).length; logs += n; if(n) floorsLogged++; });
-    return { logs, floorsLogged };
-  }
-  function periodDays(){
-    const seen = {};
-    RS_FLOORS.forEach(f => periodStamps(f.id).forEach(t => { seen[midnightTs(t)] = 1; }));
-    return Object.keys(seen).length;
-  }
-
-  // ---------- formatting ----------
-  const padR = (v,n) => { v=String(v); return v.length>=n ? v : v + ' '.repeat(n-v.length); };
-  const padL = (v,n) => { v=String(v); return v.length>=n ? v : ' '.repeat(n-v.length) + v; };
-
-  function fmtDur(ms){
-    if(ms == null) return '—';
-    const h = Math.floor(ms/HOUR), m = Math.round((ms % HOUR)/MIN);
-    if(h >= 24){ const d = Math.floor(h/24); return d + 'd ' + (h%24) + 'h'; }
-    if(h > 0) return h + 'h ' + (m < 10 ? '0'+m : m) + 'm';
-    return m + 'm';
-  }
-  function fmtRule(mins){
-    if(mins < 60) return mins + 'm';
-    const h = Math.floor(mins/60), m = mins % 60;
-    return m ? h + 'h ' + m + 'm' : h + 'h';
-  }
-  function fmtHour(h){
-    const ap = h >= 12 ? 'PM' : 'AM';
-    let hh = h % 12; if(hh === 0) hh = 12;
-    return hh + ':00 ' + ap;
-  }
-  const clockOf = ts => new Date(ts).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
-  const shortWhen = ts => DAY_ABBR[new Date(ts).getDay()] + ' ' + clockOf(ts);
-  const shortDate = ts => new Date(ts).toLocaleDateString([], { month:'short', day:'numeric' });
-  function clockDay(ts){ return ts == null ? '—' : clockOf(ts) + ' ' + DAY_ABBR[new Date(ts).getDay()]; }
-  function stampLabel(ts){
-    if(!ts) return '—';
-    const t = clockOf(ts), today = midnightTs(Date.now()), day = midnightTs(ts);
-    if(day === today) return t + ' today';
-    if(day === today - DAY_MS) return t + ' yesterday';
-    return shortDate(ts) + ', ' + t;
-  }
-  function inputValue(ts){
-    const d = new Date(ts - new Date(ts).getTimezoneOffset() * MIN);
-    return d.toISOString().slice(0,16);
-  }
-  const floorName = id => 'Floor ' + id;
-  function countdown(ms){
-    const h = Math.floor(ms/HOUR), m = Math.floor((ms % HOUR)/MIN);
-    if(h >= 24){ const d = Math.floor(h/24); return d + (d===1?' day ':' days ') + (h%24) + 'h'; }
-    if(h > 0) return h + 'h ' + m + 'm';
-    return m + 'm';
-  }
-
-  // ---------- digest ----------
-  // Gaps are measured WITHIN a day only. A Tue 4:50pm -> Wed 8:10am gap isn't
-  // a service gap, it's a night; pooling it would inflate every average and
-  // recreate the problem the day model exists to remove.
-  function computeDigest(){
-    const from = periodStart(), to = Date.now();
-    const floors = {}, flags = [];
-    let totalLogs = 0, floorsLogged = 0;
-    const dayCounts = [0,0,0,0,0,0,0];
-    const daysCov = periodDays();
-
-    RS_FLOORS.forEach(f => {
-      const stamps = periodStamps(f.id).slice().sort((a,b) => a-b);
-      const r = ruleFor(f.id);
-
-      const byDay = {};
-      stamps.forEach(t => { const k = midnightTs(t); (byDay[k] = byDay[k] || []).push(t); });
-
-      const gaps = [];
-      Object.keys(byDay).forEach(k => {
-        const day = byDay[k];
-        for(let i=1; i<day.length; i++) gaps.push({ ms:day[i]-day[i-1], from:day[i-1], to:day[i] });
-      });
-
-      const avg = gaps.length ? gaps.reduce((a,g)=>a+g.ms,0)/gaps.length : null;
-      let longest = null;
-      gaps.forEach(g => { if(!longest || g.ms > longest.ms) longest = g; });
-
-      stamps.forEach(t => { dayCounts[new Date(t).getDay()]++; });
-      totalLogs += stamps.length;
-      if(stamps.length) floorsLogged++;
-
-      floors[f.id] = {
-        stamps: stamps.slice(), logs: stamps.length,
-        days: Object.keys(byDay).length,
-        perDay: daysCov ? (stamps.length / daysCov) : null,
-        avgGap: avg, longestGap: longest,
-        last: stamps.length ? stamps[stamps.length-1] : null,
-        rule: { low:r.low, due:r.due, custom:r.custom }
-      };
-
-      let avgFlagged = false;
-      if(stamps.length === 0){
-        flags.push('Floor ' + f.id + ' had no restocks logged this period');
-      } else if(avg != null && avg/MIN > r.due){
-        flags.push('Floor ' + f.id + ' averaged ' + fmtDur(avg) + ' between restocks against a ' + fmtRule(r.due) + ' Due threshold');
-        avgFlagged = true;
-      }
-      if(longest && longest.ms/MIN > r.due*2 && (!avgFlagged || (avg != null && longest.ms > avg*2))){
-        flags.push('Floor ' + f.id + ' longest gap ' + fmtDur(longest.ms) +
-                   ' (' + shortWhen(longest.from) + ' → ' + shortWhen(longest.to) + ')');
-      }
-      if(stamps.length > 0 && gaps.length === 0){
-        flags.push('Floor ' + f.id + ' never restocked twice in one day, so no gap could be measured');
-      }
-    });
-
-    let busy = -1, quiet = -1, daysActive = 0;
-    for(let d=0; d<7; d++){
-      if(dayCounts[d] > 0) daysActive++;
-      if(busy < 0 || dayCounts[d] > dayCounts[busy]) busy = d;
-      if(dayCounts[d] > 0 && (quiet < 0 || dayCounts[d] < dayCounts[quiet])) quiet = d;
-    }
-    if(daysActive < 2 || quiet === busy || dayCounts[quiet] === dayCounts[busy]) quiet = -1;
-
-    return {
-      seq: digests.length + 1, sealedAt: null, from, to, floors,
-      totals: { logs:totalLogs, floorsLogged, floors:RS_FLOORS.length, daysCovered:daysCov,
-                busyDay: dayCounts[busy] > 0 ? busy : null, busyCount: dayCounts[busy],
-                quietDay: quiet >= 0 ? quiet : null, quietCount: quiet >= 0 ? dayCounts[quiet] : 0 },
-      rulesSnapshot: { def:{ low:rules.def.low, due:rules.def.due },
-                       floors: JSON.parse(JSON.stringify(rules.floors)),
-                       dayStart: rules.dayStart, dayEnd: rules.dayEnd,
-                       workdays: rules.workdays.slice() },
-      flags, note: ''
-    };
-  }
-
-  // inclusive calendar-day count: Aug 11 4pm -> Aug 12 9am is 2 days, not 1
-  const spanDayCount = d => Math.max(1, Math.round((midnightTs(d.to) - midnightTs(d.from))/DAY_MS) + 1);
-
-  function digestText(d, sealed){
-    const L = [], spanDays = spanDayCount(d), active = d.totals.daysCovered;
-    L.push(padR('RESTOCK DIGEST #' + padL(d.seq,2).replace(' ','0'), 46) + (sealed ? 'SEALED' : 'OPEN'));
-    L.push(shortDate(d.from) + ' – ' + shortDate(d.to) + ', ' + new Date(d.to).getFullYear() +
-           ' · ' + spanDays + (spanDays===1?' day':' days') +
-           (active != null && active !== spanDays ? ' · ' + active + ' with activity' : ''));
-    L.push(sealed ? 'Sealed ' + DAY_ABBR[new Date(d.sealedAt).getDay()] + ' ' + shortDate(d.sealedAt) +
-                    ', ' + clockOf(d.sealedAt)
-                  : 'Preview · not yet sealed');
-    L.push('');
-    L.push('SUMMARY');
-    L.push('  ' + padR('Restocks',17) + d.totals.logs + ' across ' + d.totals.floorsLogged + ' of ' + d.totals.floors + ' floors');
-    L.push('  ' + padR('Busiest day',17) + (d.totals.busyDay != null ? DAY_ABBR[d.totals.busyDay] + ' · ' + d.totals.busyCount : '—'));
-    L.push('  ' + padR('Quietest day',17) + (d.totals.quietDay != null ? DAY_ABBR[d.totals.quietDay] + ' · ' + d.totals.quietCount : '—'));
-    const untouched = RS_FLOORS.filter(f => d.floors[f.id].logs === 0).map(f => f.id);
-    L.push('  ' + padR('Floors untouched',17) + (untouched.length ? untouched.join(', ') : 'none'));
-    L.push('');
-    L.push('BY FLOOR   (gaps measured within a single day only)');
-    L.push('  ' + padR('FL',5) + padL('LOGS',5) + padL('/DAY',7) + '   ' + padL('AVG GAP',8) +
-           '   ' + padR('LONGEST GAP',22) + 'LAST STAMP');
-    RS_FLOORS.forEach(f => {
-      const fd = d.floors[f.id];
-      const lg = fd.longestGap ? padR(fmtDur(fd.longestGap.ms),9) + shortWhen(fd.longestGap.from) : '—';
-      L.push('  ' + padR(f.id,5) + padL(fd.logs,5) +
-             padL(fd.perDay != null ? fd.perDay.toFixed(1) : '—',7) + '   ' +
-             padL(fd.avgGap != null ? fmtDur(fd.avgGap) : '—',8) + '   ' +
-             padR(lg,22) + clockDay(fd.last));
-    });
-    L.push('');
-    L.push('FLAGS');
-    if(d.flags.length){
-      d.flags.slice(0,8).forEach(x => L.push('  ! ' + x));
-      if(d.flags.length > 8) L.push('  + ' + (d.flags.length - 8) + ' more');
-    } else L.push('  none');
-    L.push('');
-    L.push('NOTE');
-    if(d.note && d.note.trim()){
-      d.note.trim().split(/\n/).forEach(line => {
-        let rest = line;
-        if(!rest.length){ L.push(''); return; }
-        while(rest.length > 60){
-          let cut = rest.lastIndexOf(' ', 60);
-          if(cut < 20) cut = 60;
-          L.push('  ' + rest.slice(0,cut));
-          rest = rest.slice(cut).replace(/^ +/,'');
-        }
-        if(rest.length) L.push('  ' + rest);
-      });
-    } else L.push('  —');
-    return L.join('\n');
-  }
-
-  // ---------- receipt (34 columns) ----------
-  const RC_W = 34;
-  function rcCenter(t){
-    t = String(t);
-    if(t.length >= RC_W) return t;
-    return ' '.repeat(Math.floor((RC_W - t.length)/2)) + t;
-  }
-  const rcRule = ch => (ch || '-').repeat(RC_W);
-  function rcPair(k, v){
-    k = String(k); v = String(v);
-    return k + ' '.repeat(Math.max(1, RC_W - k.length - v.length)) + v;
-  }
-  function rcWrap(t, indent){
-    indent = indent || 0;
-    const w = RC_W - indent, out = [];
-    String(t).split(/\n/).forEach(para => {
-      let rest = para.trim();
-      if(!rest){ out.push(''); return; }
-      while(rest.length > w){
-        let cut = rest.lastIndexOf(' ', w);
-        if(cut < Math.floor(w/3)) cut = w;
-        out.push(' '.repeat(indent) + rest.slice(0,cut));
-        rest = rest.slice(cut).replace(/^ +/,'');
-      }
-      if(rest.length) out.push(' '.repeat(indent) + rest);
-    });
-    return out;
-  }
-  function digestCode(d){
-    const t = new Date(d.sealedAt || d.to), p = n => (n<10?'0':'') + n;
-    return 'DGT-' + padL(d.seq,4).replace(/ /g,'0') + '-' +
-           t.getFullYear() + p(t.getMonth()+1) + p(t.getDate()) + '-' + p(t.getHours()) + p(t.getMinutes());
-  }
-  function receiptText(d){
-    const L = [], spanDays = spanDayCount(d), sealedTs = d.sealedAt || d.to;
-    L.push(rcCenter('26NORTH · OFFICE SERVICES'));
-    L.push(rcCenter('PANTRY RESTOCK'));
-    L.push('');
-    L.push(rcRule('='));
-    L.push(rcCenter('RESTOCK DIGEST #' + padL(d.seq,2).replace(' ','0')));
-    L.push(rcRule('='));
-    L.push('');
-    L.push(rcPair('PERIOD', shortDate(d.from) + ' - ' + shortDate(d.to)));
-    L.push(rcPair('SPAN', spanDays + (spanDays===1?' DAY':' DAYS')));
-    if(d.totals.daysCovered != null && d.totals.daysCovered !== spanDays){
-      L.push(rcPair('DAYS W/ ACTIVITY', d.totals.daysCovered));
-    }
-    L.push(rcPair('SEALED', DAY_ABBR[new Date(sealedTs).getDay()].toUpperCase() + ' ' + clockOf(sealedTs)));
-    L.push('');
-    L.push(rcRule());
-    L.push(rcCenter('GAPS: SAME-DAY ONLY'));
-    L.push('FL' + padL('LOGS',5) + padL('/DAY',6) + padL('AVG GAP',10) + padL('LONGEST',11));
-    L.push(rcRule());
-    RS_FLOORS.forEach(f => {
-      const fd = d.floors[f.id];
-      L.push(padR(f.id,2) + padL(fd.logs,5) +
-             padL(fd.perDay != null ? fd.perDay.toFixed(1) : '--',6) +
-             padL(fd.avgGap != null ? fmtDur(fd.avgGap) : '--',10) +
-             padL(fd.longestGap ? fmtDur(fd.longestGap.ms) : '--',11));
-    });
-    L.push(rcRule());
-    L.push('');
-    L.push(rcPair('TOTAL RESTOCKS', d.totals.logs));
-    L.push(rcPair('FLOORS LOGGED', d.totals.floorsLogged + '/' + d.totals.floors));
-    L.push(rcPair('BUSIEST DAY', d.totals.busyDay != null
-      ? DAY_ABBR[d.totals.busyDay].toUpperCase() + ' x' + d.totals.busyCount : '--'));
-    L.push(rcPair('FLAGS RAISED', d.flags.length));
-    if(d.flags.length){
-      L.push('');
-      L.push(rcRule());
-      L.push(rcCenter('FLAGS'));
-      L.push(rcRule());
-      d.flags.slice(0,8).forEach(x => {
-        // hanging indent so a wrapped flag never reads as a second flag
-        const lines = rcWrap(x.replace(/^Floor /,'FL '), 2);
-        lines[0] = '! ' + lines[0].slice(2);
-        lines.forEach(l => L.push(l));
-      });
-      if(d.flags.length > 8) L.push('+ ' + (d.flags.length - 8) + ' more');
-    }
-    L.push('');
-    L.push(rcRule());
-    L.push(rcCenter('NOTE'));
-    L.push(rcRule());
-    if(d.note && d.note.trim()) rcWrap(d.note).forEach(l => L.push(l));
-    else L.push(rcCenter('- none -'));
-    L.push('');
-    L.push(rcRule('='));
-    L.push(rcCenter('* * *  S E A L E D  * * *'));
-    L.push(rcRule('='));
-    L.push('');
-    L.push(rcCenter(d.totals.logs + ' STAMPS ARCHIVED'));
-    L.push(rcCenter('LOG CLEARED'));
-    return L.join('\n');
-  }
-  function barcodeCss(seed){
-    let h = 0;
-    for(let i=0;i<seed.length;i++) h = (h*31 + seed.charCodeAt(i)) & 0xffff;
-    const stops = []; let x = 0;
-    for(let i=0;i<46;i++){
-      h = (h*1103515245 + 12345) & 0x7fffffff;
-      const w = 1 + (h % 4), ink = ((h >> 5) % 3) !== 0;
-      stops.push((ink?'#14120E ':'transparent ') + x + 'px, ' + (ink?'#14120E ':'transparent ') + (x+w) + 'px');
-      x += w;
-    }
-    return { image:'linear-gradient(90deg, ' + stops.join(', ') + ')', size:x + 'px 100%' };
-  }
-
-  // ---------- render ----------
-  const stackEl = () => $('#rsCardStack');
-
-  function sortWeight(id){
-    const st = floorState(id);
-    if(st.key === 'pending') return Infinity;   // to-do rises without being red
-    return st.elapsedMs != null ? st.elapsedMs : -1;
-  }
-  function sortedFloors(){
-    if(!settings.autoSort) return RS_FLOORS.slice();
-    return RS_FLOORS.slice().sort((a,b) => sortWeight(b.id) - sortWeight(a.id));
-  }
-
-  function render(){
-    const el = stackEl();
-    if(!el) return;
-    el.innerHTML = '';
-    sortedFloors().forEach(f => {
-      const entries = allEntries(f.id), today = todayStamps(f.id);
-      const st = floorState(f.id), r = ruleFor(f.id);
-      const earlier = entries.length - today.length;
-
-      let stampTxt, elapsedTxt, elapsedLabel;
-      if(st.last == null){
-        stampTxt = st.key === 'offday' ? 'Not a workday' : 'No restock today';
-        elapsedTxt = '—'; elapsedLabel = 'Elapsed';
-      } else {
-        stampTxt = stampLabel(st.last);
-        elapsedTxt = fmtDur(st.elapsedMs);
-        elapsedLabel = (st.key === 'closed' || st.key === 'offday') ? 'At close' : 'Elapsed';
-      }
-
-      const card = document.createElement('div');
-      card.className = 'rs-card ' + st.key + (openCards.has(f.id) ? ' open' : '');
-      card.dataset.floor = f.id;
-      card.innerHTML =
-        '<div class="card-head">' +
-          '<span class="history-floor-pill">' + f.label + '</span>' +
-          '<span class="fname">' + f.name + '</span>' +
-          '<span class="rs-status">' + STATE_LABEL[st.key] + '</span>' +
-        '</div>' +
-        '<div class="card-body">' +
-          '<div class="readout"><span class="rlabel">Last restock</span>' +
-            '<span class="hist-time-stamp" data-role="stamp">' + stampTxt + '</span></div>' +
-          '<div class="readout"><span class="rlabel">' + elapsedLabel + '</span>' +
-            '<span class="elapsed-big" data-role="elapsed">' + elapsedTxt + '</span></div>' +
-        '</div>' +
-        '<div class="rule-line">' +
-          '<span>Low ' + fmtRule(r.low) + ' · Due ' + fmtRule(r.due) + '</span>' +
-          (r.custom ? '<span class="custom-tag">Custom</span>' : '') +
-          '<span class="today-count">' + today.length + ' today</span>' +
-        '</div>' +
-        '<div class="card-actions">' +
-          '<button class="log-btn" data-rsact="log">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Log restock</button>' +
-          '<button class="hist-btn" data-rsact="expand">Log' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>' +
-        '</div>' +
-        '<div class="card-detail">' +
-          '<div class="week-scope"><span>Today</span><span class="ws-count">' +
-            today.length + (today.length === 1 ? ' entry' : ' entries') + '</span></div>' +
-          (today.length
-            ? today.slice(0, HIST_SHOWN).map(ts =>
-                '<div class="hist-line"><span class="hl-when">' + stampLabel(ts) + '</span>' +
-                '<span class="hl-ago">' + fmtDur(Math.max(0, Math.min(Date.now(), dayCloseTs(Date.now())) - ts)) + ' ago</span>' +
-                '<button class="del-btn" data-rsact="del" data-ts="' + ts + '">Del</button></div>').join('') +
-              (today.length > HIST_SHOWN
-                ? '<div class="hist-line"><span class="hl-when" style="color:var(--muted);">+ ' + (today.length - HIST_SHOWN) + ' more today</span></div>' : '')
-            : '<div class="hist-line"><span class="hl-when" style="color:var(--muted);">No entries today</span></div>') +
-          (earlier > 0 ? '<div class="earlier-note">' + earlier + ' earlier ' +
-            (earlier === 1 ? 'entry' : 'entries') + ' this period, held for the digest</div>' : '') +
-          '<div class="backdate-row">' +
-            '<input type="datetime-local" data-role="backdate" value="' + inputValue(Date.now()) + '">' +
-            '<button class="backdate-btn" data-rsact="backdate">Log at time</button>' +
-          '</div>' +
-        '</div>';
-      el.appendChild(card);
-    });
-    updateHeader();
-  }
-
-  function updateHeader(){
-    const w = $('#rsMsWindow');
-    if(w) w.textContent = rules.dayStart + ':00–' + rules.dayEnd + ':00';
-    let pending = 0;
-    RS_FLOORS.forEach(f => { if(floorState(f.id).key === 'pending') pending++; });
-    const sn = $('#rsSortNote');
-    if(sn) sn.textContent = settings.autoSort
-      ? (pending > 0 ? pending + ' not yet today' : 'Longest elapsed first')
-      : 'Floor order';
-    renderSealNotice();
-  }
-
-  // ---------- seal nudge ----------
-  function nudgeDueSince(){
-    const d = new Date();
-    d.setHours(settings.nudgeHour, 0, 0, 0);
-    d.setDate(d.getDate() - ((d.getDay() - settings.nudgeDay + 7) % 7));
-    if(d.getTime() > Date.now()) d.setDate(d.getDate() - 7);
-    return d.getTime();
-  }
-
-  let dismissAt = 0;
-  function renderSealNotice(){
-    const t = periodTotals(), startTs = periodStart();
-    const chip = $('#rsMsOpen'), dg = $('#rsMsDigest');
-    if(chip) chip.textContent = 'Open ' + countdown(Date.now() - startTs) + ' · ' + t.logs + (t.logs === 1 ? ' log' : ' logs');
-    if(dg) dg.textContent = digests.length ? 'Digest #' + digests.length + ' sealed' : 'No digest yet';
-
-    const banner = $('#rsSealBanner');
-    if(!banner) return;
-    const dueSince = nudgeDueSince();
-    const overdue = startTs < dueSince;
-    const dismissedRecently = dismissAt > dueSince && (Date.now() - dismissAt) < 12*HOUR;
-    if(chip) chip.classList.toggle('warn', overdue);
-
-    if(!overdue || dismissedRecently || t.logs === 0){ banner.classList.remove('show'); return; }
-
-    const stale = (Date.now() - startTs)/DAY_MS >= 8;
-    banner.classList.add('show');
-    banner.classList.toggle('imminent', stale);
-    $('#rsRbTitle').textContent = stale ? 'Digest overdue' : 'Digest due';
-    $('#rsRbText').innerHTML = 'Unsealed period · <strong>' + countdown(Date.now() - startTs) +
-      '</strong>, <strong>' + t.logs + '</strong> ' + (t.logs === 1 ? 'entry' : 'entries') +
-      ' across ' + t.floorsLogged + ' ' + (t.floorsLogged === 1 ? 'floor' : 'floors') + '.';
-  }
-
-  // ---------- tick ----------
-  const isTyping = () => {
-    const a = document.activeElement;
-    return !!(a && (a.tagName === 'INPUT' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA'));
-  };
-  function tick(){
-    if(!$('#restockScreen.active')) return;
-    let changed = false;
-    $$('#rsCardStack .rs-card').forEach(card => {
-      const st = floorState(card.dataset.floor);
-      if(!card.classList.contains(st.key)){ changed = true; return; }
-      if(st.last == null || st.elapsedMs == null) return;
-      const e = card.querySelector('[data-role="elapsed"]');
-      const sp = card.querySelector('[data-role="stamp"]');
-      if(e) e.textContent = fmtDur(st.elapsedMs);
-      if(sp) sp.textContent = stampLabel(st.last);
-    });
-    // a state change reorders the stack and rewrites labels, so it needs a
-    // full render — unless a backdate field is mid-edit
-    if(changed && !isTyping()){ render(); return; }
-    updateHeader();
-  }
-
-  // ---------- card actions ----------
-  function wireStack(){
-    const el = stackEl();
-    if(!el || el._rsWired) return;
-    el._rsWired = true;
-    el.addEventListener('click', async (e) => {
-      const btn = e.target.closest('[data-rsact]');
-      if(!btn) return;
-      const card = btn.closest('.rs-card'), id = card.dataset.floor;
-
-      if(btn.dataset.rsact === 'log'){
-        const ts = Date.now();
-        log[id] = [ts].concat(log[id] || []);
-        haptic('light');
-        await saveLog();
-        btn.classList.add('spun');
-        setTimeout(() => btn.classList.remove('spun'), 520);
-        render();
-        armUndo(floorName(id) + ' restocked · ' + clockOf(ts), async () => {
-          log[id] = (log[id]||[]).filter(t => t !== ts);
-          await saveLog(); render();
-        });
-        return;
-      }
-      if(btn.dataset.rsact === 'expand'){
-        if(openCards.has(id)) openCards.delete(id); else openCards.add(id);
-        card.classList.toggle('open');
-        return;
-      }
-      if(btn.dataset.rsact === 'backdate'){
-        const input = card.querySelector('[data-role="backdate"]');
-        if(!input || !input.value) return;
-        const ts = new Date(input.value).getTime();
-        if(isNaN(ts)) return;
-        log[id] = [ts].concat(log[id] || []).sort((a,b) => b-a);
-        await saveLog(); render();
-        armUndo(floorName(id) + ' backdated · ' + stampLabel(ts), async () => {
-          log[id] = (log[id]||[]).filter(t => t !== ts);
-          await saveLog(); render();
-        });
-        return;
-      }
-      if(btn.dataset.rsact === 'del'){
-        const ts = Number(btn.dataset.ts);
-        const ok = await appConfirm(floorName(id) + ' · ' + stampLabel(ts) + '. This removes the stamp from the log.',
-          { title:'Delete entry?', okLabel:'Delete', danger:true });
-        if(!ok) return;
-        log[id] = (log[id]||[]).filter(t => t !== ts);
-        await saveLog(); render();
-        armUndo('Entry deleted', async () => {
-          log[id] = [ts].concat(log[id]||[]).sort((a,b) => b-a);
-          await saveLog(); render();
-        });
-      }
-    });
-  }
-
-  // ---------- rules editor ----------
-  function hourOptions(sel, val){
-    let html = '';
-    for(let h=0; h<24; h++) html += '<option value="'+h+'"'+(h===val?' selected':'')+'>'+fmtHour(h)+'</option>';
-    sel.innerHTML = html;
-  }
-  function renderWorkdays(){
-    $('#rsWdRow').innerHTML = DAY_ABBR.map((nm,i) =>
-      '<button class="wd-btn" data-wd="'+i+'" aria-pressed="'+(wdDraft.indexOf(i)!==-1)+'">'+nm+'</button>').join('');
-  }
-  function openRules(focusFloor){
-    hourOptions($('#rsDayStartSel'), rules.dayStart);
-    hourOptions($('#rsDayEndSel'), rules.dayEnd);
-    wdDraft = rules.workdays.slice();
-    renderWorkdays();
-    $('#rsDefLow').value = rules.def.low;
-    $('#rsDefDue').value = rules.def.due;
-
-    const wrap = $('#rsRuleRows');
-    wrap.innerHTML = RS_FLOORS.map(f => {
-      const o = rules.floors[f.id] || {};
-      return '<div class="rule-row" data-floor="'+f.id+'">' +
-        '<span class="rr-pill">'+f.label+'</span>' +
-        '<div class="rr-field"><label>Low</label><input type="number" min="1" step="1" data-k="low" placeholder="'+rules.def.low+'" value="'+(o.low!=null?o.low:'')+'"><span class="rr-unit">min</span></div>' +
-        '<div class="rr-field"><label>Due</label><input type="number" min="2" step="1" data-k="due" placeholder="'+rules.def.due+'" value="'+(o.due!=null?o.due:'')+'"><span class="rr-unit">min</span></div>' +
-        '<button class="rr-reset" data-rsrules="reset">Default</button></div>';
-    }).join('');
-
-    $('#rsRuleWarn').classList.remove('show');
-    $('#rsRulesOverlay').classList.remove('hidden');
-    if(focusFloor){
-      const row = wrap.querySelector('[data-floor="'+focusFloor+'"]');
-      if(row){ row.style.borderColor = 'var(--accent)'; const i = row.querySelector('input'); if(i) setTimeout(()=>i.focus(), 60); }
-    }
-  }
-
-  // ---------- digest UI ----------
-  function copyText(txt, label){
-    const fallback = () => {
-      const ta = document.createElement('textarea');
-      ta.value = txt; ta.setAttribute('readonly','');
-      ta.style.position = 'fixed'; ta.style.top = '-1000px';
-      document.body.appendChild(ta);
-      ta.select(); ta.setSelectionRange(0, txt.length);
-      try{ document.execCommand('copy'); }catch(e){}
-      document.body.removeChild(ta);
-      showToast(label + ' copied');
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(() => showToast(label + ' copied'), fallback);
-    } else fallback();
-  }
-
-  function renderPreview(){
-    const d = computeDigest();
-    d.note = $('#rsNote').value;
-    $('#rsPreview').textContent = digestText(d, false);
-    const t = periodTotals();
-    $('#rsSealWarn').innerHTML = 'Sealing files this digest and clears the log: <strong>' + t.logs +
-      '</strong> ' + (t.logs === 1 ? 'entry' : 'entries') + ' removed. Timers are unaffected — they reset ' +
-      'each morning regardless. The stamps are stored inside the digest, so this is reversible until the ' +
-      'next restock is logged.';
-    $('#rsNoteCount').textContent = $('#rsNote').value.length + ' / 600';
-  }
-
-  function unsealEligible(){
-    if(!digests.length) return false;
-    const sealedAt = digests[0].sealedAt;
-    return !RS_FLOORS.some(f => allEntries(f.id).some(t => t > sealedAt));
-  }
-
-  function renderArchive(){
-    const list = $('#rsArchList'), detail = $('#rsArchDetail');
-    $('#rsArchCount').textContent = digests.length ? '(' + digests.length + ')' : '';
-    if(archiveViewing === null){
-      list.style.display = ''; detail.style.display = 'none';
-      list.innerHTML = digests.length
-        ? digests.map((d,i) => {
-            const span = spanDayCount(d);
-            return '<button class="dg-arch-row" data-idx="'+i+'">' +
-              '<span class="ar-seq">#'+padL(d.seq,2).replace(' ','0')+'</span>' +
-              '<span class="ar-span">'+shortDate(d.from)+' – '+shortDate(d.to)+'</span>' +
-              '<span class="ar-meta">'+d.totals.logs+' logs · '+span+'d' +
-              (d.note && d.note.trim() ? ' · note' : '')+'</span></button>';
-          }).join('')
-        : '<div class="dg-empty">No sealed digests yet</div>';
-      return;
-    }
-    const d = digests[archiveViewing];
-    list.style.display = 'none'; detail.style.display = '';
-    $('#rsArchPre').textContent = digestText(d, true);
-    const btn = $('#rsUnsealBtn'), help = $('#rsUnsealHelp');
-    if(archiveViewing === 0 && unsealEligible()){
-      btn.style.display = '';
-      help.textContent = 'Unsealing restores the ' + d.totals.logs +
-        ' archived stamps to the log and removes this digest. Available until the next restock is logged.';
-    } else {
-      btn.style.display = 'none';
-      help.textContent = archiveViewing === 0
-        ? 'Restocks have been logged since this was sealed, so it can no longer be unsealed.'
-        : 'Only the most recent digest can be unsealed.';
-    }
-  }
-
-  function setPane(id){
-    $$('.dg-tab').forEach(t => t.classList.toggle('active', t.dataset.rspane === id));
-    $$('.dg-pane').forEach(p => p.classList.toggle('active', p.id === id));
-  }
-
-  async function openDigest(){
-    $('#rsNote').value = await storageGet(K_DRAFT, '') || '';
-    renderPreview();
-    archiveViewing = null;
-    renderArchive();
-    setPane('rsPaneCurrent');
-    $('#rsDigestOverlay').classList.remove('hidden');
-  }
-
-  function openReceipt(d){
-    receiptDigest = d;
-    $('#rsReceiptPre').textContent = receiptText(d);
-    const code = digestCode(d), bc = barcodeCss(code), bar = $('#rsBarcode');
-    bar.style.backgroundImage = bc.image;
-    bar.style.backgroundSize = bc.size;
-    $('#rsRcCode').textContent = code;
-    $('#rsReceiptOverlay').classList.remove('hidden');
-  }
-
-  function digestFilename(d){
-    return osFileName('Restock-Digest' + padL(d.seq, 2).replace(' ', '0'), 'txt', d.sealedAt || d.to);
-  }
-
-  // Save path, best-first: Web Share with a file (on iOS this is the share
-  // sheet, where "Save to Files" lives), then anchor download, then clipboard
-  // so the content is never trapped.
-  async function saveDigestFile(d){
-    const txt = receiptText(d) + '\n\n' + digestCode(d) + '\n';
-    const name = digestFilename(d);
-    let file = null;
-    try{ file = new File([txt], name, { type:'text/plain' }); }catch(e){}
-    if(file && navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share){
-      try{
-        await navigator.share({ files:[file], title:name });
-        showToast('Shared — pick "Save to Files"');
-        return;
-      }catch(err){
-        if(err && err.name === 'AbortError') return;
-      }
-    }
-    try{
-      const blob = new Blob([txt], { type:'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = name; a.rel = 'noopener';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('Saved · ' + name);
-    }catch(e){
-      copyText(txt, 'Receipt');
-    }
-  }
-
-  // ---------- header collapse ----------
-  function setHeaderCollapsed(on){
-    const tb = $('#rsTopbar');
-    if(tb) tb.classList.toggle('minimized', !!on);
-    document.body.classList.toggle('rs-header-min', !!on);
-    const b = $('#rsMinimizeBtn');
-    if(b) b.setAttribute('title', on ? 'Expand header' : 'Collapse header');
-  }
-
-  function applyScrollTopPref(){
-    document.body.classList.toggle('no-scrolltop', !(settings && settings.showScrollTop));
-  }
-  rsApplyScrollTopPref = applyScrollTopPref;
-
-  function syncSettingsUI(){
-    $('#rsAutoSortSwitch').setAttribute('aria-checked', settings.autoSort ? 'true' : 'false');
-    $('#rsCollapseSwitch').setAttribute('aria-checked', settings.collapseHeader ? 'true' : 'false');
-    $('#rsScrollTopSwitch').setAttribute('aria-checked', settings.showScrollTop ? 'true' : 'false');
-    $('#rsNudgeDaySel').value = String(settings.nudgeDay);
-    $('#rsNudgeHourInp').value = settings.nudgeHour;
-  }
-
-  // ---------- wiring (runs once, on first entry) ----------
-  let wired = false;
-  function wireOnce(){
-    if(wired) return;
-    wired = true;
-    wireStack();
-
-    $('#rsBackHomeBtn').addEventListener('click', () => { showScreen('homeScreen'); });
-
-    $('#rsGearBtn').addEventListener('click', () => {
-      syncSettingsUI();
-      $('#rsSettingsOverlay').classList.remove('hidden');
-    });
-    $('#rsMinimizeBtn').addEventListener('click', () => {
-      setHeaderCollapsed(!$('#rsTopbar').classList.contains('minimized'));
-    });
-
-    $('#rsOpenRulesBtn').addEventListener('click', () => openRules(null));
-    $('#rsOpenDigestBtn').addEventListener('click', openDigest);
-    $('#rsSettingsRulesBtn').addEventListener('click', () => {
-      $('#rsSettingsOverlay').classList.add('hidden'); openRules(null);
-    });
-    $('#rsSettingsDigestBtn').addEventListener('click', () => {
-      $('#rsSettingsOverlay').classList.add('hidden'); openDigest();
-    });
-
-    // settings switches
-    $('#rsAutoSortSwitch').addEventListener('click', async () => {
-      settings.autoSort = !settings.autoSort;
-      await saveSettings(); syncSettingsUI(); render();
-      showToast(settings.autoSort ? 'Floors sort by status' : 'Floors in fixed order');
-    });
-    $('#rsCollapseSwitch').addEventListener('click', async () => {
-      settings.collapseHeader = !settings.collapseHeader;
-      await saveSettings(); syncSettingsUI(); setHeaderCollapsed(settings.collapseHeader);
-      showToast(settings.collapseHeader ? 'Header collapses on open' : 'Header opens expanded');
-    });
-    $('#rsScrollTopSwitch').addEventListener('click', async () => {
-      settings.showScrollTop = !settings.showScrollTop;
-      await saveSettings(); syncSettingsUI(); applyScrollTopPref();
-      showToast(settings.showScrollTop ? 'Scroll-to-top shown' : 'Scroll-to-top hidden');
-    });
-    $('#rsNudgeDaySel').addEventListener('change', async function(){
-      settings.nudgeDay = parseInt(this.value, 10);
-      await saveSettings(); renderSealNotice();
-      showToast('Reminder moved to ' + DAY_NAMES[settings.nudgeDay]);
-    });
-    $('#rsNudgeHourInp').addEventListener('change', async function(){
-      let h = parseInt(this.value, 10);
-      if(!(h >= 0 && h <= 23)){ h = FACTORY_SETTINGS.nudgeHour; this.value = h; }
-      settings.nudgeHour = h;
-      await saveSettings(); renderSealNotice();
-    });
-
-    // rules editor
-    $('#rsWdRow').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-wd]');
-      if(!b) return;
-      const d = Number(b.dataset.wd), at = wdDraft.indexOf(d);
-      if(at === -1) wdDraft.push(d); else wdDraft.splice(at, 1);
-      renderWorkdays();
-    });
-    $('#rsRuleRows').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-rsrules="reset"]');
-      if(!b) return;
-      b.closest('.rule-row').querySelectorAll('input').forEach(i => { i.value = ''; i.classList.remove('invalid'); });
-    });
-    $('#rsRulesSaveBtn').addEventListener('click', async () => {
-      const warn = $('#rsRuleWarn'), problems = [];
-      const dLow = parseInt($('#rsDefLow').value, 10), dDue = parseInt($('#rsDefDue').value, 10);
-      const dStart = parseInt($('#rsDayStartSel').value, 10), dEnd = parseInt($('#rsDayEndSel').value, 10);
-
-      if(!(dLow > 0) || !(dDue > 0)) problems.push('Default Low and Due both need a number of minutes.');
-      else if(dDue <= dLow) problems.push('Default Due (' + dDue + 'm) must be longer than Low (' + dLow + 'm).');
-      if(dEnd <= dStart) problems.push('The day has to end after it starts.');
-      if(!wdDraft.length) problems.push('Pick at least one workday, or no floor will ever open.');
-      const windowMins = (dEnd - dStart) * 60;
-      if(dDue > 0 && dDue > windowMins){
-        problems.push('Due (' + dDue + 'm) is longer than the ' + (dEnd - dStart) + '-hour day, so no floor could ever reach it.');
-      }
-
-      const next = { def:{ low:dLow, due:dDue }, floors:{},
-                     dayStart:dStart, dayEnd:dEnd, workdays:wdDraft.slice().sort() };
-
-      $$('#rsRuleRows .rule-row').forEach(row => {
-        const id = row.dataset.floor;
-        const lowI = row.querySelector('[data-k="low"]'), dueI = row.querySelector('[data-k="due"]');
-        lowI.classList.remove('invalid'); dueI.classList.remove('invalid');
-        const low = lowI.value.trim() === '' ? null : parseInt(lowI.value, 10);
-        const due = dueI.value.trim() === '' ? null : parseInt(dueI.value, 10);
-        if(low !== null && !(low > 0)){ lowI.classList.add('invalid'); problems.push('Floor ' + id + ': Low must be positive.'); }
-        if(due !== null && !(due > 0)){ dueI.classList.add('invalid'); problems.push('Floor ' + id + ': Due must be positive.'); }
-        const effLow = low !== null ? low : dLow, effDue = due !== null ? due : dDue;
-        if(effLow > 0 && effDue > 0 && effDue <= effLow){
-          dueI.classList.add('invalid');
-          problems.push('Floor ' + id + ': Due (' + effDue + 'm) must be longer than Low (' + effLow + 'm).');
-        }
-        if(low !== null || due !== null){
-          next.floors[id] = {};
-          if(low !== null) next.floors[id].low = low;
-          if(due !== null) next.floors[id].due = due;
-        }
-      });
-
-      if(problems.length){ warn.textContent = problems[0]; warn.classList.add('show'); return; }
-      rules = next;
-      await saveRules();
-      $('#rsRulesOverlay').classList.add('hidden');
-      render();
-      showToast('Rules saved');
-    });
-    $('#rsRulesResetBtn').addEventListener('click', async () => {
-      const ok = await appConfirm('Every floor goes back to ' + FACTORY.low + ' min / ' + FACTORY.due +
-        ' min, day ' + fmtHour(FACTORY.dayStart) + '–' + fmtHour(FACTORY.dayEnd) +
-        ', Mon–Fri. Log history and sealed digests are not touched.',
-        { title:'Reset all rules?', okLabel:'Reset', danger:true });
-      if(!ok) return;
-      rules = { def:{ low:FACTORY.low, due:FACTORY.due }, floors:{},
-                dayStart:FACTORY.dayStart, dayEnd:FACTORY.dayEnd, workdays:FACTORY.workdays.slice() };
-      await saveRules();
-      $('#rsRulesOverlay').classList.add('hidden');
-      render();
-      showToast('Rules reset to default');
-    });
-
-    // digest
-    $$('.dg-tab').forEach(t => t.addEventListener('click', () => setPane(t.dataset.rspane)));
-    $('#rsNote').addEventListener('input', function(){
-      storageSet(K_DRAFT, this.value);
-      $('#rsNoteCount').textContent = this.value.length + ' / 600';
-    });
-    $('#rsNote').addEventListener('blur', renderPreview);
-    $('#rsCopyBtn').addEventListener('click', () => copyText($('#rsPreview').textContent, 'Digest preview'));
-    $('#rsArchCopyBtn').addEventListener('click', () => copyText($('#rsArchPre').textContent, 'Digest'));
-    $('#rsArchReceiptBtn').addEventListener('click', () => {
-      if(archiveViewing !== null) openReceipt(digests[archiveViewing]);
-    });
-    $('#rsArchList').addEventListener('click', (e) => {
-      const row = e.target.closest('[data-idx]');
-      if(!row) return;
-      archiveViewing = Number(row.dataset.idx);
-      renderArchive();
-    });
-    $('#rsArchBack').addEventListener('click', () => { archiveViewing = null; renderArchive(); });
-    $('#rsRbDismiss').addEventListener('click', () => {
-      dismissAt = Date.now();
-      storageSet(K_DISMISS, dismissAt);
-      $('#rsSealBanner').classList.remove('show');
-    });
-    $('#rsRbCta').addEventListener('click', openDigest);
-
-    $('#rsSealBtn').addEventListener('click', async () => {
-      const t = periodTotals();
-      if(t.logs === 0){ showToast('Nothing to seal — no restocks this period'); return; }
-      const ok = await appConfirm(t.logs + ' ' + (t.logs === 1 ? 'entry is' : 'entries are') +
-        ' archived into the digest and cleared from the log. Reversible until the next restock is logged.',
-        { title:'Seal digest #' + (digests.length + 1) + '?', okLabel:'Seal & clear', danger:true });
-      if(!ok) return;
-
-      haptic('success');
-      const d = computeDigest();
-      d.note = $('#rsNote').value.trim();
-      d.sealedAt = Date.now();
-      d.to = d.sealedAt;
-      digests.unshift(d);
-
-      // Today's clock never reads yesterday's stamps, so the log clears
-      // outright — nothing needs carrying forward.
-      RS_FLOORS.forEach(f => { log[f.id] = []; });
-
-      await saveDigests();
-      await saveLog();
-      await storageSet(K_DRAFT, '');
-      dismissAt = 0;
-      await storageSet(K_DISMISS, 0);
-
-      $('#rsNote').value = '';
-      archiveViewing = 0;
-      renderPreview(); renderArchive(); setPane('rsPaneArchive');
-      render();
-      $('#rsDigestOverlay').classList.add('hidden');
-      openReceipt(d);
-    });
-
-    $('#rsUnsealBtn').addEventListener('click', async () => {
-      if(archiveViewing !== 0 || !unsealEligible()) return;
-      const d = digests[0];
-      const ok = await appConfirm('The ' + d.totals.logs +
-        ' archived stamps go back into the log and this digest is removed. Your note is restored as a draft.',
-        { title:'Unseal digest #' + d.seq + '?', okLabel:'Unseal', danger:true });
-      if(!ok) return;
-      RS_FLOORS.forEach(f => {
-        const restore = (d.floors[f.id] && d.floors[f.id].stamps) || [];
-        const seen = {};
-        log[f.id] = allEntries(f.id).concat(restore)
-          .filter(t => (seen[t] ? false : (seen[t] = 1, true)))
-          .sort((a,b) => b-a);
-      });
-      digests.shift();
-      await saveDigests(); await saveLog();
-      if(d.note) await storageSet(K_DRAFT, d.note);
-      $('#rsNote').value = d.note || '';
-      archiveViewing = null;
-      renderPreview(); renderArchive(); setPane('rsPaneCurrent');
-      render();
-      showToast('Digest #' + d.seq + ' unsealed');
-    });
-
-    $('#rsSaveFileBtn').addEventListener('click', () => { if(receiptDigest) saveDigestFile(receiptDigest); });
-    $('#rsRcCopyBtn').addEventListener('click', () => { if(receiptDigest) copyText(receiptText(receiptDigest), 'Receipt'); });
-  }
-
-  // The restock-only fixed buttons are shown by body.on-restock. Rather than
-  // trusting every exit path to clear it, hook navigation once so the class
-  // always matches the screen actually on display.
   const _origShowScreen = showScreen;
-  // Screen depth drives transition direction: deeper slides in from the
-  // right, shallower from the left, same depth swaps softly in place.
-  const NAV_DEPTH = { homeScreen:0, checklistScreen:1, restockScreen:1, historyScreen:2 };
+  const NAV_DEPTH = { homeScreen:0, checklistScreen:1, historyScreen:2 };
   showScreen = function(name){
     const prevEl = document.querySelector('.screen.active');
     const prev = prevEl ? prevEl.id : null;
@@ -11024,14 +9726,12 @@ let rsApplyScrollTopPref = () => {};
     }
     _origShowScreen(name);
     if(changing){
-      // Content rendered during the next ~900ms cascades in; anything that
-      // re-renders after that (a status change, a logged restock) doesn't.
+      // Content rendered during the next ~900ms cascades in; later re-renders don't.
       const el = document.getElementById(name);
       if(el){
         // Hold every entrance animation at its first frame until the new
-        // screen's first (heavy) layout and paint have landed. Otherwise the
-        // animation clock runs during that work and the opening frames are
-        // skipped — the motion starts mid-way and looks choppy.
+        // screen's first (heavy) layout and paint have landed, so the motion
+        // doesn't start mid-way.
         el.classList.add('os-hold');
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('os-hold')));
         el.classList.add('os-entering');
@@ -11039,40 +9739,8 @@ let rsApplyScrollTopPref = () => {};
         el._osEnterT = setTimeout(() => el.classList.remove('os-entering'), 900);
       }
     }
-    document.body.classList.toggle('on-restock', name === 'restockScreen');
-    /* on-checklist drives the fixed collapse arrow. It used to be cleared by
-       individual back buttons, so any other exit left the arrow stranded on
-       the next screen. Deriving it from the active screen makes that
-       impossible. */
     document.body.classList.toggle('on-checklist', name === 'checklistScreen');
-    if(name !== 'restockScreen' && tickTimer){ clearInterval(tickTimer); tickTimer = null; }
   };
-
-  // ---------- entry point ----------
-  openRestockScreen = async function(){
-    if(!loaded){
-      await loadAll();
-      dismissAt = await storageGet(K_DISMISS, 0) || 0;
-      applyScrollTopPref();
-    }
-    wireOnce();
-    setHeaderCollapsed(settings.collapseHeader);
-    showScreen('restockScreen');
-    render();
-    window.scrollTo({ top:0 });
-    if(tickTimer) clearInterval(tickTimer);
-    tickTimer = setInterval(tick, 15e3);
-  };
-
-  document.addEventListener('visibilitychange', () => {
-    if(!document.hidden && $('#restockScreen.active')) tick();
-  });
-
-  // Load prefs early so the scroll-top setting applies before first entry.
-  (async () => {
-    const s = await storageGet(K_SETTINGS, null);
-    if(s && s.showScrollTop === false) document.body.classList.add('no-scrolltop');
-  })();
 })();
 
 init();
