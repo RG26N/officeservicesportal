@@ -3592,6 +3592,33 @@
     box-shadow:0 0 0 2px var(--paper); }
   @media (prefers-reduced-motion: reduce){ .cl-search-wrap, .cl-search-inner{ transition:none; } }
 
+
+  /* ============ v6.2: flavors ============ */
+  .ir-flv{ position:relative; z-index:1; display:flex; flex-direction:column; gap:6px; padding:0 10px 10px 88px; background:var(--surface); }
+  @media (max-width:360px){ .ir-flv{ padding-left:12px; } }
+  .ir-flv-row{ display:flex; align-items:center; gap:8px; min-height:44px; }
+  .ir-flv-name{ flex:1; min-width:0; font-family:var(--font-sans); font-size:14px; font-weight:550; line-height:1.25; color:var(--ink-2);
+    overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere; }
+  .ir-flv-del{ position:relative; width:32px; height:32px; flex-shrink:0; padding:0; border:none; border-radius:999px; background:transparent; color:var(--muted);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .ir-flv-del::after{ content:''; position:absolute; inset:-6px; }
+  .ir-flv-del svg{ width:14px; height:14px; }
+  .ir-flv-add{ position:relative; align-self:flex-start; display:inline-flex; align-items:center; gap:6px; min-height:38px; margin-top:2px; padding:0 14px 0 11px;
+    border:1px solid var(--rule-strong); border-radius:999px; background:var(--surface); color:var(--ink-2);
+    font-family:var(--font-sans); font-size:13.5px; font-weight:650; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out); }
+  .ir-flv-add::after{ content:''; position:absolute; inset:-4px; }
+  .ir-flv-add svg{ width:15px; height:15px; color:var(--muted); transition:transform var(--dur-2) var(--ease-out), color var(--dur-1) var(--ease-out); }
+  .ir-flv-add:active{ background:var(--paper-alt); }
+  .ir-flv-add.on{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .ir-flv-add.on svg{ color:var(--paper); transform:rotate(45deg); }
+  .flv-pop{ transform-origin:calc(100% - var(--tail-right, 14px) - 6px) top; }
+  .flv-pop .hp-view{ min-width:0; width:min(260px, calc(100vw - 24px)); max-height:min(320px, 52vh); overflow-y:auto; overscroll-behavior:contain; }
+  .flv-pop .hp-opt span{ white-space:normal; line-height:1.25; padding:10px 0; }
+  .flv-pop .hp-opt em{ font-style:normal; font-family:var(--font-mono); font-size:12.5px; color:var(--muted); }
+  #itfFlavors{ display:block; width:100%; box-sizing:border-box; min-height:76px; padding:10px 12px; resize:vertical; border:1px solid var(--rule-strong);
+    border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); font-family:var(--font-sans); font-size:16px; line-height:1.45; }
+
 </style>
 </head>
 <body>
@@ -3907,6 +3934,10 @@
     <div class="field">
       <label for="itfNotes">Notes (optional)</label>
       <input id="itfNotes" type="text" placeholder="e.g. prefer the smaller size next time">
+    </div>
+    <div class="field">
+      <label for="itfFlavors">Flavors (optional, one per line)</label>
+      <textarea id="itfFlavors" rows="3" placeholder="e.g. Chocolate Chip" autocapitalize="words"></textarea>
     </div>
     <div class="checkbox-row" id="itfPermRow">
       <input type="checkbox" id="itfPermanent">
@@ -4620,12 +4651,12 @@ function closeAmazonEmbed(){
   document.getElementById('amazonEmbedOverlay').classList.add('hidden');
   document.body.style.overflow = '';
 }
-const SEED_DATA = [{"name": "Waters", "items": [{"id": "i0", "name": "Harmless Harvest Organic Coconut Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 75.48, "weight": "16fl oz", "packCount": 12}, {"id": "i1", "name": "Hint Still Water, Blackberry, Plastic Bottles", "vendor": "Fresh Direct", "price": 19.49, "weight": "16fl oz", "packCount": 12}, {"id": "i2", "name": "Once Upon a Coconut 100% Pure Coconut Water (10.8oz)", "vendor": "Fresh Direct", "price": 3.69}, {"id": "i3", "name": "Poland Spring 100% Natural Spring Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 15.29, "weight": "3L", "packCount": 6}, {"id": "i4", "name": "Poland Spring 100% Natural Spring Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 8.39, "weight": "16.9fl oz", "packCount": 24}, {"id": "i5", "name": "S.Pellegrino Sparkling Natural Mineral Water (24ct, 16.9oz)", "vendor": "Fresh Direct", "price": 28.99}, {"id": "i6", "name": "Saratoga Natural Spring Water, Glass Bottles", "vendor": "Fresh Direct", "price": 52.56, "weight": "12fl oz", "packCount": 24}, {"id": "i9", "name": "vitaminwater zero sugar nutrient enhanced water beverage, xxx (açai-blueberry-pomegranate), Plastic Bottles", "vendor": "Fresh Direct", "price": 11.19, "weight": "16.9fl oz", "packCount": 6}, {"id": "cmrdmni4f5q", "name": "S.Pellegrino Sparkling Natural Mineral Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 30.99, "weight": "16.9fl oz", "packCount": 24}, {"id": "cmrdsraz8ll", "name": "Saratoga Sparkling Spring Water, Glass Bottles", "vendor": "Fresh Direct", "price": 52.56, "weight": "12fl oz", "packCount": 24}, {"id": "cmrdvoya6j4", "name": "Harmless Harvest Organic Coconut Water", "vendor": "Fresh Direct", "price": 5.69, "weight": "10oz"}, {"id": "cmrirkuyni1", "name": "vitaminwater zero sugar nutrient enhanced water beverage, rise (orange), Plastic Bottles", "vendor": "Fresh Direct", "price": 11.19, "weight": "16.9fl oz", "packCount": 6}, {"id": "cmrirlvwq3b", "name": "vitaminwater zero sugar nutrient enhanced water beverage, squeezed (lemonade), Plastic Bottle", "vendor": "Fresh Direct", "price": 3.19, "weight": "20fl oz"}]}, {"name": "Fridge Snacks", "items": [{"id": "i10", "name": "Boar's Head Sliced Pepperoni", "vendor": "Fresh Direct", "price": 5.79, "weight": "6oz"}, {"id": "i11", "name": "FreshDirect Egg Salad, Regular", "vendor": "Fresh Direct", "price": 8.79, "weight": "16oz"}, {"id": "i12", "name": "Mini Babybel Snack Cheese, Original", "vendor": "Fresh Direct", "price": 12.79, "weight": "8.5oz", "packCount": 12}, {"id": "i13", "name": "Mush Ready-to-Eat Oats, Peanut Butter", "vendor": "Fresh Direct", "price": 22.32, "weight": "5.5oz", "packCount": 8}, {"id": "i14", "name": "Mush Ready-to-Eat Oats, Vanilla Bean", "vendor": "Fresh Direct", "price": 22.72, "weight": "5.5oz", "packCount": 8}, {"id": "i15", "name": "Perfect Bar Protein Bars, Peanut Butter, Snack Size", "vendor": "Fresh Direct", "price": 11.59, "weight": "0.88oz", "packCount": 8}, {"id": "i16", "name": "Sabra Hummus Singles, Classic, Case", "vendor": "Fresh Direct", "price": 12.19, "weight": "2oz", "packCount": 16}, {"id": "i17", "name": "Sabra Snackers, Classic Hummus & Pretzels", "vendor": "Fresh Direct", "price": 3.69, "weight": "4.56oz"}, {"id": "i18", "name": "Sargento Colby-Jack Snack Sticks", "vendor": "Fresh Direct", "price": 8.19, "weight": "0.75oz", "packCount": 12}, {"id": "i19", "name": "Tillamook Sharp White Cheddar Snack Portions", "vendor": "Fresh Direct", "price": 7.39, "weight": "7.5oz", "packCount": 10}, {"id": "cmrdmqvm750", "name": "Perfect Bar Protein Bars, Dark Chocolate Chip Peanut Butter with Sea Salt, Snack Size", "vendor": "Fresh Direct", "price": 11.59, "weight": "0.88oz", "packCount": 8}, {"id": "cmrdtujx9kg", "name": "Mush Ready-to-Eat Oats, Vanilla Bean Co", "vendor": "Fresh Direct", "price": 2.99, "weight": "5.5oz"}, {"id": "cmrf4yetyix", "name": "Mush Ready-to-Eat Overnight Oats, Peanut Butter", "vendor": "Fresh Direct", "price": 2.79, "weight": "5.5oz"}, {"id": "cmrf8xadsw", "name": "Olli Salumeria Snack Pack, Genoa & Fontina", "vendor": "Fresh Direct", "price": 52.9, "weight": "2oz", "packCount": 10}]}, {"name": "Freezer Snacks", "items": [{"id": "i20", "name": "Outshine Fruit Bars", "vendor": "Fresh Direct", "price": 5.79, "weight": "2.4oz", "packCount": 6}, {"id": "i21", "name": "Yasso Frozen Greek Yogurt Sandwiches, Vanilla Bean", "vendor": "Fresh Direct", "price": 7.39, "weight": "3.5fl oz", "packCount": 3}, {"id": "i22", "name": "Woodstock Fruit Bars", "vendor": "Fresh Direct", "price": 6.99, "weight": "2.87fl oz", "packCount": 4}]}, {"name": "Other Beverages", "items": [{"id": "i23", "name": "Bai Antioxidant Infusion Drink, Coconut", "vendor": "Fresh Direct", "price": 40.93, "weight": "18oz", "packCount": 12}, {"id": "i24", "name": "Chobani 20g Protein Greek Yogurt Drink, Mixed Berry Vanilla", "vendor": "Fresh Direct", "price": 4.19, "weight": "10fl oz"}, {"id": "i25", "name": "Core Power Elite High Protein Milk Shake, Chocolate, Plastic Bottle, Case", "vendor": "Fresh Direct", "price": 69.48, "weight": "14fl oz", "packCount": 12}, {"id": "i29", "name": "Ito En Oi Ocha Traditional Tea, Unsweetened Green", "vendor": "Fresh Direct", "price": 47.77, "weight": "16.9oz", "packCount": 12}, {"id": "i43", "name": "Vive Organic Immunity Boost: Original", "vendor": "Fresh Direct", "price": 53.47, "weight": "2oz", "packCount": 12}, {"id": "cmrdljoc91f", "name": "Core Power Elite High Protein Milk Shake, Vanilla, Plastic Bottle, Case", "vendor": "Fresh Direct", "price": 69.48, "weight": "14fl oz", "packCount": 12}, {"id": "cmrdlm9z0aq", "name": "Vive Organic Immunity Boost, Elderberry, Plastic Bottles", "vendor": "Fresh Direct", "price": 50.28, "weight": "2fl oz", "packCount": 12}]}, {"name": "Fresh Produce", "items": [{"id": "i44", "name": "Bosc Pear", "vendor": "Fresh Direct", "price": 1.39, "weight": "approx. 0.5lb"}, {"id": "i45", "name": "Driscoll's Blackberries", "vendor": "Fresh Direct", "price": 5.29, "weight": "approx. 6oz"}, {"id": "i46", "name": "Driscoll's Organic Raspberries", "vendor": "Fresh Direct", "price": 7.39, "weight": "6oz"}, {"id": "i47", "name": "Equal Exchange Fair Trade Organic Bananas", "vendor": "Fresh Direct", "price": 3.19, "weight": "5-7ct, 2-3lb"}, {"id": "i48", "name": "Family Tree Farms Jumbo Ultra-Premium Blueberries", "vendor": "Fresh Direct", "price": 10.49, "weight": "approx. 9.8oz"}, {"id": "i49", "name": "Fresh Cubed Mango", "vendor": "Fresh Direct", "price": 8.39, "weight": "approx. 8oz"}, {"id": "i50", "name": "Lemons", "vendor": "Fresh Direct", "price": 1.19, "weight": "approx. 0.25lb"}, {"id": "i51", "name": "Limes", "vendor": "Fresh Direct", "price": 1.19, "weight": "approx. 0.2lb"}, {"id": "i52", "name": "Mandarin Clementines", "vendor": "Fresh Direct", "price": 6.29, "weight": "15-20ct, approx. 3lb bag"}, {"id": "i53", "name": "Organic Bartlett Pear", "vendor": "Fresh Direct", "price": 1.79, "weight": "0.5lb"}, {"id": "i54", "name": "Organic Granny Smith Apples", "vendor": "Fresh Direct", "price": 9.49, "weight": "approx. 2lb", "packCount": 4}, {"id": "i55", "name": "Organic Mint", "vendor": "Fresh Direct", "price": 3.19, "weight": "approx. 2oz"}, {"id": "i56", "name": "Rainier Organic Honeycrisp Apples", "vendor": "Fresh Direct", "price": 10.49, "weight": "approx. 2lbs", "packCount": 4}]}, {"name": "Chips", "items": [{"id": "i60", "name": "Cheez-It Crackers", "vendor": "Fresh Direct", "price": 9.49, "weight": "1oz", "packCount": 12}, {"id": "i63", "name": "Frito-Lay Baked & Popped Mix Variety Pack", "vendor": "Fresh Direct", "price": 13.69, "packCount": 18}, {"id": "i64", "name": "Frito-Lay Classic Mix Variety Pack, Party Size", "vendor": "Fresh Direct", "price": 19.99, "packCount": 28}, {"id": "i65", "name": "Frito-Lay Flavor Mix Variety Pack", "vendor": "Fresh Direct", "price": 13.69, "weight": "1oz", "packCount": 18}, {"id": "i67", "name": "Kettle Brand Potato Chips Variety Pack", "vendor": "Fresh Direct", "price": 18.39, "weight": "1oz", "packCount": 20}, {"id": "i69", "name": "LesserEvil Organic Popcorn Snack Packs, Himalayan Pink Salt", "vendor": "Fresh Direct", "price": 11.19, "weight": "0.46oz", "packCount": 10}, {"id": "i70", "name": "Popchips Potato Popped Chip Snack, Barbeque and Original Variety Pack", "vendor": "Fresh Direct", "price": 9.99, "weight": "0.8oz", "packCount": 6}, {"id": "i74", "name": "SkinnyPop Popcorn, Original", "vendor": "Fresh Direct", "price": 6.99, "weight": "0.65oz", "packCount": 6}, {"id": "i77", "name": "Snack Factory Pretzel Crisps Packs, Original", "vendor": "Fresh Direct", "price": 9.49, "weight": "1oz", "packCount": 10}, {"id": "i78", "name": "Snyder's of Hanover 100-Calorie Pretzel Packs, Mini & Sticks", "vendor": "Fresh Direct", "price": 15.29, "weight": "0.92oz", "packCount": 20}, {"id": "i79", "name": "Stacy's Pita Chips (6ct, 1oz)", "vendor": "Fresh Direct", "price": 5.79}]}, {"name": "Spreads/Sauces/Toppings", "items": [{"id": "i80", "name": "Bonne Maman Strawberry Preserves", "vendor": "Fresh Direct", "price": 8.59, "weight": "13oz"}, {"id": "i81", "name": "Breakstone's All Natural Salted Whipped Butter", "vendor": "Fresh Direct", "price": 5.49, "weight": "8oz"}, {"id": "i83", "name": "Colavita Red Wine Vinegar, Aged", "vendor": "Fresh Direct", "price": 5.99, "weight": "17fl oz"}, {"id": "i84", "name": "Gold's Deli Mustard", "vendor": "Fresh Direct", "price": 3.19, "weight": "9oz"}, {"id": "i85", "name": "Graza Extra Virgin Olive Oil, Drizzle, Finishing Oil", "vendor": "Fresh Direct", "price": 25.99, "weight": "16.9fl oz"}, {"id": "i86", "name": "Graza Extra Virgin Olive Oil, Sizzle, Cooking Oil (25.35fl)", "vendor": "Fresh Direct", "price": 21.19}, {"id": "i88", "name": "Peanut Butter & Co. Old Fashioned Smooth", "vendor": "Fresh Direct", "price": 8.99, "weight": "16oz"}, {"id": "i89", "name": "Philadelphia Cream Cheese Spread, Original", "vendor": "Fresh Direct", "price": 6.19, "weight": "8oz"}, {"id": "i90", "name": "Ronnybrook Salted European Style Butter", "vendor": "Fresh Direct", "price": 8.79, "weight": "8oz"}, {"id": "i91", "name": "Santa Cruz Organic Dark Roasted Peanut Butter, Crunchy", "vendor": "Fresh Direct", "price": 9.99, "weight": "16oz"}, {"id": "i92", "name": "Stiles Apiaries 100% Pure Honey", "vendor": "Fresh Direct", "price": 11.59, "weight": "16oz"}, {"id": "i94", "name": "Wholesome Sweeteners Organic Blue Agave", "vendor": "Fresh Direct", "price": 11.59, "weight": "23.5oz"}, {"id": "i95", "name": "Yamasa Tamari (Wheat-Free and Organic Soy Sauce)", "vendor": "Fresh Direct", "price": 7.99, "weight": "5fl oz"}, {"id": "cmrdprp584u", "name": "Justin's Peanut Butter Spread, Honey", "vendor": "Fresh Direct", "price": 8.39, "weight": "16oz"}, {"id": "cmrdqthr7im", "name": "Kodiak Oatmeal Power Cups, Maple & Brown Sugar", "vendor": "Fresh Direct", "price": 50.28, "weight": "2.12oz", "packCount": 12}]}, {"name": "Utilities", "items": [{"id": "i102", "name": "Bounty 1-Ply Quilted Napkins, White", "vendor": "Fresh Direct", "price": 5.79, "packCount": 200}, {"id": "i103", "name": "Bounty 2-Ply Doubles Paper Towels, Select-a-Size", "vendor": "Fresh Direct", "price": 30.69, "weight": "82 sheets", "packCount": 12}, {"id": "i105", "name": "Clorox Disinfecting Cleaning Wipes Bleach Free, Crisp Lemon", "vendor": "Fresh Direct", "price": 7.69, "packCount": 75}, {"id": "i124", "name": "Method Foam Hand Wash", "vendor": "Fresh Direct", "price": 6.99, "weight": "10fl oz"}, {"id": "i126", "name": "Method Multi-Surface All Purpose Cleaner, French Lavender", "vendor": "Fresh Direct", "price": 6.99, "weight": "28oz"}, {"id": "i133", "name": "Repurpose Compostable Forks", "vendor": "Fresh Direct", "price": 7.39, "packCount": 24}, {"id": "i134", "name": "Repurpose Compostable Heavy Duty Bowls", "vendor": "Fresh Direct", "price": 7.39, "weight": "16oz", "packCount": 20}, {"id": "i135", "name": "Repurpose Compostable Heavy Duty Plates", "vendor": "Fresh Direct", "price": 13.19, "weight": "10\"", "packCount": 44}, {"id": "cmrdne0mh69", "name": "Carefree Heavy Duty Plastic Spoons, White", "vendor": "Fresh Direct", "price": 8.39, "packCount": 100}, {"id": "cmrdvxqsgkz", "name": "Bounty 2-Ply Doubles Plus Paper Towels, Select-A-Size", "vendor": "Fresh Direct", "price": 11.19, "weight": "103 sheets", "packCount": 2}]}, {"name": "Office Supplies", "items": []}, {"name": "Cold Brews/Coffee", "items": [{"id": "i159", "name": "La Colombe Cold Brew Coffee, Brazilian, Cans", "vendor": "Fresh Direct", "price": 13.69, "weight": "9fl oz", "packCount": 4}, {"id": "i161", "name": "Starbucks Coffee Nitro Cold Brew Coffee, Vanilla Sweet Cream, Can", "vendor": "Fresh Direct", "price": 4.79, "weight": "9.6fl oz"}, {"id": "i163", "name": "Wandering Bear Organic Cold Brew, Decaf Black", "vendor": "Fresh Direct", "price": 15.29, "weight": "32fl oz"}, {"id": "i165", "name": "Bluestone Lane Coffee Flagstaff Ground Coffee (12oz)", "vendor": "Fresh Direct", "price": 19.49}, {"id": "cmrdn6qokmx", "name": "Wandering Bear Cold Brew Coffee, Black", "vendor": "Fresh Direct", "price": 15.79, "weight": "32oz"}]}, {"name": "Breakfast", "items": [{"id": "i167", "name": "Chobani All Natural Non-Fat Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.69, "weight": "5.3oz", "packCount": 4}, {"id": "i168", "name": "Chobani Non-Fat Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.79, "weight": "32oz"}, {"id": "i169", "name": "Chobani Whole Milk Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.79, "weight": "32oz"}, {"id": "i170", "name": "Fage TOTAL 0% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.59, "weight": "32oz"}, {"id": "i171", "name": "Fage TOTAL 0% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 27.48, "weight": "5.3oz", "packCount": 12}, {"id": "i172", "name": "Fage TOTAL 0% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 2.29, "weight": "5.3oz"}, {"id": "i173", "name": "Fage TOTAL 5% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.59, "weight": "32oz"}, {"id": "i174", "name": "Purely Elizabeth Ancient Grain Granola, Original", "vendor": "Fresh Direct", "price": 10.99, "weight": "12oz"}, {"id": "i175", "name": "Thomas' English Muffins, Original", "vendor": "Fresh Direct", "price": 4.69, "weight": "12oz", "packCount": 6}, {"id": "i176", "name": "Mountainside Farms Cage Free Hard-Cooked Eggs", "vendor": "Fresh Direct", "price": 5.19, "weight": "9.3oz", "packCount": 6}, {"id": "i177", "name": "Kodiak Power Waffles, Blueberry", "vendor": "Fresh Direct", "price": 7.99, "weight": "10.72oz", "packCount": 8}]}, {"name": "Soda/Seltzer", "items": [{"id": "i178", "name": "Canada Dry Sparkling Seltzer Water, Original, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "i179", "name": "Canada Dry Sparkling Seltzer Water, Original (12ct, 12oz)", "vendor": "Fresh Direct", "price": 10.19}, {"id": "i180", "name": "Celsius Sparkling Energy Drink, Variety Pack, Cans", "vendor": "Fresh Direct", "price": 26.29, "weight": "12fl oz", "packCount": 12}, {"id": "i181", "name": "Coca-Cola Cola Fridge Pack, Classic (12ct, 12oz)", "vendor": "Fresh Direct", "price": 10.49}, {"id": "i182", "name": "Coca-Cola Diet Cola, Fridge Pack, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "i183", "name": "Coca-Cola Diet Cola, Cans", "vendor": "Fresh Direct", "price": 17.99, "weight": "12fl oz", "packCount": 24}, {"id": "i184", "name": "LaCroix Sparkling Water, Berry, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i185", "name": "LaCroix Sparkling Water, Pamplemousse (Grapefruit), Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i186", "name": "LaCroix Sparkling Water, Passionfruit, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i187", "name": "LaCroix Sparkling Water, Razz-Cranberry, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i189", "name": "Olipop 6g Fiber Prebiotic Soda, Cream Soda, Cans", "vendor": "Fresh Direct", "price": 11.79, "weight": "12fl oz", "packCount": 4}, {"id": "i190", "name": "Maison Perrier Sparkling Water, Grapefruit, Cans", "vendor": "Fresh Direct", "price": 9.79, "weight": "11.15fl oz", "packCount": 8}, {"id": "i191", "name": "Maison Perrier Sparkling Water, Lime, Cans", "vendor": "Fresh Direct", "price": 9.79, "weight": "11.15fl oz", "packCount": 8}, {"id": "i192", "name": "Maison Perrier Sparkling Water, Peach, Cans", "vendor": "Fresh Direct", "price": 9.79, "weight": "11.15fl oz", "packCount": 8}, {"id": "i193", "name": "Poppi Prebiotic Soda, Variety Pack, Cans", "vendor": "Fresh Direct", "price": 20.69, "weight": "12fl oz", "packCount": 8}, {"id": "i194", "name": "San Pellegrino Sparkling Fruit Beverage, Aranciata Rossa (Blood Orange), Cans", "vendor": "Fresh Direct", "price": 9.99, "weight": "11.15fl oz", "packCount": 6}, {"id": "i195", "name": "San Pellegrino Sparkling Fruit Beverage, Limonata (Lemon), Cans", "vendor": "Fresh Direct", "price": 9.99, "weight": "11.15fl oz", "packCount": 6}, {"id": "i197", "name": "Spindrift Sparkling Water, Lemon, Cans", "vendor": "Fresh Direct", "price": 25.17, "weight": "12fl oz", "packCount": 24}, {"id": "cmrdmdw5f6k", "name": "Spindrift Sparkling Water, Blood Orange Tangerine, Cans", "vendor": "Fresh Direct", "price": 25.17, "weight": "12fl oz", "packCount": 24}, {"id": "cmrdmey2w27", "name": "LaCroix Sparkling Water, Lemon, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "cmrdn5g8njj", "name": "Olipop 6g Fiber Prebiotic Soda, Classic Grape, Cans", "vendor": "Fresh Direct", "price": 11.79, "weight": "12fl oz", "packCount": 4}, {"id": "cmrdq2b8nba", "name": "LaCroix Sparkling Water, Lime, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "cmrdujut218", "name": "Coca-Cola Cola, Classic, Fridge Pack, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "cmrdulzb0cw", "name": "Coca-Cola Cola, Zero Sugar, Fridge Pack, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "cmrf521seli", "name": "Spindrift Sparkling Water, Blood Orange Tangerine, Cans", "vendor": "Fresh Direct", "price": 8.39, "weight": "12fl oz", "packCount": 8}, {"id": "cmrf53o3of2", "name": "Spindrift Sparkling Water, Lemon, Cans", "vendor": "Fresh Direct", "price": 8.39, "weight": "12fl oz", "packCount": 8}, {"id": "cmrf9mf1b11", "name": "Spindrift Sparkling Water, Pink Lemonade, Cans", "vendor": "Fresh Direct", "price": 8.39, "weight": "12fl oz", "packCount": 8}]}, {"name": "Milk/Creamer", "items": [{"id": "i198", "name": "Chobani Coffee Creamer, Vanilla", "vendor": "Fresh Direct", "price": 7.39, "weight": "24fl oz"}, {"id": "i199", "name": "Just FreshDirect Whole Milk, Plastic Bottle", "vendor": "Fresh Direct", "price": 4.69, "weight": "1/2 gallon"}, {"id": "i200", "name": "MALK Organic Oat Milk, Original, Plastic Bottle", "vendor": "Fresh Direct", "price": 8.59, "weight": "28fl oz"}, {"id": "i201", "name": "Oatly Full Fat Oatmilk, Carton", "vendor": "Fresh Direct", "price": 6.29, "weight": "64fl oz"}, {"id": "i202", "name": "Oatly Oatmilk, Barista Edition, Carton", "vendor": "Fresh Direct", "price": 6.79, "weight": "32fl oz"}, {"id": "i203", "name": "Organic Valley Half & Half", "vendor": "Fresh Direct", "price": 4.99, "weight": "1 pint"}, {"id": "i204", "name": "Organic Valley Half & Half", "vendor": "Fresh Direct", "price": 7.59, "weight": "1 quart"}, {"id": "i205", "name": "Silk Almondmilk, Unsweetened, Carton", "vendor": "Fresh Direct", "price": 5.29, "weight": "64fl oz"}, {"id": "i206", "name": "Silk Coconutmilk, Unsweetened, Carton", "vendor": "Fresh Direct", "price": 6.49, "weight": "64fl oz"}, {"id": "i207", "name": "Three Trees Organic Unsweetened Almond Milk, Original", "vendor": "Fresh Direct", "price": 9.49, "weight": "28oz"}, {"id": "i208", "name": "Tuscan Dairy Farms Fat Free Milk", "vendor": "Fresh Direct", "price": 3.69, "weight": "1 Pint"}, {"id": "i209", "name": "Organic Valley Whole Milk", "vendor": "Fresh Direct", "price": 3.69, "weight": "32oz"}, {"id": "cmrdw433n68", "name": "Tuscan Dairy Farms DairyPure Half & Half", "vendor": "Fresh Direct", "price": 4.19, "weight": "1 pint"}, {"id": "cmrezn9knmy", "name": "Tuscan Dairy Farms Whole Milk, Plastic Bottle", "vendor": "Fresh Direct", "price": 3.69, "weight": "1 quart"}, {"id": "cmrezv4zv17", "name": "Tuscan Dairy Farms Fat Free Milk, Plastic Bottle", "vendor": "Fresh Direct", "price": 3.69, "weight": "1 quart"}, {"id": "cmrf4u0s9kv", "name": "Oatly Oatmilk Creamer, Vanilla", "vendor": "Fresh Direct", "price": 6.49, "weight": "32 fl oz"}, {"id": "cmrf8ap00q6", "name": "MALK Organic Almond Milk, Unsweetened, Plastic Bottle", "vendor": "Fresh Direct", "price": 8.59, "weight": "28fl oz"}]}, {"name": "Bars and Bites", "items": [{"id": "i210", "name": "Aloha Organic Plant-Based Protein Bar, Any Flavor", "vendor": "Fresh Direct", "price": 35.19, "weight": "1.98oz", "packCount": 12}, {"id": "i211", "name": "Annie's Organic Bunny Fruit Snacks Variety Pack, Summer Strawberry & Berry Patch", "vendor": "Fresh Direct", "price": 17.39, "weight": "0.7oz", "packCount": 22}, {"id": "i213", "name": "Barebells Protein Bar, Chocolate Dough", "vendor": "Fresh Direct", "price": 15.29, "weight": "1.94oz", "packCount": 4}, {"id": "i217", "name": "David Protein Bars, Any Flavor", "vendor": "Fresh Direct", "price": 46.79, "weight": "2.05oz", "packCount": 12}, {"id": "i223", "name": "Just FreshDirect Dark Chocolate Covered Almonds, Family-Size Tub", "vendor": "Fresh Direct", "price": 25.79, "weight": "36oz"}, {"id": "i224", "name": "Justin's Mini Peanut Butter Cups, Dark Chocolate", "vendor": "Fresh Direct", "price": 8.99, "weight": "4.7oz"}, {"id": "i225", "name": "KIND Breakfast Protein Bars, Almond Butter", "vendor": "Fresh Direct", "price": 7.99, "weight": "1.76oz", "packCount": 6}, {"id": "i226", "name": "KIND Minis Variety Pack, Peanut Butter Dark Chocolate and Dark Chocolate Cherry Cashew", "vendor": "Fresh Direct", "price": 23.69, "weight": "0.7oz", "packCount": 20}, {"id": "i227", "name": "Kit Kat Snack Size Chocolate Bars", "vendor": "Fresh Direct", "price": 7.99, "weight": "10.78oz"}, {"id": "i228", "name": "Kodiak Chewy Granola Bar, S'mores", "vendor": "Fresh Direct", "price": 8.39, "weight": "6.17oz", "packCount": 5}, {"id": "i229", "name": "Larabar Fruit & Nut Bars, Any Flavor", "vendor": "Fresh Direct", "price": 13.19, "weight": "1.7oz", "packCount": 6}, {"id": "i232", "name": "Made Good: Mornings Soft Baked Oat Bars, Any Flavor", "vendor": "Fresh Direct", "price": 5.99, "weight": "1.06oz", "packCount": 5}, {"id": "i233", "name": "Made Good Crispy Squares, Strawberry", "vendor": "Fresh Direct", "price": 5.59, "weight": "0.78oz", "packCount": 6}, {"id": "i234", "name": "Nabisco Ritz Peanut Butter Cracker Sandwiches, Packs", "vendor": "Fresh Direct", "price": 6.29, "weight": "1.38oz", "packCount": 8}, {"id": "i235", "name": "Nature's Bakery Fig Bars, Raspberry", "vendor": "Fresh Direct", "price": 6.69, "weight": "2oz", "packCount": 6}, {"id": "i238", "name": "RXBAR Protein Bars, Variety Pack", "vendor": "Fresh Direct", "price": 28.99, "weight": "1.83oz", "packCount": 10}, {"id": "i240", "name": "Snickers Mini Chocolate Bars", "vendor": "Fresh Direct", "price": 8.99, "weight": "9.7oz"}, {"id": "i241", "name": "That's It Fruit Bars, Any Flavor", "vendor": "Fresh Direct", "price": 21.59, "weight": "1.2oz", "packCount": 12}, {"id": "i244", "name": "Think Jerky Grass-Fed Beef Sticks, Original", "vendor": "Fresh Direct", "price": 52.49, "weight": "1oz", "packCount": 20}, {"id": "i246", "name": "Think! High Protein Bars, Any Flavor", "vendor": "Fresh Direct", "price": 27.29, "weight": "2.1oz", "packCount": 10}, {"id": "i248", "name": "Wonderful Pistachios, No Shells Variety Pack", "vendor": "Fresh Direct", "price": 19.99, "weight": "0.75oz", "packCount": 9}, {"id": "cmrf5mezr2", "name": "Mezcla Puff-Crispy Bar, Any Flavor", "vendor": "Fresh Direct", "price": 12.59, "weight": "1.4oz", "packCount": 4}, {"id": "cmrirmzeiw", "name": "Kodiak Chewy Granola Bar, Chocolate Chip", "vendor": "Fresh Direct", "price": 8.39, "weight": "6.17oz", "packCount": 5}]}, {"name": "Keurig Cups", "items": []}, {"name": "Teas", "items": []}];
+const SEED_DATA = [{"name": "Waters", "items": [{"id": "i0", "name": "Harmless Harvest Organic Coconut Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 75.48, "weight": "16fl oz", "packCount": 12}, {"id": "i1", "name": "Hint Still Water, Blackberry, Plastic Bottles", "vendor": "Fresh Direct", "price": 19.49, "weight": "16fl oz", "packCount": 12}, {"id": "i2", "name": "Once Upon a Coconut 100% Pure Coconut Water (10.8oz)", "vendor": "Fresh Direct", "price": 3.69}, {"id": "i3", "name": "Poland Spring 100% Natural Spring Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 15.29, "weight": "3L", "packCount": 6}, {"id": "i4", "name": "Poland Spring 100% Natural Spring Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 8.39, "weight": "16.9fl oz", "packCount": 24}, {"id": "i5", "name": "S.Pellegrino Sparkling Natural Mineral Water (24ct, 16.9oz)", "vendor": "Fresh Direct", "price": 28.99}, {"id": "i6", "name": "Saratoga Natural Spring Water, Glass Bottles", "vendor": "Fresh Direct", "price": 52.56, "weight": "12fl oz", "packCount": 24}, {"id": "i9", "name": "vitaminwater zero sugar nutrient enhanced water beverage, xxx (açai-blueberry-pomegranate), Plastic Bottles", "vendor": "Fresh Direct", "price": 11.19, "weight": "16.9fl oz", "packCount": 6}, {"id": "cmrdmni4f5q", "name": "S.Pellegrino Sparkling Natural Mineral Water, Plastic Bottles", "vendor": "Fresh Direct", "price": 30.99, "weight": "16.9fl oz", "packCount": 24}, {"id": "cmrdsraz8ll", "name": "Saratoga Sparkling Spring Water, Glass Bottles", "vendor": "Fresh Direct", "price": 52.56, "weight": "12fl oz", "packCount": 24}, {"id": "cmrdvoya6j4", "name": "Harmless Harvest Organic Coconut Water", "vendor": "Fresh Direct", "price": 5.69, "weight": "10oz"}, {"id": "cmrirkuyni1", "name": "vitaminwater zero sugar nutrient enhanced water beverage, rise (orange), Plastic Bottles", "vendor": "Fresh Direct", "price": 11.19, "weight": "16.9fl oz", "packCount": 6}, {"id": "cmrirlvwq3b", "name": "vitaminwater zero sugar nutrient enhanced water beverage, squeezed (lemonade), Plastic Bottle", "vendor": "Fresh Direct", "price": 3.19, "weight": "20fl oz"}]}, {"name": "Fridge Snacks", "items": [{"id": "i10", "name": "Boar's Head Sliced Pepperoni", "vendor": "Fresh Direct", "price": 5.79, "weight": "6oz"}, {"id": "i11", "name": "FreshDirect Egg Salad, Regular", "vendor": "Fresh Direct", "price": 8.79, "weight": "16oz"}, {"id": "i12", "name": "Mini Babybel Snack Cheese, Original", "vendor": "Fresh Direct", "price": 12.79, "weight": "8.5oz", "packCount": 12}, {"id": "i13", "name": "Mush Ready-to-Eat Oats, Peanut Butter", "vendor": "Fresh Direct", "price": 22.32, "weight": "5.5oz", "packCount": 8}, {"id": "i14", "name": "Mush Ready-to-Eat Oats, Vanilla Bean", "vendor": "Fresh Direct", "price": 22.72, "weight": "5.5oz", "packCount": 8}, {"id": "i15", "name": "Perfect Bar Protein Bars, Peanut Butter, Snack Size", "vendor": "Fresh Direct", "price": 11.59, "weight": "0.88oz", "packCount": 8}, {"id": "i16", "name": "Sabra Hummus Singles, Classic, Case", "vendor": "Fresh Direct", "price": 12.19, "weight": "2oz", "packCount": 16}, {"id": "i17", "name": "Sabra Snackers, Classic Hummus & Pretzels", "vendor": "Fresh Direct", "price": 3.69, "weight": "4.56oz"}, {"id": "i18", "name": "Sargento Colby-Jack Snack Sticks", "vendor": "Fresh Direct", "price": 8.19, "weight": "0.75oz", "packCount": 12}, {"id": "i19", "name": "Tillamook Sharp White Cheddar Snack Portions", "vendor": "Fresh Direct", "price": 7.39, "weight": "7.5oz", "packCount": 10}, {"id": "cmrdmqvm750", "name": "Perfect Bar Protein Bars, Dark Chocolate Chip Peanut Butter with Sea Salt, Snack Size", "vendor": "Fresh Direct", "price": 11.59, "weight": "0.88oz", "packCount": 8}, {"id": "cmrdtujx9kg", "name": "Mush Ready-to-Eat Oats, Vanilla Bean Co", "vendor": "Fresh Direct", "price": 2.99, "weight": "5.5oz"}, {"id": "cmrf4yetyix", "name": "Mush Ready-to-Eat Overnight Oats, Peanut Butter", "vendor": "Fresh Direct", "price": 2.79, "weight": "5.5oz"}, {"id": "cmrf8xadsw", "name": "Olli Salumeria Snack Pack, Genoa & Fontina", "vendor": "Fresh Direct", "price": 52.9, "weight": "2oz", "packCount": 10}]}, {"name": "Freezer Snacks", "items": [{"id": "i20", "name": "Outshine Fruit Bars", "vendor": "Fresh Direct", "price": 5.79, "weight": "2.4oz", "packCount": 6, "flavors": [{"id": "f1", "name": "Creamy Coconut", "title": "Outshine Fruit Bars, Creamy Coconut", "price": 5.79, "weight": "2.5oz"}, {"id": "f2", "name": "Watermelon", "title": "Outshine Fruit Bars, Watermelon", "price": 5.79, "weight": "2.4oz"}, {"id": "f3", "name": "Lime", "title": "Outshine Fruit Bars, Lime", "price": 5.79, "weight": "2.7oz"}, {"id": "f4", "name": "Mango", "title": "Outshine Fruit Bars, Mango", "price": 5.79, "weight": "14.7fl oz"}, {"id": "f5", "name": "Strawberry", "title": "Outshine Fruit Bars, Strawberry", "price": 5.79, "weight": "2.7oz"}, {"id": "f6", "name": "Pineapple", "title": "Outshine Fruit Bars, Pineapple", "price": 5.79, "weight": "14.7fl oz"}, {"id": "f7", "name": "Cherry Limeade", "title": "Outshine Fruit Bars, Cherry Limeade", "price": 5.79, "weight": "2.9oz"}]}, {"id": "i21", "name": "Yasso Frozen Greek Yogurt Sandwiches, Vanilla Bean", "vendor": "Fresh Direct", "price": 7.39, "weight": "3.5fl oz", "packCount": 3}, {"id": "i22", "name": "Woodstock Fruit Bars", "vendor": "Fresh Direct", "price": 6.99, "weight": "2.87fl oz", "packCount": 4, "flavors": [{"id": "f1", "name": "Mango Tango", "title": "Woodstock Fruit Bars, Mango Tango", "price": 6.99, "weight": "2.87fl oz"}, {"id": "f2", "name": "Berry Medley", "title": "Woodstock Fruit Bars, Berry Medley", "price": 6.99, "weight": "2.87fl oz"}]}]}, {"name": "Other Beverages", "items": [{"id": "i23", "name": "Bai Antioxidant Infusion Drink, Coconut", "vendor": "Fresh Direct", "price": 40.93, "weight": "18oz", "packCount": 12}, {"id": "i24", "name": "Chobani 20g Protein Greek Yogurt Drink, Mixed Berry Vanilla", "vendor": "Fresh Direct", "price": 4.19, "weight": "10fl oz"}, {"id": "i25", "name": "Core Power Elite High Protein Milk Shake, Chocolate, Plastic Bottle, Case", "vendor": "Fresh Direct", "price": 69.48, "weight": "14fl oz", "packCount": 12}, {"id": "i29", "name": "Ito En Oi Ocha Traditional Tea, Unsweetened Green", "vendor": "Fresh Direct", "price": 47.77, "weight": "16.9oz", "packCount": 12}, {"id": "i43", "name": "Vive Organic Immunity Boost: Original", "vendor": "Fresh Direct", "price": 53.47, "weight": "2oz", "packCount": 12}, {"id": "cmrdljoc91f", "name": "Core Power Elite High Protein Milk Shake, Vanilla, Plastic Bottle, Case", "vendor": "Fresh Direct", "price": 69.48, "weight": "14fl oz", "packCount": 12}, {"id": "cmrdlm9z0aq", "name": "Vive Organic Immunity Boost, Elderberry, Plastic Bottles", "vendor": "Fresh Direct", "price": 50.28, "weight": "2fl oz", "packCount": 12}]}, {"name": "Fresh Produce", "items": [{"id": "i44", "name": "Bosc Pear", "vendor": "Fresh Direct", "price": 1.39, "weight": "approx. 0.5lb"}, {"id": "i45", "name": "Driscoll's Blackberries", "vendor": "Fresh Direct", "price": 5.29, "weight": "approx. 6oz"}, {"id": "i46", "name": "Driscoll's Organic Raspberries", "vendor": "Fresh Direct", "price": 7.39, "weight": "6oz"}, {"id": "i47", "name": "Equal Exchange Fair Trade Organic Bananas", "vendor": "Fresh Direct", "price": 3.19, "weight": "5-7ct, 2-3lb"}, {"id": "i48", "name": "Family Tree Farms Jumbo Ultra-Premium Blueberries", "vendor": "Fresh Direct", "price": 10.49, "weight": "approx. 9.8oz"}, {"id": "i49", "name": "Fresh Cubed Mango", "vendor": "Fresh Direct", "price": 8.39, "weight": "approx. 8oz"}, {"id": "i50", "name": "Lemons", "vendor": "Fresh Direct", "price": 1.19, "weight": "approx. 0.25lb"}, {"id": "i51", "name": "Limes", "vendor": "Fresh Direct", "price": 1.19, "weight": "approx. 0.2lb"}, {"id": "i52", "name": "Mandarin Clementines", "vendor": "Fresh Direct", "price": 6.29, "weight": "15-20ct, approx. 3lb bag"}, {"id": "i53", "name": "Organic Bartlett Pear", "vendor": "Fresh Direct", "price": 1.79, "weight": "0.5lb"}, {"id": "i54", "name": "Organic Granny Smith Apples", "vendor": "Fresh Direct", "price": 9.49, "weight": "approx. 2lb", "packCount": 4}, {"id": "i55", "name": "Organic Mint", "vendor": "Fresh Direct", "price": 3.19, "weight": "approx. 2oz"}, {"id": "i56", "name": "Rainier Organic Honeycrisp Apples", "vendor": "Fresh Direct", "price": 10.49, "weight": "approx. 2lbs", "packCount": 4}]}, {"name": "Chips", "items": [{"id": "i60", "name": "Cheez-It Crackers", "vendor": "Fresh Direct", "price": 9.49, "weight": "1oz", "packCount": 12}, {"id": "i63", "name": "Frito-Lay Baked & Popped Mix Variety Pack", "vendor": "Fresh Direct", "price": 13.69, "packCount": 18}, {"id": "i64", "name": "Frito-Lay Classic Mix Variety Pack, Party Size", "vendor": "Fresh Direct", "price": 19.99, "packCount": 28}, {"id": "i65", "name": "Frito-Lay Flavor Mix Variety Pack", "vendor": "Fresh Direct", "price": 13.69, "weight": "1oz", "packCount": 18}, {"id": "i67", "name": "Kettle Brand Potato Chips Variety Pack", "vendor": "Fresh Direct", "price": 18.39, "weight": "1oz", "packCount": 20}, {"id": "i69", "name": "LesserEvil Organic Popcorn Snack Packs, Himalayan Pink Salt", "vendor": "Fresh Direct", "price": 11.19, "weight": "0.46oz", "packCount": 10}, {"id": "i70", "name": "Popchips Potato Popped Chip Snack, Barbeque and Original Variety Pack", "vendor": "Fresh Direct", "price": 9.99, "weight": "0.8oz", "packCount": 6}, {"id": "i74", "name": "SkinnyPop Popcorn, Original", "vendor": "Fresh Direct", "price": 6.99, "weight": "0.65oz", "packCount": 6}, {"id": "i77", "name": "Snack Factory Pretzel Crisps Packs, Original", "vendor": "Fresh Direct", "price": 9.49, "weight": "1oz", "packCount": 10}, {"id": "i78", "name": "Snyder's of Hanover 100-Calorie Pretzel Packs, Mini & Sticks", "vendor": "Fresh Direct", "price": 15.29, "weight": "0.92oz", "packCount": 20}, {"id": "i79", "name": "Stacy's Pita Chips (6ct, 1oz)", "vendor": "Fresh Direct", "price": 5.79}]}, {"name": "Spreads/Sauces/Toppings", "items": [{"id": "i80", "name": "Bonne Maman Strawberry Preserves", "vendor": "Fresh Direct", "price": 8.59, "weight": "13oz"}, {"id": "i81", "name": "Breakstone's All Natural Salted Whipped Butter", "vendor": "Fresh Direct", "price": 5.49, "weight": "8oz"}, {"id": "i83", "name": "Colavita Red Wine Vinegar, Aged", "vendor": "Fresh Direct", "price": 5.99, "weight": "17fl oz"}, {"id": "i84", "name": "Gold's Deli Mustard", "vendor": "Fresh Direct", "price": 3.19, "weight": "9oz"}, {"id": "i85", "name": "Graza Extra Virgin Olive Oil, Drizzle, Finishing Oil", "vendor": "Fresh Direct", "price": 25.99, "weight": "16.9fl oz"}, {"id": "i86", "name": "Graza Extra Virgin Olive Oil, Sizzle, Cooking Oil (25.35fl)", "vendor": "Fresh Direct", "price": 21.19}, {"id": "i88", "name": "Peanut Butter & Co. Old Fashioned Smooth", "vendor": "Fresh Direct", "price": 8.99, "weight": "16oz"}, {"id": "i89", "name": "Philadelphia Cream Cheese Spread, Original", "vendor": "Fresh Direct", "price": 6.19, "weight": "8oz"}, {"id": "i90", "name": "Ronnybrook Salted European Style Butter", "vendor": "Fresh Direct", "price": 8.79, "weight": "8oz"}, {"id": "i91", "name": "Santa Cruz Organic Dark Roasted Peanut Butter, Crunchy", "vendor": "Fresh Direct", "price": 9.99, "weight": "16oz"}, {"id": "i92", "name": "Stiles Apiaries 100% Pure Honey", "vendor": "Fresh Direct", "price": 11.59, "weight": "16oz"}, {"id": "i94", "name": "Wholesome Sweeteners Organic Blue Agave", "vendor": "Fresh Direct", "price": 11.59, "weight": "23.5oz"}, {"id": "i95", "name": "Yamasa Tamari (Wheat-Free and Organic Soy Sauce)", "vendor": "Fresh Direct", "price": 7.99, "weight": "5fl oz"}, {"id": "cmrdprp584u", "name": "Justin's Peanut Butter Spread, Honey", "vendor": "Fresh Direct", "price": 8.39, "weight": "16oz"}, {"id": "cmrdqthr7im", "name": "Kodiak Oatmeal Power Cups, Maple & Brown Sugar", "vendor": "Fresh Direct", "price": 50.28, "weight": "2.12oz", "packCount": 12}]}, {"name": "Utilities", "items": [{"id": "i102", "name": "Bounty 1-Ply Quilted Napkins, White", "vendor": "Fresh Direct", "price": 5.79, "packCount": 200}, {"id": "i103", "name": "Bounty 2-Ply Doubles Paper Towels, Select-a-Size", "vendor": "Fresh Direct", "price": 30.69, "weight": "82 sheets", "packCount": 12}, {"id": "i105", "name": "Clorox Disinfecting Cleaning Wipes Bleach Free, Crisp Lemon", "vendor": "Fresh Direct", "price": 7.69, "packCount": 75}, {"id": "i124", "name": "Method Foam Hand Wash", "vendor": "Fresh Direct", "price": 6.99, "weight": "10fl oz", "flavors": [{"id": "f1", "name": "Sea Minerals", "title": "Method Foam Hand Wash, Sea Minerals", "price": 6.99, "weight": "10fl oz"}, {"id": "f2", "name": "Sweet Water", "title": "Method Foam Hand Wash, Sweet Water", "price": 6.99, "weight": "10fl oz"}]}, {"id": "i126", "name": "Method Multi-Surface All Purpose Cleaner, French Lavender", "vendor": "Fresh Direct", "price": 6.99, "weight": "28oz"}, {"id": "i133", "name": "Repurpose Compostable Forks", "vendor": "Fresh Direct", "price": 7.39, "packCount": 24}, {"id": "i134", "name": "Repurpose Compostable Heavy Duty Bowls", "vendor": "Fresh Direct", "price": 7.39, "weight": "16oz", "packCount": 20}, {"id": "i135", "name": "Repurpose Compostable Heavy Duty Plates", "vendor": "Fresh Direct", "price": 13.19, "weight": "10\"", "packCount": 44}, {"id": "cmrdne0mh69", "name": "Carefree Heavy Duty Plastic Spoons, White", "vendor": "Fresh Direct", "price": 8.39, "packCount": 100}, {"id": "cmrdvxqsgkz", "name": "Bounty 2-Ply Doubles Plus Paper Towels, Select-A-Size", "vendor": "Fresh Direct", "price": 11.19, "weight": "103 sheets", "packCount": 2}]}, {"name": "Office Supplies", "items": []}, {"name": "Cold Brews/Coffee", "items": [{"id": "i159", "name": "La Colombe Cold Brew Coffee, Brazilian, Cans", "vendor": "Fresh Direct", "price": 13.69, "weight": "9fl oz", "packCount": 4}, {"id": "i161", "name": "Starbucks Coffee Nitro Cold Brew Coffee, Vanilla Sweet Cream, Can", "vendor": "Fresh Direct", "price": 4.79, "weight": "9.6fl oz"}, {"id": "i163", "name": "Wandering Bear Organic Cold Brew, Decaf Black", "vendor": "Fresh Direct", "price": 15.29, "weight": "32fl oz"}, {"id": "i165", "name": "Bluestone Lane Coffee Flagstaff Ground Coffee (12oz)", "vendor": "Fresh Direct", "price": 19.49}, {"id": "cmrdn6qokmx", "name": "Wandering Bear Cold Brew Coffee, Black", "vendor": "Fresh Direct", "price": 15.79, "weight": "32oz"}]}, {"name": "Breakfast", "items": [{"id": "i167", "name": "Chobani All Natural Non-Fat Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.69, "weight": "5.3oz", "packCount": 4}, {"id": "i168", "name": "Chobani Non-Fat Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.79, "weight": "32oz"}, {"id": "i169", "name": "Chobani Whole Milk Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.79, "weight": "32oz"}, {"id": "i170", "name": "Fage TOTAL 0% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.59, "weight": "32oz"}, {"id": "i171", "name": "Fage TOTAL 0% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 27.48, "weight": "5.3oz", "packCount": 12}, {"id": "i172", "name": "Fage TOTAL 0% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 2.29, "weight": "5.3oz"}, {"id": "i173", "name": "Fage TOTAL 5% Greek Yogurt, Plain", "vendor": "Fresh Direct", "price": 7.59, "weight": "32oz"}, {"id": "i174", "name": "Purely Elizabeth Ancient Grain Granola, Original", "vendor": "Fresh Direct", "price": 10.99, "weight": "12oz"}, {"id": "i175", "name": "Thomas' English Muffins, Original", "vendor": "Fresh Direct", "price": 4.69, "weight": "12oz", "packCount": 6}, {"id": "i176", "name": "Mountainside Farms Cage Free Hard-Cooked Eggs", "vendor": "Fresh Direct", "price": 5.19, "weight": "9.3oz", "packCount": 6}, {"id": "i177", "name": "Kodiak Power Waffles, Blueberry", "vendor": "Fresh Direct", "price": 7.99, "weight": "10.72oz", "packCount": 8}]}, {"name": "Soda/Seltzer", "items": [{"id": "i178", "name": "Canada Dry Sparkling Seltzer Water, Original, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "i179", "name": "Canada Dry Sparkling Seltzer Water, Original (12ct, 12oz)", "vendor": "Fresh Direct", "price": 10.19}, {"id": "i180", "name": "Celsius Sparkling Energy Drink, Variety Pack, Cans", "vendor": "Fresh Direct", "price": 26.29, "weight": "12fl oz", "packCount": 12}, {"id": "i181", "name": "Coca-Cola Cola Fridge Pack, Classic (12ct, 12oz)", "vendor": "Fresh Direct", "price": 10.49}, {"id": "i182", "name": "Coca-Cola Diet Cola, Fridge Pack, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "i183", "name": "Coca-Cola Diet Cola, Cans", "vendor": "Fresh Direct", "price": 17.99, "weight": "12fl oz", "packCount": 24}, {"id": "i184", "name": "LaCroix Sparkling Water, Berry, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i185", "name": "LaCroix Sparkling Water, Pamplemousse (Grapefruit), Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i186", "name": "LaCroix Sparkling Water, Passionfruit, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i187", "name": "LaCroix Sparkling Water, Razz-Cranberry, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "i189", "name": "Olipop 6g Fiber Prebiotic Soda, Cream Soda, Cans", "vendor": "Fresh Direct", "price": 11.79, "weight": "12fl oz", "packCount": 4}, {"id": "i190", "name": "Maison Perrier Sparkling Water, Grapefruit, Cans", "vendor": "Fresh Direct", "price": 9.79, "weight": "11.15fl oz", "packCount": 8}, {"id": "i191", "name": "Maison Perrier Sparkling Water, Lime, Cans", "vendor": "Fresh Direct", "price": 9.79, "weight": "11.15fl oz", "packCount": 8}, {"id": "i192", "name": "Maison Perrier Sparkling Water, Peach, Cans", "vendor": "Fresh Direct", "price": 9.79, "weight": "11.15fl oz", "packCount": 8}, {"id": "i193", "name": "Poppi Prebiotic Soda, Variety Pack, Cans", "vendor": "Fresh Direct", "price": 20.69, "weight": "12fl oz", "packCount": 8}, {"id": "i194", "name": "San Pellegrino Sparkling Fruit Beverage, Aranciata Rossa (Blood Orange), Cans", "vendor": "Fresh Direct", "price": 9.99, "weight": "11.15fl oz", "packCount": 6}, {"id": "i195", "name": "San Pellegrino Sparkling Fruit Beverage, Limonata (Lemon), Cans", "vendor": "Fresh Direct", "price": 9.99, "weight": "11.15fl oz", "packCount": 6}, {"id": "i197", "name": "Spindrift Sparkling Water, Lemon, Cans", "vendor": "Fresh Direct", "price": 25.17, "weight": "12fl oz", "packCount": 24}, {"id": "cmrdmdw5f6k", "name": "Spindrift Sparkling Water, Blood Orange Tangerine, Cans", "vendor": "Fresh Direct", "price": 25.17, "weight": "12fl oz", "packCount": 24}, {"id": "cmrdmey2w27", "name": "LaCroix Sparkling Water, Lemon, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "cmrdn5g8njj", "name": "Olipop 6g Fiber Prebiotic Soda, Classic Grape, Cans", "vendor": "Fresh Direct", "price": 11.79, "weight": "12fl oz", "packCount": 4}, {"id": "cmrdq2b8nba", "name": "LaCroix Sparkling Water, Lime, Cans", "vendor": "Fresh Direct", "price": 7.99, "weight": "12fl oz", "packCount": 12}, {"id": "cmrdujut218", "name": "Coca-Cola Cola, Classic, Fridge Pack, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "cmrdulzb0cw", "name": "Coca-Cola Cola, Zero Sugar, Fridge Pack, Cans", "vendor": "Fresh Direct", "price": 11.19, "weight": "12fl oz", "packCount": 12}, {"id": "cmrf521seli", "name": "Spindrift Sparkling Water, Blood Orange Tangerine, Cans", "vendor": "Fresh Direct", "price": 8.39, "weight": "12fl oz", "packCount": 8}, {"id": "cmrf53o3of2", "name": "Spindrift Sparkling Water, Lemon, Cans", "vendor": "Fresh Direct", "price": 8.39, "weight": "12fl oz", "packCount": 8}, {"id": "cmrf9mf1b11", "name": "Spindrift Sparkling Water, Pink Lemonade, Cans", "vendor": "Fresh Direct", "price": 8.39, "weight": "12fl oz", "packCount": 8}]}, {"name": "Milk/Creamer", "items": [{"id": "i198", "name": "Chobani Coffee Creamer, Vanilla", "vendor": "Fresh Direct", "price": 7.39, "weight": "24fl oz"}, {"id": "i199", "name": "Just FreshDirect Whole Milk, Plastic Bottle", "vendor": "Fresh Direct", "price": 4.69, "weight": "1/2 gallon"}, {"id": "i200", "name": "MALK Organic Oat Milk, Original, Plastic Bottle", "vendor": "Fresh Direct", "price": 8.59, "weight": "28fl oz"}, {"id": "i201", "name": "Oatly Full Fat Oatmilk, Carton", "vendor": "Fresh Direct", "price": 6.29, "weight": "64fl oz"}, {"id": "i202", "name": "Oatly Oatmilk, Barista Edition, Carton", "vendor": "Fresh Direct", "price": 6.79, "weight": "32fl oz"}, {"id": "i203", "name": "Organic Valley Half & Half", "vendor": "Fresh Direct", "price": 4.99, "weight": "1 pint"}, {"id": "i204", "name": "Organic Valley Half & Half", "vendor": "Fresh Direct", "price": 7.59, "weight": "1 quart"}, {"id": "i205", "name": "Silk Almondmilk, Unsweetened, Carton", "vendor": "Fresh Direct", "price": 5.29, "weight": "64fl oz"}, {"id": "i206", "name": "Silk Coconutmilk, Unsweetened, Carton", "vendor": "Fresh Direct", "price": 6.49, "weight": "64fl oz"}, {"id": "i207", "name": "Three Trees Organic Unsweetened Almond Milk, Original", "vendor": "Fresh Direct", "price": 9.49, "weight": "28oz"}, {"id": "i208", "name": "Tuscan Dairy Farms Fat Free Milk", "vendor": "Fresh Direct", "price": 3.69, "weight": "1 Pint"}, {"id": "i209", "name": "Organic Valley Whole Milk", "vendor": "Fresh Direct", "price": 3.69, "weight": "32oz"}, {"id": "cmrdw433n68", "name": "Tuscan Dairy Farms DairyPure Half & Half", "vendor": "Fresh Direct", "price": 4.19, "weight": "1 pint"}, {"id": "cmrezn9knmy", "name": "Tuscan Dairy Farms Whole Milk, Plastic Bottle", "vendor": "Fresh Direct", "price": 3.69, "weight": "1 quart"}, {"id": "cmrezv4zv17", "name": "Tuscan Dairy Farms Fat Free Milk, Plastic Bottle", "vendor": "Fresh Direct", "price": 3.69, "weight": "1 quart"}, {"id": "cmrf4u0s9kv", "name": "Oatly Oatmilk Creamer, Vanilla", "vendor": "Fresh Direct", "price": 6.49, "weight": "32 fl oz"}, {"id": "cmrf8ap00q6", "name": "MALK Organic Almond Milk, Unsweetened, Plastic Bottle", "vendor": "Fresh Direct", "price": 8.59, "weight": "28fl oz"}]}, {"name": "Bars and Bites", "items": [{"id": "i210", "name": "Aloha Organic Plant-Based Protein Bar, Any Flavor", "vendor": "Fresh Direct", "price": 35.19, "weight": "1.98oz", "packCount": 12, "flavors": [{"id": "f1", "name": "Peanut Butter Cup", "title": "Aloha Organic Plant-Based Protein Bar, Peanut Butter Cup", "price": 35.19, "weight": "1.98oz"}, {"id": "f2", "name": "Peanut Butter Chocolate Chip", "title": "Aloha Organic Plant-Based Protein Bar, Peanut Butter Chocolate Chip", "price": 35.19, "weight": "1.98oz"}, {"id": "f3", "name": "Chocolate Chip Cookie Dough", "title": "Aloha Organic Plant-Based Protein Bar, Chocolate Chip Cookie Dough", "price": 35.19, "weight": "1.98oz"}, {"id": "f4", "name": "Coconut Chocolate Almond", "title": "Aloha Organic Plant-Based Protein Bar, Coconut Chocolate Almond", "price": 35.19, "weight": "1.98oz"}, {"id": "f5", "name": "Chocolate Caramel Pecan", "title": "Aloha Organic Plant-Based Protein Bar, Chocolate Caramel Pecan", "price": 35.19, "weight": "1.98oz"}, {"id": "f6", "name": "Vanilla Almond Crunch", "title": "Aloha Organic Plant-Based Protein Bar, Vanilla Almond Crunch", "price": 35.19, "weight": "1.98oz"}]}, {"id": "i211", "name": "Annie's Organic Bunny Fruit Snacks Variety Pack, Summer Strawberry & Berry Patch", "vendor": "Fresh Direct", "price": 17.39, "weight": "0.7oz", "packCount": 22}, {"id": "i213", "name": "Barebells Protein Bar, Chocolate Dough", "vendor": "Fresh Direct", "price": 15.29, "weight": "1.94oz", "packCount": 4}, {"id": "i217", "name": "David Protein Bars, Any Flavor", "vendor": "Fresh Direct", "price": 46.79, "weight": "2.05oz", "packCount": 12, "flavors": [{"id": "f1", "name": "Chocolate Chip Cookie Dough", "title": "David Protein Bars, Chocolate Chip Cookie Dough", "price": 46.79, "weight": "2.05oz"}, {"id": "f2", "name": "Fudge Brownie", "title": "David Protein Bars, Fudge Brownie", "price": 46.79, "weight": "2.05oz"}, {"id": "f3", "name": "Salted Peanut Butter", "title": "David Protein Bars, Salted Peanut Butter", "price": 46.79, "weight": "2.05oz"}, {"id": "f4", "name": "Peanut Butter Chocolate Chunk", "title": "David Protein Bars, Peanut Butter Chocolate Chunk", "price": 49.39, "weight": "2.19oz"}, {"id": "f5", "name": "Blueberry Pie", "title": "David Protein Bars, Blueberry Pie", "price": 49.39, "weight": "2.19oz"}]}, {"id": "i223", "name": "Just FreshDirect Dark Chocolate Covered Almonds, Family-Size Tub", "vendor": "Fresh Direct", "price": 25.79, "weight": "36oz"}, {"id": "i224", "name": "Justin's Mini Peanut Butter Cups, Dark Chocolate", "vendor": "Fresh Direct", "price": 8.99, "weight": "4.7oz"}, {"id": "i225", "name": "KIND Breakfast Protein Bars, Almond Butter", "vendor": "Fresh Direct", "price": 7.99, "weight": "1.76oz", "packCount": 6}, {"id": "i226", "name": "KIND Minis Variety Pack, Peanut Butter Dark Chocolate and Dark Chocolate Cherry Cashew", "vendor": "Fresh Direct", "price": 23.69, "weight": "0.7oz", "packCount": 20}, {"id": "i227", "name": "Kit Kat Snack Size Chocolate Bars", "vendor": "Fresh Direct", "price": 7.99, "weight": "10.78oz"}, {"id": "i228", "name": "Kodiak Chewy Granola Bar, S'mores", "vendor": "Fresh Direct", "price": 8.39, "weight": "6.17oz", "packCount": 5}, {"id": "i229", "name": "Larabar Fruit & Nut Bars, Any Flavor", "vendor": "Fresh Direct", "price": 13.19, "weight": "1.7oz", "packCount": 6, "flavors": [{"id": "f1", "name": "Apple Pie", "title": "Lärabar Fruit & Nut Bars, Apple Pie", "price": 13.19, "weight": "1.6oz"}, {"id": "f2", "name": "Cashew Cookie", "title": "Lärabar Fruit & Nut Bars, Cashew Cookie", "price": 13.19, "weight": "1.7oz"}, {"id": "f3", "name": "Double Chocolate Truffle", "title": "Lärabar Fruit & Nut Bars, Double Chocolate Truffle", "price": 13.19, "weight": "1.6oz"}, {"id": "f4", "name": "Chocolate Chip Cookie Dough", "title": "Lärabar Fruit & Nut Bars, Chocolate Chip Cookie Dough", "price": 13.19, "weight": "1.6oz"}, {"id": "f5", "name": "Cherry Pie", "title": "Lärabar Fruit & Nut Bars, Cherry Pie", "price": 13.19, "weight": "1.7oz"}, {"id": "f6", "name": "Peanut Butter Chocolate Chip", "title": "Lärabar Fruit & Nut Bars, Peanut Butter Chocolate Chip", "price": 13.19, "weight": "1.6oz"}]}, {"id": "i232", "name": "Made Good: Mornings Soft Baked Oat Bars, Any Flavor", "vendor": "Fresh Direct", "price": 5.99, "weight": "1.06oz", "packCount": 5, "flavors": [{"id": "f1", "name": "Chocolate Chip", "title": "Made Good Mornings Soft Baked Oat Bars, Chocolate Chip", "price": 5.99, "weight": "1.06oz"}, {"id": "f2", "name": "Blueberry", "title": "Made Good Mornings Soft Baked Oat Bars, Blueberry", "price": 5.99, "weight": "1.06oz"}, {"id": "f3", "name": "Cinnamon Bun", "title": "Made Good Mornings Soft Baked Oat Bars, Cinnamon Bun", "price": 5.99, "weight": "1.06oz"}]}, {"id": "i233", "name": "Made Good Crispy Squares, Strawberry", "vendor": "Fresh Direct", "price": 5.59, "weight": "0.78oz", "packCount": 6}, {"id": "i234", "name": "Nabisco Ritz Peanut Butter Cracker Sandwiches, Packs", "vendor": "Fresh Direct", "price": 6.29, "weight": "1.38oz", "packCount": 8}, {"id": "i235", "name": "Nature's Bakery Fig Bars, Raspberry", "vendor": "Fresh Direct", "price": 6.69, "weight": "2oz", "packCount": 6}, {"id": "i238", "name": "RXBAR Protein Bars, Variety Pack", "vendor": "Fresh Direct", "price": 28.99, "weight": "1.83oz", "packCount": 10, "flavors": [{"id": "f1", "name": "Chocolate Sea Salt", "title": "RXBAR Protein Bars, Chocolate Sea Salt", "price": 28.99, "weight": "1.83oz"}, {"id": "f2", "name": "Peanut Butter Chocolate", "title": "RXBAR Protein Bars, Peanut Butter Chocolate", "price": 28.99, "weight": "1.83oz"}, {"id": "f3", "name": "Blueberry", "title": "RXBAR Protein Bars, Blueberry", "price": 28.99, "weight": "1.83oz"}]}, {"id": "i240", "name": "Snickers Mini Chocolate Bars", "vendor": "Fresh Direct", "price": 8.99, "weight": "9.7oz"}, {"id": "i241", "name": "That's It Fruit Bars, Any Flavor", "vendor": "Fresh Direct", "price": 21.59, "weight": "1.2oz", "packCount": 12, "flavors": [{"id": "f1", "name": "Apple + Mango", "title": "That's It Fruit Bars, Apple + Mango", "price": 21.59, "weight": "1.2oz"}, {"id": "f2", "name": "Apple + Blueberries", "title": "That's It Fruit Bars, Apple + Blueberries", "price": 21.59, "weight": "1.2oz"}, {"id": "f3", "name": "Apple + Apricots", "title": "That's It Fruit Bars, Apple + Apricots", "price": 21.59, "weight": "1.2oz"}, {"id": "f4", "name": "Apple + Cherries", "title": "That's It Fruit Bars, Apple + Cherries", "price": 21.59, "weight": "1.2oz"}, {"id": "f5", "name": "Apple + Banana", "title": "That's It Fruit Bars, Apple + Banana", "price": 21.59, "weight": "1.2oz"}]}, {"id": "i244", "name": "Think Jerky Grass-Fed Beef Sticks, Original", "vendor": "Fresh Direct", "price": 52.49, "weight": "1oz", "packCount": 20}, {"id": "i246", "name": "Think! High Protein Bars, Any Flavor", "vendor": "Fresh Direct", "price": 27.29, "weight": "2.1oz", "packCount": 10, "flavors": [{"id": "f1", "name": "Brownie Crunch", "title": "Think! High Protein Bars, Brownie Crunch", "price": 27.29, "weight": "2.1oz"}, {"id": "f2", "name": "Chunky Peanut Butter", "title": "Think! High Protein Bars, Chunky Peanut Butter", "price": 27.29, "weight": "2.1oz"}, {"id": "f3", "name": "Chocolate Fudge", "title": "Think! High Protein Bars, Chocolate Fudge", "price": 27.29, "weight": "2.1oz"}, {"id": "f4", "name": "Creamy Peanut Butter", "title": "Think! High Protein Bars, Creamy Peanut Butter", "price": 27.29, "weight": "2.1oz"}]}, {"id": "i248", "name": "Wonderful Pistachios, No Shells Variety Pack", "vendor": "Fresh Direct", "price": 19.99, "weight": "0.75oz", "packCount": 9}, {"id": "cmrf5mezr2", "name": "Mezcla Puff-Crispy Bar, Any Flavor", "vendor": "Fresh Direct", "price": 12.59, "weight": "1.4oz", "packCount": 4, "flavors": [{"id": "f1", "name": "Pistachio Chocolate", "title": "Mezcla Puff-Crispy Bar, Pistachio Chocolate", "price": 12.59, "weight": "1.4oz"}, {"id": "f2", "name": "Frosted Strawberry", "title": "Mezcla Puff-Crispy Bar, Frosted Strawberry", "price": 12.59, "weight": "1.4oz"}, {"id": "f3", "name": "Peanut Butter Chocolate", "title": "Mezcla Puff-Crispy Bar, Peanut Butter Chocolate", "price": 12.59, "weight": "1.4oz"}, {"id": "f4", "name": "Maple Blueberry", "title": "Mezcla Puff-Crispy Bar, Maple Blueberry", "price": 12.59, "weight": "1.4oz"}, {"id": "f5", "name": "Matcha Vanilla", "title": "Mezcla Puff-Crispy Bar, Matcha Vanilla", "price": 12.59, "weight": "1.4oz"}]}, {"id": "cmrirmzeiw", "name": "Kodiak Chewy Granola Bar, Chocolate Chip", "vendor": "Fresh Direct", "price": 8.39, "weight": "6.17oz", "packCount": 5}]}, {"name": "Keurig Cups", "items": []}, {"name": "Teas", "items": []}];
 const FLOORS = ["11","20","24","25","26"];
 const STATUSES = ["out","low","ok","over"];
 const STATUS_LABEL = {out:"Out", low:"Low", ok:"Stocked", over:"Over"};
 const STATUS_STAMP_LABEL = {out:"OUT", low:"LOW", ok:"OK", over:"OVER"};
-const VERSION = "6.1";
+const VERSION = "6.2.1";
 
 let allItems = [];
 let sessionItems = [];
@@ -4774,7 +4805,7 @@ function seedAllItemsFromData(){
   const arr = [];
   SEED_DATA.forEach(cat => {
     cat.items.forEach(it => {
-      arr.push({ id: it.id, name: it.name, category: cat.name, vendor: it.vendor, price: it.price, weight: it.weight || null, packCount: it.packCount || null, notes: null });
+      arr.push({ id: it.id, name: it.name, category: cat.name, vendor: it.vendor, price: it.price, weight: it.weight || null, packCount: it.packCount || null, notes: null, ...(it.flavors ? { flavors: JSON.parse(JSON.stringify(it.flavors)) } : {}) });
     });
   });
   return arr;
@@ -4970,7 +5001,7 @@ function lastOrderForItem(itemId){
   if(!currentFloor) return null;
   for(const h of historyLog){
     if(h.floor !== currentFloor) continue;
-    const found = h.entries && h.entries.find(e => e.id === itemId);
+    const found = h.entries && h.entries.find(e => e.id === itemId || e.baseId === itemId);
     if(found) return { date: h.label, qty: found.qty };
   }
   return null;
@@ -5118,17 +5149,20 @@ function renderItemRow(it){
   const name = (isReq ? IR_STAR : '') + (isHot ? IR_FLAME : '') + `<span class="ir-name-text">${escapeHtml(formatItemName(it))}</span>`
              + (isSessionItem(it.id) ? '<span class="ir-tag">Session</span>' : '');
   if(active){
-    const step = (active === 'out' || active === 'low')
+    const flv = itemFlavors(it), picks = chosenFlavors(it.id).filter(c => flv.some(f => f.id === c.id));
+    const canFlavor = flv.length && (active === 'out' || active === 'low');
+    const step = (active === 'out' || active === 'low') && !picks.length
       ? `<div class="ir-step" role="group" aria-label="Quantity"><button type="button" data-ir-qty="-1" aria-label="Fewer">−</button><output>${escapeHtml(String(st.qty || 1))}</output><button type="button" data-ir-qty="1" aria-label="More">+</button></div>` : '';
     row.innerHTML = `<div class="ir-inner">
       <button type="button" class="ir-pill s-${active}" data-ir-undo aria-label="${STATUS_LABEL[active]}, tap to unmark">${STATUS_LABEL[active]}</button>
       <button type="button" class="ir-name-btn" data-ir-open${reqTitle ? ` title="${reqTitle}"` : ''}><span class="ir-name">${name}</span></button>${step}
-    </div>`;
+    </div>${canFlavor ? flavorBlockHtml(it, flv, picks) : ''}`;
   } else {
     const suggestion = suggestedQty(it.id);
     const vendor = it.vendor && !/^fresh\s*direct$/i.test(it.vendor.trim()) ? `<span class="ir-vendor">${escapeHtml(it.vendor)}</span>` : '';
     const price = typeof it.price === 'number' ? `<span class="ir-price">$${it.price.toFixed(2)}</span>` : '';
-    const usual = suggestion ? `<span class="ir-usual">usually ${suggestion}</span>` : '';
+    const usual = (suggestion ? `<span class="ir-usual">usually ${suggestion}</span>` : '')
+                + (itemFlavors(it).length ? `<span class="ir-usual">${itemFlavors(it).length} flavor${itemFlavors(it).length === 1 ? '' : 's'}</span>` : '');
     const note = it.notes ? `<div class="item-note">${fmtText(it.notes)}</div>` : '';
     row.innerHTML = `<div class="ir-under" aria-hidden="true">Stocked</div><div class="ir-inner">
       <div class="ir-top"><div class="ir-info"><div class="ir-name"${reqTitle ? ` title="${reqTitle}"` : ''}>${name}</div>${price || usual || vendor ? `<div class="ir-meta">${price}${usual}${vendor}</div>` : ''}${note}</div>
@@ -5161,6 +5195,33 @@ function renderItemRow(it){
       });
       return;
     }
+    const fo = e.target.closest('[data-flv-open]');
+    if(fo){ e.stopPropagation(); FlavorMenu.toggle(fo, it); return; }
+    const fq = e.target.closest('[data-flv-qty]');
+    if(fq){
+      e.stopPropagation();
+      const c = chosenFlavors(it.id).find(x => x.id === fq.closest('[data-fid]').dataset.fid);
+      if(!c) return;
+      const v = Math.max(1, (parseInt(c.qty, 10) || 0) + parseInt(fq.dataset.flvQty, 10));
+      c.qty = String(v);
+      fq.parentElement.querySelector('output').textContent = v;
+      persistCurrent(); updateTotalBubble();
+      return;
+    }
+    const fd = e.target.closest('[data-flv-del]');
+    if(fd){
+      e.stopPropagation();
+      const st = statuses[it.id]; if(!st) return;
+      const fid = fd.closest('[data-fid]').dataset.fid, prev = (st.flavors || []).map(x => ({ ...x }));
+      const f = itemFlavors(it).find(x => x.id === fid);
+      st.flavors = (st.flavors || []).filter(x => x.id !== fid);
+      persistCurrent(); restateRow(row, it.id); renderFab();
+      armUndo(`Removed ${f ? f.name : 'flavor'}`, async () => {
+        if(!statuses[it.id]) return;
+        statuses[it.id].flavors = prev; persistCurrent(); refreshRowQty(it.id); renderFab();
+      });
+      return;
+    }
     const q = e.target.closest('[data-ir-qty]');
     if(q){
       e.stopPropagation();
@@ -5174,10 +5235,32 @@ function renderItemRow(it){
   });
   return row;
 }
+function flavorBlockHtml(it, flv, picks){
+  const lines = picks.map(c => {
+    const f = flv.find(x => x.id === c.id);
+    return `<div class="ir-flv-row" data-fid="${escapeHtml(f.id)}"><span class="ir-flv-name">${escapeHtml(f.name)}</span>
+      <div class="ir-step" role="group" aria-label="${escapeHtml(f.name)} quantity"><button type="button" data-flv-qty="-1" aria-label="Fewer">−</button><output>${escapeHtml(String(c.qty || 1))}</output><button type="button" data-flv-qty="1" aria-label="More">+</button></div>
+      <button type="button" class="ir-flv-del" data-flv-del aria-label="Remove ${escapeHtml(f.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></button></div>`;
+  }).join('');
+  const left = flv.filter(f => !picks.some(c => c.id === f.id));
+  const add = left.length ? `<button type="button" class="ir-flv-add" data-flv-open aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>${picks.length ? 'Add another flavor' : 'Choose flavor'}</span></button>` : '';
+  return `<div class="ir-flv">${lines}${add}</div>`;
+}
 // keep a row's quantity in step when checkout or the walkthrough changes it
 function refreshRowQty(id){
-  const o = document.querySelector(`.item-row[data-id="${CSS.escape(id)}"] .ir-step output`);
-  if(o && statuses[id]) o.textContent = statuses[id].qty || 1;
+  const [bid] = splitRowId(id);
+  const row = document.querySelector(`.item-row[data-id="${CSS.escape(bid)}"]`);
+  if(!row) return;
+  if(chosenFlavors(bid).length || row.querySelector('.ir-flv')){
+    const it = itemById(bid); if(!it) return;
+    const fresh = renderItemRow(it);
+    if(row.classList.contains('hidden')) fresh.classList.add('hidden');
+    fresh.style.cssText = row.style.cssText;
+    row.replaceWith(fresh);
+    return;
+  }
+  const o = row.querySelector('.ir-step output');
+  if(o && statuses[bid]) o.textContent = statuses[bid].qty || 1;
 }
 // swap a row for its new state; neighbours glide to their new places
 function rowPassesMarkFilter(id){
@@ -5247,6 +5330,7 @@ function setStatus(itemId, categoryName, status){
       }
     }
     statuses[itemId] = { status, qty: seedQty, currentStock: preservedStock };
+    if(cur && Array.isArray(cur.flavors) && cur.flavors.length && (status === 'low' || status === 'out')) statuses[itemId].flavors = cur.flavors;
     // Floor checks only store a date, so "last floor logged" is recorded
     // here, at the moment an item is actually marked.
     if(currentFloor){
@@ -5497,16 +5581,28 @@ function actionForStatus(s){
   return {label:'Add', tag:'add'};
 }
 function buildOrderRows(){
-  return flaggedList().map(it => {
+  const rows = [];
+  flaggedList().forEach(it => {
     const a = actionForStatus(it.status);
     // Order qty defaults: LOW/OOS → '1', OVER → blank, STOCKED → blank (info only)
     let qty = it.qty && it.qty !== '' ? it.qty : '';
     if(!qty && (it.status === 'low' || it.status === 'out')) qty = '1';
-    return { id: it.id, name: it.name, category: it.category, vendor: it.vendor, weight: it.weight, packCount: it.packCount, price: it.price, action: a.label, tag: a.tag, qty, status: it.status, currentStock: it.currentStock || '' };
+    const base = { category: it.category, vendor: it.vendor, packCount: it.packCount, action: a.label, tag: a.tag, status: it.status, currentStock: it.currentStock || '' };
+    const flv = itemFlavors(it);
+    const picks = (it.status === 'low' || it.status === 'out')
+      ? chosenFlavors(it.id).map(c => [c, flv.find(f => f.id === c.id)]).filter(x => x[1]) : [];
+    if(picks.length){
+      // one line per flavor: its own product, quantity and price
+      picks.forEach(([c, f]) => rows.push({ ...base, id: it.id + FLV_SEP + f.id, baseId: it.id, flavorId: f.id, flavor: f.name,
+        name: flavorTitle(it, f), weight: f.weight || it.weight, price: typeof f.price === 'number' ? f.price : it.price, qty: c.qty || '1' }));
+    } else {
+      rows.push({ ...base, id: it.id, baseId: it.id, name: it.name, weight: it.weight, price: it.price, qty });
+    }
   });
+  return rows;
 }
 function renderFab(){
-  const n = flaggedList().length;
+  const n = buildOrderRows().length;
   $('#flaggedCount').textContent = n;
   $('#flaggedCount').classList.toggle('zero', n === 0);
   updateTotalBubble();
@@ -5516,14 +5612,12 @@ function renderFab(){
 // Estimated total: sum of price × qty for items being ordered (LOW + OOS only; OVER excluded — not being ordered)
 function estimatedTotal(){
   let sum = 0;
-  effectiveItems().forEach(it => {
-    const st = statuses[it.id];
-    if(!st || !st.status || st.status === 'ok') return;
-    if(st.status === 'over') return;
-    if(typeof it.price !== 'number') return;
-    const q = parseFloat(st.qty);
+  buildOrderRows().forEach(r => {
+    if(r.status !== 'low' && r.status !== 'out') return;
+    if(typeof r.price !== 'number') return;
+    const q = parseFloat(r.qty);
     if(!q || isNaN(q)) return;
-    sum += it.price * q;
+    sum += r.price * q;
   });
   return sum;
 }
@@ -5545,7 +5639,7 @@ function updateTotalBubble(){
     }
   }
   _lastBubbleAmount = show ? amt : null;
-  const n = flaggedList().length;
+  const n = buildOrderRows().length;
   const coT = $('#coBarTotal'), coI = $('#coBarItems');
   if(coT) coT.textContent = amt;
   if(coI) coI.textContent = n ? `${n} item${n === 1 ? '' : 's'} to order` : 'Nothing to order yet';
@@ -5619,8 +5713,7 @@ function renderOrderModal(){
       const tr = document.createElement('tr');
       if(r.status === 'out') tr.className = 'status-out';
       const nm = escapeHtml(formatItemName(r));
-      const it = itemById(r.id);
-      const unitPrice = (it && typeof it.price === 'number') ? it.price : null;
+      const unitPrice = typeof r.price === 'number' ? r.price : null;
       const qtyNum = parseFloat(r.qty) || 0;
       const sub = (unitPrice != null && qtyNum) ? unitPrice * qtyNum : null;
       const vendorLine = r.vendor ? `<div class="order-vendor">${escapeHtml(r.vendor)}</div>` : '';
@@ -5638,16 +5731,20 @@ function renderOrderModal(){
     $$('.order-qty-input', body).forEach(inp => {
       inp.addEventListener('input', (e) => {
         const id = inp.dataset.qty;
-        if(!statuses[id]) statuses[id] = {status:'low', qty:''};
-        statuses[id].qty = e.target.value;
+        const [bid, fid] = splitRowId(id);
+        if(fid){ const c = chosenFlavors(bid).find(x => x.id === fid); if(c) c.qty = e.target.value; }
+        else {
+          if(!statuses[id]) statuses[id] = {status:'low', qty:''};
+          statuses[id].qty = e.target.value;
+        }
         persistCurrentDebounced();
         // Update subtotal cell for this row
-        const it = itemById(id);
+        const row = buildOrderRows().find(x => x.id === id);
         const q = parseFloat(e.target.value) || 0;
         const subCell = body.querySelector(`.order-sub[data-sub="${id}"]`);
         if(subCell){
-          if(it && typeof it.price === 'number' && q){
-            subCell.textContent = fmtMoney(it.price * q);
+          if(row && typeof row.price === 'number' && q){
+            subCell.textContent = fmtMoney(row.price * q);
           } else {
             subCell.textContent = '—';
           }
@@ -6052,7 +6149,9 @@ function updateOrderPlainText(){
 }
 
 function removeFromOrderList(id){
-  delete statuses[id];
+  const [bid, fid] = splitRowId(id);
+  if(fid){ const st = statuses[bid]; if(st && Array.isArray(st.flavors)) st.flavors = st.flavors.filter(x => x.id !== fid); }
+  else delete statuses[id];
   persistCurrent();
   renderOrderModal();
   render();
@@ -6062,8 +6161,7 @@ async function submitAndReset(){
   const rows = buildOrderRows();
   if(rows.length > 0){
     const enrichedRows = rows.map(r => {
-      const it = itemById(r.id);
-      return { ...r, price: it && typeof it.price === 'number' ? it.price : null };
+      return { ...r, price: typeof r.price === 'number' ? r.price : null };
     });
     const totalAtSubmit = estimatedTotal();
     historyLog.unshift({ date: todayISO(), label: todayLabel(), submittedAt: new Date().toISOString(), floor: currentFloor, entries: enrichedRows, total: totalAtSubmit, notes: sessionNotes || '', claudeNotes: claudeNotes || '', orderStatus: 'incomplete', checkedItems: {} });
@@ -6127,7 +6225,7 @@ function openAddItemForm(){
   $('#itemFormTitle').textContent = fromHome ? 'Add item to inventory' : 'Add item on the fly';
   $('#itfSave').textContent = fromHome ? 'Add to inventory' : 'Add to list';
   $('#itfName').value=''; $('#itfWeight').value=''; $('#itfCount').value='';
-  $('#itfVendor').value='Fresh Direct'; $('#itfPrice').value=''; $('#itfNotes').value='';
+  $('#itfVendor').value='Fresh Direct'; $('#itfPrice').value=''; $('#itfNotes').value=''; $('#itfFlavors').value='';
   $('#itfNewCat').value='';
   // When adding from home (no active floor), item is always permanent — hide the toggle
   $('#itfPermanent').checked = fromHome ? true : false;
@@ -6150,6 +6248,7 @@ function openEditItemForm(id){
   $('#itfVendor').value = it.vendor || 'Fresh Direct';
   $('#itfPrice').value = (typeof it.price === 'number') ? it.price : '';
   $('#itfNotes').value = it.notes || '';
+  $('#itfFlavors').value = itemFlavors(it).map(f => f.name).join('\n');
   $('#itfNewCat').value='';
   $('#itfPermanent').checked = false;
   $('#itfPermRow').style.display = 'none';
@@ -6159,6 +6258,17 @@ function openEditItemForm(id){
   $('#ellipsisOverlay').classList.add('hidden');
 }
 
+// Flavors box → flavor list: a name you kept keeps its Fresh Direct title and
+// price; a new name gets "<item name>, <flavor>" and the item's price.
+function flavorsFromForm(it){
+  const old = itemFlavors(it), used = new Set(old.map(f => f.id)), seen = new Set();
+  return ($('#itfFlavors').value || '').split('\n').map(x => x.trim()).filter(Boolean).filter(n => !seen.has(n.toLowerCase()) && seen.add(n.toLowerCase())).map(n => {
+    const keep = old.find(f => f.name.toLowerCase() === n.toLowerCase());
+    if(keep) return { ...keep, name: n };
+    let k = 1; while(used.has('f' + k)) k++; used.add('f' + k);
+    return { id: 'f' + k, name: n };
+  });
+}
 async function saveItemForm(){
   const name = $('#itfName').value.trim();
   if(!name){ showToast('Enter a product name'); return; }
@@ -6194,6 +6304,7 @@ async function saveItemForm(){
     const permanent = itemFormFromHome ? true : $('#itfPermanent').checked;
     const id = permanent ? makeId('c') : makeId('sess-');
     const newItem = { id, name, category, vendor, price, weight, packCount: count || null, notes, createdAt: Date.now() };
+    const fl = flavorsFromForm(newItem); if(fl.length) newItem.flavors = fl;
     if(permanent){
       allItems.push(newItem);
       await storageSet('all-items', allItems);
@@ -6213,6 +6324,7 @@ async function saveItemForm(){
     if(!it){ showToast('Item not found'); return; }
     it.name = name; it.category = category; it.vendor = vendor; it.price = price;
     it.weight = weight; it.packCount = count || null; it.notes = notes;
+    const fl = flavorsFromForm(it); if(fl.length) it.flavors = fl; else delete it.flavors;
     if(isSessionItem(it.id)){ await persistCurrent(); }
     else { await storageSet('all-items', allItems); }
     showToast('Item updated');
@@ -6520,6 +6632,22 @@ function cycleOrderStatus(cur){
   return ORDER_STATUSES[(idx + 1) % ORDER_STATUSES.length];
 }
 
+// Past orders: only the orders you opened stay open — the list redraws after
+// every change (status, notes, delete…) and used to reopen the newest order
+// each time. Remembered for this visit to the app.
+const histOpenKeys = new Set();
+function histKey(h){ return h.submittedAt || `${h.date}|${h.floor}|${h.label}`; }
+(function(){
+  const body = document.getElementById('historyBody');
+  if(!body) return;
+  body.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if(!(d.matches && d.matches('details.history-entry'))) return;
+    const h = historyLog[parseInt(d.dataset.idx, 10)];
+    if(!h || d.closest('.selecting')) return;
+    if(d.open) histOpenKeys.add(histKey(h)); else histOpenKeys.delete(histKey(h));
+  }, true);
+})();
 function renderHistoryScreen(){
   const body = $('#historyBody');
   if(historyLog.length === 0){ body.innerHTML = `<p class="empty-note">No past order lists yet.</p>`; return; }
@@ -6578,7 +6706,7 @@ function renderHistoryScreen(){
       progressBadge = `<span class="hist-progress-badge">${parts.join(' · ')}</span>`;
     }
     const sel = selecting && histSel.has(h);
-    return `<details class="history-entry${selecting ? ' selecting' : ''}${sel ? ' selected' : ''}" data-idx="${i}" data-status="${orderStatus}" ${i===0 && !selecting ? 'open' : ''}>
+    return `<details class="history-entry${selecting ? ' selecting' : ''}${sel ? ' selected' : ''}" data-idx="${i}" data-status="${orderStatus}" ${!selecting && histOpenKeys.has(histKey(h)) ? 'open' : ''}>
       <summary${selecting ? ` role="checkbox" aria-checked="${sel}"` : ''}><div class="history-entry-head">
         <span class="hist-info"><span class="history-floor-pill">Floor ${h.floor || '—'}</span>${escapeHtml(h.label)}${timeHtml} · ${h.entries.length}&nbsp;item${h.entries.length===1?'':'s'}${totalHtml}${progressBadge}</span>
         ${ctl}
@@ -7708,7 +7836,7 @@ function suggestedQty(itemId){
     .filter(h => h.floor === currentFloor)
     .slice(0, 6) // last 6 orders for this floor
     .flatMap(h => h.entries || [])
-    .filter(e => e.id === itemId && e.qty)
+    .filter(e => (e.id === itemId || e.baseId === itemId) && e.qty)
     .map(e => parseFloat(e.qty))
     .filter(n => !isNaN(n) && n > 0);
   if(qtys.length === 0) return null;
@@ -9519,6 +9647,98 @@ async function recordBackup(){
 })();
 
 
+
+// ============ FLAVORS (v6.2) ============
+// An item can carry flavors: { id, name, title, price, weight }. On the stock
+// check, a flavored item marked Out or Low gets a flavor dropdown; each flavor
+// you pick becomes its own order line (exact Fresh Direct title, own quantity
+// and price) in checkout, the total, the Claude prompt and past orders.
+// Picks live with the floor's marks: statuses[id].flavors = [{ id, qty }].
+const FLV_SEP = '~';
+function itemFlavors(it){ return it && Array.isArray(it.flavors) ? it.flavors : []; }
+function flavorBaseName(it){ return (it.name || '').replace(/,?\s*any flavou?r\s*$/i, '').trim(); }
+function flavorTitle(it, f){ return f.title || `${flavorBaseName(it)}, ${f.name}`; }
+function splitRowId(id){ id = String(id); const i = id.indexOf(FLV_SEP); return i < 0 ? [id, null] : [id.slice(0, i), id.slice(i + 1)]; }
+function chosenFlavors(id){ const st = statuses[id]; return st && Array.isArray(st.flavors) ? st.flavors : []; }
+const FD_FLAVORS_KEY = 'flavors-2026-11-27';
+const FD_FLAVORS = {"cmrf5mezr2":[{"id":"f1","name":"Pistachio Chocolate","title":"Mezcla Puff-Crispy Bar, Pistachio Chocolate","price":12.59,"weight":"1.4oz"},{"id":"f2","name":"Frosted Strawberry","title":"Mezcla Puff-Crispy Bar, Frosted Strawberry","price":12.59,"weight":"1.4oz"},{"id":"f3","name":"Peanut Butter Chocolate","title":"Mezcla Puff-Crispy Bar, Peanut Butter Chocolate","price":12.59,"weight":"1.4oz"},{"id":"f4","name":"Maple Blueberry","title":"Mezcla Puff-Crispy Bar, Maple Blueberry","price":12.59,"weight":"1.4oz"},{"id":"f5","name":"Matcha Vanilla","title":"Mezcla Puff-Crispy Bar, Matcha Vanilla","price":12.59,"weight":"1.4oz"}],"cmux1rc4zpe":[{"id":"f1","name":"Churro","title":"Built Puff Bars, Churro","price":36.29,"weight":"1.41oz"},{"id":"f2","name":"Brownie Batter","title":"Built Puff Bars, Brownie Batter","price":36.29,"weight":"1.41oz"},{"id":"f3","name":"Mint Chip","title":"Built Puff Bars, Mint Chip","price":36.29,"weight":"1.41oz"},{"id":"f4","name":"Cookie Dough Chunk","title":"Built Puff Bars, Cookie Dough Chunk","price":36.29,"weight":"1.55oz"},{"id":"f5","name":"Peanut Butter Cup","title":"Built Puff Bars, Peanut Butter Cup","price":36.29,"weight":"1.41oz"},{"id":"f6","name":"Coconut Marshmallow","title":"Built Puff Bars, Coconut Marshmallow","price":36.29,"weight":"1.41oz"}],"cmux1uc5n8x":[{"id":"f1","name":"Mango","title":"Solely Organic Fruit Jerky, Mango","price":2.69,"weight":"0.8oz"}],"cmux1xco2d5":[{"id":"f1","name":"Chocolate Chip Cookie Dough","title":"Clif Builders Protein Bars, Chocolate Chip Cookie Dough","price":36.79,"weight":"28.80oz"},{"id":"f2","name":"Chocolate Peanut Butter","title":"Clif Builders Protein Bars, Chocolate Peanut Butter","price":36.79,"weight":"2.4oz"}],"cmwdljkop6a":[{"id":"f1","name":"Sea Salt","title":"Just FreshDirect Organic Roasted Seaweed Snack, Sea Salt","price":3.79,"weight":"0.17oz"},{"id":"f2","name":"Wasabi","title":"Just FreshDirect Organic Roasted Seaweed Snack, Wasabi","price":3.79,"weight":"0.17oz"},{"id":"f3","name":"Sweet Onion","title":"Just FreshDirect Organic Roasted Seaweed Snack, Sweet Onion","price":3.79,"weight":"0.17oz"}],"i124":[{"id":"f1","name":"Sea Minerals","title":"Method Foam Hand Wash, Sea Minerals","price":6.99,"weight":"10fl oz"},{"id":"f2","name":"Sweet Water","title":"Method Foam Hand Wash, Sweet Water","price":6.99,"weight":"10fl oz"}],"i20":[{"id":"f1","name":"Creamy Coconut","title":"Outshine Fruit Bars, Creamy Coconut","price":5.79,"weight":"2.5oz"},{"id":"f2","name":"Watermelon","title":"Outshine Fruit Bars, Watermelon","price":5.79,"weight":"2.4oz"},{"id":"f3","name":"Lime","title":"Outshine Fruit Bars, Lime","price":5.79,"weight":"2.7oz"},{"id":"f4","name":"Mango","title":"Outshine Fruit Bars, Mango","price":5.79,"weight":"14.7fl oz"},{"id":"f5","name":"Strawberry","title":"Outshine Fruit Bars, Strawberry","price":5.79,"weight":"2.7oz"},{"id":"f6","name":"Pineapple","title":"Outshine Fruit Bars, Pineapple","price":5.79,"weight":"14.7fl oz"},{"id":"f7","name":"Cherry Limeade","title":"Outshine Fruit Bars, Cherry Limeade","price":5.79,"weight":"2.9oz"}],"i210":[{"id":"f1","name":"Peanut Butter Cup","title":"Aloha Organic Plant-Based Protein Bar, Peanut Butter Cup","price":35.19,"weight":"1.98oz"},{"id":"f2","name":"Peanut Butter Chocolate Chip","title":"Aloha Organic Plant-Based Protein Bar, Peanut Butter Chocolate Chip","price":35.19,"weight":"1.98oz"},{"id":"f3","name":"Chocolate Chip Cookie Dough","title":"Aloha Organic Plant-Based Protein Bar, Chocolate Chip Cookie Dough","price":35.19,"weight":"1.98oz"},{"id":"f4","name":"Coconut Chocolate Almond","title":"Aloha Organic Plant-Based Protein Bar, Coconut Chocolate Almond","price":35.19,"weight":"1.98oz"},{"id":"f5","name":"Chocolate Caramel Pecan","title":"Aloha Organic Plant-Based Protein Bar, Chocolate Caramel Pecan","price":35.19,"weight":"1.98oz"},{"id":"f6","name":"Vanilla Almond Crunch","title":"Aloha Organic Plant-Based Protein Bar, Vanilla Almond Crunch","price":35.19,"weight":"1.98oz"}],"i216":[{"id":"f1","name":"Chocolate Chip","title":"Clif Energy Bars, Chocolate Chip","price":10.49,"weight":"2.4oz"},{"id":"f2","name":"Chocolate Brownie","title":"Clif Energy Bars, Chocolate Brownie","price":10.49,"weight":"2.4oz"},{"id":"f3","name":"Crunchy Peanut Butter","title":"Clif Energy Bars, Crunchy Peanut Butter","price":10.49,"weight":"2.4oz"}],"i217":[{"id":"f1","name":"Chocolate Chip Cookie Dough","title":"David Protein Bars, Chocolate Chip Cookie Dough","price":46.79,"weight":"2.05oz"},{"id":"f2","name":"Fudge Brownie","title":"David Protein Bars, Fudge Brownie","price":46.79,"weight":"2.05oz"},{"id":"f3","name":"Salted Peanut Butter","title":"David Protein Bars, Salted Peanut Butter","price":46.79,"weight":"2.05oz"},{"id":"f4","name":"Peanut Butter Chocolate Chunk","title":"David Protein Bars, Peanut Butter Chocolate Chunk","price":49.39,"weight":"2.19oz"},{"id":"f5","name":"Blueberry Pie","title":"David Protein Bars, Blueberry Pie","price":49.39,"weight":"2.19oz"}],"i22":[{"id":"f1","name":"Mango Tango","title":"Woodstock Fruit Bars, Mango Tango","price":6.99,"weight":"2.87fl oz"},{"id":"f2","name":"Berry Medley","title":"Woodstock Fruit Bars, Berry Medley","price":6.99,"weight":"2.87fl oz"}],"i229":[{"id":"f1","name":"Apple Pie","title":"Lärabar Fruit & Nut Bars, Apple Pie","price":13.19,"weight":"1.6oz"},{"id":"f2","name":"Cashew Cookie","title":"Lärabar Fruit & Nut Bars, Cashew Cookie","price":13.19,"weight":"1.7oz"},{"id":"f3","name":"Double Chocolate Truffle","title":"Lärabar Fruit & Nut Bars, Double Chocolate Truffle","price":13.19,"weight":"1.6oz"},{"id":"f4","name":"Chocolate Chip Cookie Dough","title":"Lärabar Fruit & Nut Bars, Chocolate Chip Cookie Dough","price":13.19,"weight":"1.6oz"},{"id":"f5","name":"Cherry Pie","title":"Lärabar Fruit & Nut Bars, Cherry Pie","price":13.19,"weight":"1.7oz"},{"id":"f6","name":"Peanut Butter Chocolate Chip","title":"Lärabar Fruit & Nut Bars, Peanut Butter Chocolate Chip","price":13.19,"weight":"1.6oz"}],"i232":[{"id":"f1","name":"Chocolate Chip","title":"Made Good Mornings Soft Baked Oat Bars, Chocolate Chip","price":5.99,"weight":"1.06oz"},{"id":"f2","name":"Blueberry","title":"Made Good Mornings Soft Baked Oat Bars, Blueberry","price":5.99,"weight":"1.06oz"},{"id":"f3","name":"Cinnamon Bun","title":"Made Good Mornings Soft Baked Oat Bars, Cinnamon Bun","price":5.99,"weight":"1.06oz"}],"i238":[{"id":"f1","name":"Chocolate Sea Salt","title":"RXBAR Protein Bars, Chocolate Sea Salt","price":28.99,"weight":"1.83oz"},{"id":"f2","name":"Peanut Butter Chocolate","title":"RXBAR Protein Bars, Peanut Butter Chocolate","price":28.99,"weight":"1.83oz"},{"id":"f3","name":"Blueberry","title":"RXBAR Protein Bars, Blueberry","price":28.99,"weight":"1.83oz"}],"i241":[{"id":"f1","name":"Apple + Mango","title":"That's It Fruit Bars, Apple + Mango","price":21.59,"weight":"1.2oz"},{"id":"f2","name":"Apple + Blueberries","title":"That's It Fruit Bars, Apple + Blueberries","price":21.59,"weight":"1.2oz"},{"id":"f3","name":"Apple + Apricots","title":"That's It Fruit Bars, Apple + Apricots","price":21.59,"weight":"1.2oz"},{"id":"f4","name":"Apple + Cherries","title":"That's It Fruit Bars, Apple + Cherries","price":21.59,"weight":"1.2oz"},{"id":"f5","name":"Apple + Banana","title":"That's It Fruit Bars, Apple + Banana","price":21.59,"weight":"1.2oz"}],"i246":[{"id":"f1","name":"Brownie Crunch","title":"Think! High Protein Bars, Brownie Crunch","price":27.29,"weight":"2.1oz"},{"id":"f2","name":"Chunky Peanut Butter","title":"Think! High Protein Bars, Chunky Peanut Butter","price":27.29,"weight":"2.1oz"},{"id":"f3","name":"Chocolate Fudge","title":"Think! High Protein Bars, Chocolate Fudge","price":27.29,"weight":"2.1oz"},{"id":"f4","name":"Creamy Peanut Butter","title":"Think! High Protein Bars, Creamy Peanut Butter","price":27.29,"weight":"2.1oz"}]};
+// attach the Fresh Direct flavors once (and again after an import), never over flavors you've edited
+async function applyFdFlavors(force){
+  if(!force && await storageGet(FD_FLAVORS_KEY, null)) return 0;
+  let n = 0;
+  allItems.forEach(it => {
+    const f = FD_FLAVORS[it.id];
+    if(!f || itemFlavors(it).length) return;
+    it.flavors = JSON.parse(JSON.stringify(f)); n++;
+  });
+  if(n) await storageSet('all-items', allItems);
+  await storageSet(FD_FLAVORS_KEY, { at: new Date().toISOString(), items: n });
+  return n;
+}
+
+
+// ============ FLAVOR MENU (v6.2.1) ============
+// The flavor picker: the same popover as the gear menus (soft shadow, tail
+// toward the button, spring in). Tap a flavor to add it; tapping outside or
+// scrolling the page closes it.
+function addFlavorPick(it, fid){
+  const st = statuses[it.id]; if(!st) return;
+  if(!Array.isArray(st.flavors)) st.flavors = [];
+  if(st.flavors.some(x => x.id === fid)) return;
+  // the first flavor takes over the quantity you'd already set
+  st.flavors.push({ id: fid, qty: st.flavors.length ? '1' : String(st.qty || 1) });
+  persistCurrent();
+  const row = document.querySelector(`.item-row[data-id="${CSS.escape(it.id)}"]`);
+  if(row) restateRow(row, it.id);
+  renderFab();
+}
+const FlavorMenu = (() => {
+  let cur = null;
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function close(instant){
+    if(!cur) return;
+    const { el, btn } = cur; cur = null;
+    btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on');
+    if(instant || reduce()){ el.remove(); return; }
+    el.classList.remove('show'); setTimeout(() => el.remove(), 220);
+  }
+  function open(btn, it){
+    close(true);
+    const picks = chosenFlavors(it.id), left = itemFlavors(it).filter(f => !picks.some(c => c.id === f.id));
+    if(!left.length) return;
+    const el = document.createElement('div');
+    el.className = 'hist-pop flv-pop';
+    el.innerHTML = `<div class="hp-body"><div class="hp-view" role="menu" aria-label="Flavors">${left.map(f =>
+      `<button type="button" class="hp-opt" role="menuitem" data-fid="${escapeHtml(f.id)}"><span>${escapeHtml(f.name)}</span>${
+        typeof f.price === 'number' && typeof it.price === 'number' && Math.abs(f.price - it.price) > 0.009 ? `<em>$${f.price.toFixed(2)}</em>` : ''}</button>`).join('')}</div></div>`;
+    document.body.appendChild(el);
+    const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const bar = document.getElementById('coBar'), floor = bar && bar.offsetParent ? bar.getBoundingClientRect().top : vh;
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const left0 = Math.min(Math.max(12, r.left), vw - 12 - w);
+    let top, above = false;
+    if(r.bottom + 10 + h <= floor - 8) top = r.bottom + 10;
+    else if(r.top - 10 - h >= 12){ top = r.top - 10 - h; above = true; }
+    else top = Math.max(12, floor - 8 - h);
+    el.style.left = left0 + 'px'; el.style.top = top + 'px';
+    el.classList.toggle('hp-above', above);
+    el.classList.toggle('hp-notail', !above && top !== r.bottom + 10);
+    const tailX = Math.min(r.left + Math.min(r.width / 2, 34), left0 + w - 20);
+    el.style.setProperty('--tail-right', Math.max(14, left0 + w - tailX - 6) + 'px');
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-fid]'); if(!b) return;
+      close(); addFlavorPick(it, b.dataset.fid);
+    });
+    btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
+    cur = { el, btn, id: it.id };
+    requestAnimationFrame(() => el.classList.add('show'));
+  }
+  document.addEventListener('pointerdown', (e) => { if(cur && !cur.el.contains(e.target) && !cur.btn.contains(e.target)) close(); }, true);
+  window.addEventListener('scroll', () => close(), { passive: true });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') close(); });
+  return { toggle: (btn, it) => (cur && cur.btn === btn) ? close() : open(btn, it), close };
+})();
+
 // ============ FRESH DIRECT CATALOG FIX (v6.1, Nov 27 2026) ============
 // Names, regular prices and sizes checked against freshdirect.com. Names are
 // Fresh Direct's exact titles with the size moved into the size fields.
@@ -10184,6 +10404,7 @@ async function performImport(){
   allItems = p.allItems || [];
   await storageSet('all-items', allItems);
   await applyFdCatalogFix(true);            // an older backup gets the Nov 27 Fresh Direct fixes too
+  await applyFdFlavors(true);
   deletedSeedIds = p.deletedSeedIds || [];
   await storageSet('deleted-seed-ids', deletedSeedIds);
   historyLog = p.historyLog || [];
@@ -10311,6 +10532,7 @@ async function init(){
   allItems.forEach(it => { if(!('weight' in it)) it.weight = null; if(!('packCount' in it)) it.packCount = null; if(!('notes' in it)) it.notes = null; if(!('price' in it)) it.price = null; });
   if(!stored) await storageSet('all-items', allItems);
   { const fixed = await applyFdCatalogFix(false); if(fixed) setTimeout(() => showToast(`Updated ${fixed} items to Fresh Direct names, sizes and prices`), 900); }
+  await applyFdFlavors(false);
   historyLog = await storageGet('history-log', []);
   deletedSeedIds = await storageGet('deleted-seed-ids', []);
   categoryOrder = await storageGet('category-order', null);
