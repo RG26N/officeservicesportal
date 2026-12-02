@@ -3613,6 +3613,17 @@
   .ir-flv-add.on{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
   .ir-flv-add.on svg{ color:var(--paper); transform:rotate(45deg); }
 
+
+  /* v6.4 order quantities: flavor + floor */
+  .thresh-target{ margin:0 0 10px; }
+  .thresh-target select{ width:100%; min-height:46px; margin:0; padding:0 40px 0 14px; border:1px solid var(--rule-strong); border-radius:var(--radius-sm);
+    background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center / 16px;
+    color:var(--ink); font-family:var(--font-sans); font-size:15px; font-weight:550; -webkit-appearance:none; appearance:none; }
+  .thresh-scope{ display:grid; grid-template-columns:1fr 1fr; gap:3px; padding:3px; margin:0 0 14px; border-radius:999px; background:var(--paper-alt); }
+  .thresh-scope[hidden], .thresh-target[hidden]{ display:none; }
+  .thresh-scope button{ min-height:38px; margin:0; padding:0 10px; border:none; border-radius:999px; background:transparent; color:var(--muted);
+    font-family:var(--font-sans); font-size:14px; font-weight:600; cursor:pointer; transition:background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+  .thresh-scope button[aria-checked="true"]{ background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
   /* v6.3 per-flavor flags */
   .ir-fflags{ display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; }
   .ir-fflag{ display:inline-flex; align-items:baseline; font-family:var(--font-sans); font-size:12.5px; font-weight:550; line-height:1.3; color:var(--ink-2); }
@@ -4015,6 +4026,11 @@
     <p style="font-size:12px; color:var(--muted); margin:0 0 16px; line-height:1.5;">
       Set the default order quantity for this item when marked LOW or OOS. Values here override the automatic suggestion. Leave blank to fall back to the app's default behavior.
     </p>
+    <div class="thresh-target" id="threshTargetWrap" hidden><select id="threshTarget" aria-label="Item or flavor"></select></div>
+    <div class="thresh-scope" id="threshScope" role="radiogroup" aria-label="Applies to" hidden>
+      <button type="button" role="radio" data-scope="floor" aria-checked="true" id="threshScopeFloor">This floor</button>
+      <button type="button" role="radio" data-scope="all" aria-checked="false">All floors</button>
+    </div>
     <div class="thresh-row">
       <div class="thresh-badge low">LOW</div>
       <div class="thresh-input-wrap">
@@ -4685,7 +4701,7 @@ const FLOORS = ["11","20","24","25","26"];
 const STATUSES = ["out","low","ok","over"];
 const STATUS_LABEL = {out:"Out", low:"Low", ok:"Stocked", over:"Over"};
 const STATUS_STAMP_LABEL = {out:"OUT", low:"LOW", ok:"OK", over:"OVER"};
-const VERSION = "6.3";
+const VERSION = "6.5";
 
 let allItems = [];
 let sessionItems = [];
@@ -6411,7 +6427,8 @@ function openEllipsisMenu(itemId){
   if(hotBtn) hotBtn.setAttribute('aria-checked', isItemHotHere(itemId) ? 'true' : 'false');
   renderEsFlavors(itemId);
   const tl = getItemThreshold(itemId, 'low'), to = getItemThreshold(itemId, 'out');
-  $('#esThresh').textContent = (tl != null || to != null) ? [tl != null ? `Low ${tl}` : '', to != null ? `Out ${to}` : ''].filter(Boolean).join(', ') : '';
+  const byFlavor = it && itemFlavors(it).some(f => getItemThreshold(itemId + FLV_SEP + f.id, 'low') != null || getItemThreshold(itemId + FLV_SEP + f.id, 'out') != null);
+  $('#esThresh').textContent = (tl != null || to != null) ? [tl != null ? `Low ${tl}` : '', to != null ? `Out ${to}` : ''].filter(Boolean).join(', ') : (byFlavor ? 'By flavor' : '');
   const hideLabel = $('#menuHideLabel');
   const hideBtn = $('#menuHideBtn');
   if(hideLabel && hideBtn){
@@ -7383,17 +7400,35 @@ async function resetDotLabels(){
 }
 
 // ============ ORDER THRESHOLDS (modal) ============
-let _threshTargetId = null;
+let _threshTargetId = null, _threshItemId = null, _threshScope = 'all';
+// the inputs show what's stored for the chosen target and scope (blank = falls back)
+function fillThreshInputs(){
+  const e = orderThresholds[_threshTargetId] || {};
+  const src = _threshScope === 'floor' ? ((e.floors || {})[currentFloor] || {}) : e;
+  $('#threshLow').value = (src.low != null && src.low !== '') ? src.low : '';
+  $('#threshOut').value = (src.out != null && src.out !== '') ? src.out : '';
+  $('#threshLow').placeholder = $('#threshOut').placeholder = '—';
+  if(_threshScope === 'floor'){                         // show the all-floors value it falls back to
+    if(threshVal(e, 'low') != null) $('#threshLow').placeholder = String(threshVal(e, 'low'));
+    if(threshVal(e, 'out') != null) $('#threshOut').placeholder = String(threshVal(e, 'out'));
+  }
+  $$('#threshScope [data-scope]').forEach(b => b.setAttribute('aria-checked', b.dataset.scope === _threshScope ? 'true' : 'false'));
+}
 function openThresholdsModal(){
   const id = ellipsisTargetId;
   if(!id) return;
   const it = itemById(id);
   if(!it) return;
-  _threshTargetId = id;
+  _threshItemId = id; _threshTargetId = id;
   $('#thresholdsTitle').textContent = it.name;
-  const cur = orderThresholds[id] || {};
-  $('#threshLow').value = (cur.low != null && cur.low !== '') ? cur.low : '';
-  $('#threshOut').value = (cur.out != null && cur.out !== '') ? cur.out : '';
+  const flv = itemFlavors(it);
+  $('#threshTargetWrap').hidden = !flv.length;
+  $('#threshTarget').innerHTML = `<option value="${escapeHtml(id)}">Whole item</option>` + flv.map(f => `<option value="${escapeHtml(id + FLV_SEP + f.id)}">${escapeHtml(f.name)}</option>`).join('');
+  $('#threshScope').hidden = !currentFloor;
+  if(currentFloor) $('#threshScopeFloor').textContent = 'Floor ' + currentFloor;
+  const e = orderThresholds[id] || {};
+  _threshScope = currentFloor && (e.floors || {})[currentFloor] ? 'floor' : (currentFloor && threshVal(e, 'low') == null && threshVal(e, 'out') == null ? 'floor' : 'all');
+  fillThreshInputs();
   // Compute suggestions from last 5 orders of this item at each status
   renderThreshSuggest('low', $('#threshLowSuggest'));
   renderThreshSuggest('out', $('#threshOutSuggest'));
@@ -7401,7 +7436,7 @@ function openThresholdsModal(){
   $('#thresholdsOverlay').classList.remove('hidden');
 }
 function renderThreshSuggest(status, el){
-  const s = computeSuggestedThreshold(_threshTargetId, status);
+  const s = computeSuggestedThreshold(_threshTargetId, status);   // a flavor key matches its own order lines
   if(!s){
     el.classList.add('empty');
     el.innerHTML = `<span class="val">no data</span><span class="sub">last 5</span>`;
@@ -7416,6 +7451,18 @@ function renderThreshSuggest(status, el){
     if(target){ target.value = s.value; target.focus(); }
   });
 }
+// write {low, out} into the chosen scope; tidy away empty entries
+function putThresh(id, scope, vals){
+  const e = { ...(orderThresholds[id] || {}) };
+  if(scope === 'floor' && currentFloor){
+    const floors = { ...(e.floors || {}) };
+    if(Object.keys(vals).length) floors[currentFloor] = vals; else delete floors[currentFloor];
+    if(Object.keys(floors).length) e.floors = floors; else delete e.floors;
+  } else {
+    delete e.low; delete e.out; Object.assign(e, vals);
+  }
+  if(Object.keys(e).length) orderThresholds[id] = e; else delete orderThresholds[id];
+}
 async function saveThresholds(){
   const id = _threshTargetId;
   if(!id) return;
@@ -7424,15 +7471,10 @@ async function saveThresholds(){
   const entry = {};
   if(low !== '' && !isNaN(parseInt(low, 10))) entry.low = parseInt(low, 10);
   if(out !== '' && !isNaN(parseInt(out, 10))) entry.out = parseInt(out, 10);
-  if(Object.keys(entry).length === 0){
-    // Both blank — remove entry
-    delete orderThresholds[id];
-  } else {
-    orderThresholds[id] = entry;
-  }
+  putThresh(id, _threshScope, entry);              // both blank removes it from that scope
   await storageSet('order-thresholds', orderThresholds);
   $('#thresholdsOverlay').classList.add('hidden');
-  const it = itemById(id);
+  const it = itemById(splitRowId(id)[0]);
   showToast(Object.keys(entry).length === 0
     ? `Thresholds cleared for ${it ? it.name : 'item'}`
     : `Thresholds saved for ${it ? it.name : 'item'}`);
@@ -7440,12 +7482,16 @@ async function saveThresholds(){
 async function clearThresholds(){
   const id = _threshTargetId;
   if(!id) return;
-  delete orderThresholds[id];
+  putThresh(id, _threshScope, {});
   await storageSet('order-thresholds', orderThresholds);
-  $('#threshLow').value = '';
-  $('#threshOut').value = '';
+  fillThreshInputs();
   showToast('Thresholds cleared');
 }
+(function(){
+  const t = document.getElementById('threshTarget'), sc = document.getElementById('threshScope');
+  if(t) t.addEventListener('change', () => { _threshTargetId = t.value; fillThreshInputs(); renderThreshSuggest('low', $('#threshLowSuggest')); renderThreshSuggest('out', $('#threshOutSuggest')); });
+  if(sc) sc.addEventListener('click', (e) => { const b = e.target.closest('[data-scope]'); if(!b) return; _threshScope = b.dataset.scope; fillThreshInputs(); });
+})();
 
 // ============ REQUIRED FLAG ============
 function openRequiredFlagFromEllipsis(){
@@ -7911,13 +7957,20 @@ function suggestedQty(itemId){
 // ============ ORDER THRESHOLDS (per-item, per-status defaults) ============
 // orderThresholds: { [itemId]: { low: number, out: number } }
 // User-set thresholds override the automatic suggestion.
-function getItemThreshold(itemId, status){
-  const entry = orderThresholds[itemId];
-  if(!entry) return null;
-  const v = entry[status];
+// v6.4: an entry can also hold per-floor values ({ low, out, floors: { "24": { low, out } } }),
+// and a flavor has its own entry under "<item id>~<flavor id>". This floor's value wins.
+function threshVal(o, status){
+  if(!o) return null;
+  const v = o[status];
   if(v === '' || v == null) return null;
   const n = parseInt(v, 10);
   return isNaN(n) ? null : n;
+}
+function getItemThreshold(itemId, status){
+  const entry = orderThresholds[itemId];
+  if(!entry) return null;
+  const fl = currentFloor && entry.floors ? threshVal(entry.floors[currentFloor], status) : null;
+  return fl != null ? fl : threshVal(entry, status);
 }
 // Suggested threshold from last 5 orders (any floor) for this item + status.
 function computeSuggestedThreshold(itemId, status){
@@ -9889,6 +9942,103 @@ function renderEsFlavors(id){
   });
 })();
 
+
+// ============ STANDING ORDER, NOV 30 (v6.4) ============
+// From the Fresh Direct recurring item lists read Nov 30, 2026, matched to
+// items / flavors by ID. Each match is marked Required on its floor (left as
+// is if already required there or on all floors) and its standing quantity
+// becomes that floor's Low and Out order quantity. Nothing is unmarked.
+const FD_SO_KEY = 'standing-order-2026-11-30';
+const FD_SO = {"20":[["i183",1],["i159",4],["i185~f1",1],["i185~f2",1],["cmuwwlg16rr",1],["i4",8],["i3",1],["i197~f1",1],["i161",12],["i43~f2",1],["i43~f1",1],["i198",1],["i172",12],["i204",1],["i206",1],["cmrezn9knmy",1],["i45",2],["i46",2],["i47",1],["i50",2],["i52",1],["i56",1],["cmrdvxqsgkz",1],["cms7l6n0hdk",1],["cmvtgjzy4j5",1],["cmrdne0mh69",1],["i175",1],["i11",1],["i213~f1",1],["i213~f2",1],["cmu1fwpb8q1",1],["i225",1],["i227",1],["cmu1fy032hr",1],["i248",1]],"24":[["i178",2],["i183",2],["i182~f3",1],["i25",2],["i1~f1",1],["i29",1],["i159",1],["i185~f2",2],["cmuvswuqhme",4],["cmuwwlg16rr",1],["i4",12],["i3",1],["cmrdmni4f5q",1],["i197~f1",1],["cmsnm4v7nij",1],["i43~f2",1],["i43~f1",1],["i9~f2",1],["i9~f1",1],["i207",1],["i24",7],["i172",6],["i199",1],["cmrf8ap00q6",1],["i203",1],["i204",1],["i19",1],["cmrezn9knmy",1],["i45",2],["i46",1],["i47",2],["i50",2],["i52",2],["i54",1],["cmrdvxqsgkz",2],["cms7l6n0hdk",1],["cmrdne0mh69",1],["i174",1],["i175",1],["i11",1],["cmrf8xadsw",1],["i64",1],["cmvsxnk4fgp",1],["i224",3],["i225",1],["i227",1],["i235~f1",1],["i15~f1",1],["cmuvt2tqme4",1],["i248",2]],"11":[["i178",2],["i180~f1",2],["i183",1],["i182~f3",2],["cmrdljoc91f",1],["i0",1],["i1~f1",2],["i185~f5",1],["i185~f6",1],["i185~f2",3],["i185~f3",1],["cmuzn8fdcr5",1],["i189~f2",1],["i189~f1",1],["i4",12],["i3",1],["cmrdmni4f5q",1],["i194~f1",1],["i197~f1",2],["i43~f2",1],["i43~f1",1],["cmrdn6qokmx",6],["i24",6],["cmsrn0hvuak",1],["i171",2],["i170",1],["i172",6],["i199",1],["i176",2],["i201",1],["cmrf4u0s9kv",1],["i204",2],["i89",1],["i19",1],["cmrezn9knmy",1],["i45",3],["i46",3],["i47",4],["i48",5],["i49",4],["i52",2],["i56",4],["i102",2],["i103",1],["cms7l6n0hdk",1],["cmvtgjzy4j5",1],["cmrdne0mh69",1],["i134",1],["i135",1],["i13~f1",1],["i13~f2",1],["i174",2],["i91",1],["i175",2],["cmuhal8cck8",1],["cmst17bggaj",1],["i224",4],["i225",1],["i69",1],["cmu1g4xfr2c",1],["i15~f1",2],["i74",3],["i77",1],["i240",2],["i78",1],["i244",1],["cmux1129w2j",2]],"25":[["i178",2],["i182~f3",2],["i25",1],["i1~f1",2],["i159",2],["i185~f1",1],["i185~f2",1],["cmuwwlg16rr",1],["i4",8],["i3",1],["i6~f1",1],["i6~f2",1],["i197~f1",1],["i43~f1",1],["i9~f2",1],["cmrirlvwq3b",4],["i9~f1",1],["i198",1],["i12",1],["i202",1],["i89",1],["cmrdw433n68",1],["cmrezn9knmy",2],["i46",1],["i47",2],["i48",1],["i50",2],["i52",1],["i56",2],["i55",1],["i102",1],["cmrdvxqsgkz",1],["cms7l6n0hdk",1],["cmrdne0mh69",1],["i175",1],["i11",1],["i213~f1",1],["i69",1],["i240",1],["cmux1129w2j",1]],"26":[["i178",2],["i180~f1",1],["i182~f2",1],["i182~f3",2],["i1~f1",1],["i190~f1",1],["i190~f2",1],["i190~f3",1],["cmuwwlg16rr",1],["i4",6],["i6~f1",1],["i6~f2",1],["i197~f1",1],["i161",8],["i43~f2",1],["i43~f1",1],["i24",6],["cms7rnkn49s",1],["i12",1],["i176",1],["i204",1],["i205",1],["i46",3],["i47",2],["i48",2],["i49",2],["i52",1],["i56",2],["i102",2],["cmrdvxqsgkz",1],["cms7l6n0hdk",1],["cmrdne0mh69",1],["i13~f1",1],["i174",1],["i175",1],["i11",1],["cmu1fwpb8q1",1],["i223",1],["cmux1uc5n8x~f1",10]]};
+async function applyStandingOrder(force){
+  if(!force && await storageGet(FD_SO_KEY, null)) return null;
+  const exists = (key) => { const [bid, fid] = splitRowId(key), it = allItems.find(x => x.id === bid); return !!it && (!fid || itemFlavors(it).some(f => f.id === fid)); };
+  let marked = 0, already = 0, qtys = 0;
+  Object.entries(FD_SO).forEach(([fl, list]) => list.forEach(([key, qty]) => {
+    if(!exists(key)) return;
+    if((requiredFlags.all || []).includes(key) || (requiredFlags[fl] || []).includes(key)) already++;
+    else { (requiredFlags[fl] || (requiredFlags[fl] = [])).push(key); marked++; }
+    const e = orderThresholds[key] || (orderThresholds[key] = {});
+    e.floors = { ...(e.floors || {}), [fl]: { low: qty, out: qty } };
+    qtys++;
+  }));
+  await storageSet('required-flags', requiredFlags);
+  await storageSet('order-thresholds', orderThresholds);
+  const r = { at: new Date().toISOString(), marked, already, qtys };
+  await storageSet(FD_SO_KEY, r);
+  return r;
+}
+
+
+// ============ STANDING ORDER ADDITIONS, DEC 2 (v6.5) ============
+// The Nov 30 standing order lines that had no item in the app: 9 new items,
+// plus Black Starbucks Nitro and two Sabra Snackers as new flavors of the
+// items already here (whose own product becomes their first flavor, taking
+// its required / hot flags, order quantities and floor marks along). Each
+// is marked Required on its floor with its standing quantity as that floor's
+// Low and Out quantity. Runs once, and again after an import.
+const FD_SO_ADD_KEY = 'standing-order-additions-2026-12-02';
+const FD_SO_NEW = [{"id":"cso1202a","name":"Natural Rocks Spring Water Ice, Cocktail Style Cubes","category":"Freezer Snacks","price":4.49,"weight":"5lbs","packCount":null},{"id":"cso1202b","name":"Breakstone's 2% Small Curd Cottage Cheese","category":"Cheeses","price":5.59,"weight":"4oz","packCount":4},{"id":"cso1202c","name":"Organic Blueberries","category":"Fresh Produce","price":8.99,"weight":"approx. 11oz","packCount":null},{"id":"cso1202d","name":"Organic Blueberries","category":"Fresh Produce","price":12.99,"weight":"approx. 18oz","packCount":null},{"id":"cso1202e","name":"Stacy's Pita Chips, Simply Naked, Single Serving Pack","category":"Chips","price":5.49,"weight":"1oz","packCount":6},{"id":"cso1202f","name":"Silk Almondmilk, Original, Carton","category":"Milk/Creamer","price":null,"weight":"32fl oz","packCount":null},{"id":"cso1202g","name":"Organic Ginger Root","category":"Fresh Produce","price":4.49,"weight":"approx. 6oz","packCount":null},{"id":"cso1202h","name":"Ghirardelli Bite Size Chocolate Minis, Peppermint Bark","category":"Candy","price":null,"weight":"1.7oz","packCount":null},{"id":"cso1202i","name":"Just The Fun Part Bite-Sized Mini Waffle Cones, Dark Chocolate","category":"Candy","price":6.99,"weight":"4.23oz","packCount":null}];
+const FD_SO_CONV = [{"id":"i161","name":"Starbucks Nitro Cold Brew Coffee, Can","own":"Vanilla Sweet Cream","add":[{"id":"f2","name":"Black","title":"Starbucks Nitro Cold Brew Coffee, Black, Can","price":null}]},{"id":"i17","name":"Sabra Snackers, Hummus & Pretzels","own":"Classic","add":[{"id":"f2","name":"Roasted Garlic","title":"Sabra Snackers, Roasted Garlic Hummus & Pretzels","price":null},{"id":"f3","name":"Roasted Red Pepper","title":"Sabra Snackers, Roasted Red Pepper Hummus & Pretzels","price":null}]}];
+const FD_SO_MARKS = {"11":[["cso1202a",1]],"20":[["cso1202b",2],["cso1202c",2]],"24":[["i161~f2",6],["cso1202d",1],["cso1202e",1]],"25":[["cso1202b",1],["cso1202f",1],["cso1202g",1]],"26":[["i17~f2",2],["i17~f3",2],["cso1202h",1],["cso1202i",1]]};
+// whole-item flags, quantities and marks → that item's flavor (its own product)
+async function moveItemToFlavor(id, fid){
+  const key = id + FLV_SEP + fid;
+  [requiredFlags, hotItems].forEach(map => Object.keys(map).forEach(k => {
+    if(!Array.isArray(map[k]) || !map[k].includes(id)) return;
+    map[k] = map[k].filter(x => x !== id); if(!map[k].includes(key)) map[k].push(key);
+  }));
+  const t = orderThresholds[id];
+  if(t){
+    const dst = orderThresholds[key] || (orderThresholds[key] = {});
+    ['low', 'out'].forEach(k => { if(t[k] != null && dst[k] == null) dst[k] = t[k]; });
+    if(t.floors) dst.floors = { ...t.floors, ...(dst.floors || {}) };
+    delete orderThresholds[id];
+  }
+  for(const f of FLOORS){
+    const d = await storageGet(checkKey(f), null);
+    const st = d && d.statuses && d.statuses[id];
+    if(!st || !['out', 'low'].includes(st.status) || (st.flavors && st.flavors.length)) continue;
+    st.flavors = [{ id: fid, qty: String(st.qty || '1') }];
+    await storageSet(checkKey(f), d);
+    if(f === currentFloor) statuses = d.statuses;
+  }
+}
+async function applyStandingOrderAdditions(force){
+  if(!force && await storageGet(FD_SO_ADD_KEY, null)) return null;
+  let added = 0;
+  FD_SO_NEW.forEach(n => {
+    if(allItems.some(x => x.id === n.id)) return;
+    allItems.push({ ...n, vendor: 'Fresh Direct', notes: null, createdAt: Date.now() });
+    added++;
+  });
+  for(const c of FD_SO_CONV){
+    const it = allItems.find(x => x.id === c.id); if(!it) continue;
+    if(!itemFlavors(it).length){
+      it.flavors = [{ id: 'f1', name: c.own, title: it.name, price: typeof it.price === 'number' ? it.price : null, from: it.id }, ...c.add.map(f => ({ ...f }))];
+      it.name = c.name;
+      await moveItemToFlavor(it.id, 'f1');
+    } else if(force && itemFlavors(it).some(f => f.from === it.id)){
+      await moveItemToFlavor(it.id, itemFlavors(it).find(f => f.from === it.id).id);   // after an import re-marked the whole item
+    }
+  }
+  const exists = (key) => { const [bid, fid] = splitRowId(key), it = allItems.find(x => x.id === bid); return !!it && (!fid || itemFlavors(it).some(f => f.id === fid)); };
+  let marked = 0;
+  Object.entries(FD_SO_MARKS).forEach(([fl, list]) => list.forEach(([key, qty]) => {
+    if(!exists(key)) return;
+    if(!(requiredFlags.all || []).includes(key) && !(requiredFlags[fl] || []).includes(key)){ (requiredFlags[fl] || (requiredFlags[fl] = [])).push(key); marked++; }
+    const e = orderThresholds[key] || (orderThresholds[key] = {});
+    e.floors = { ...(e.floors || {}), [fl]: { low: qty, out: qty } };
+  }));
+  await storageSet('all-items', allItems);
+  await storageSet('required-flags', requiredFlags);
+  await storageSet('hot-items', hotItems);
+  await storageSet('order-thresholds', orderThresholds);
+  const r = { at: new Date().toISOString(), added, marked };
+  await storageSet(FD_SO_ADD_KEY, r);
+  return r;
+}
+
 // ============ FLAVOR MENU (v6.2.1) ============
 // The flavor picker: the same popover as the gear menus (soft shadow, tail
 // toward the button, spring in). Tap a flavor to add it; tapping outside or
@@ -9897,8 +10047,9 @@ function addFlavorPick(it, fid){
   const st = statuses[it.id]; if(!st) return;
   if(!Array.isArray(st.flavors)) st.flavors = [];
   if(st.flavors.some(x => x.id === fid)) return;
-  // the first flavor takes over the quantity you'd already set
-  st.flavors.push({ id: fid, qty: st.flavors.length ? '1' : String(st.qty || 1) });
+  // the flavor's own order quantity first; otherwise the first flavor takes over the quantity you'd already set
+  const own = getItemThreshold(it.id + FLV_SEP + fid, st.status);
+  st.flavors.push({ id: fid, qty: own != null ? String(own) : (st.flavors.length ? '1' : String(st.qty || 1)) });
   persistCurrent();
   const row = document.querySelector(`.item-row[data-id="${CSS.escape(it.id)}"]`);
   if(row) restateRow(row, it.id);
@@ -10684,6 +10835,8 @@ async function performImport(){
   // a restored backup may bring Amazon items with it — send them over too
   const movedOnImport = await moveAmazonItemsToLog({ storedOnly:true });
   await applyFlavorMerge(true);             // an older backup gets the like-items merge too
+  await applyStandingOrder(true);           // …and the Nov 30 standing order marks
+  await applyStandingOrderAdditions(true);  // …and the items added for it on Dec 2
   // the floor open in memory is now out of date; reload it from what was
   // just restored so nothing stale can be saved back over it later
   if(currentFloor){
@@ -10780,6 +10933,8 @@ async function init(){
   }
   orderThresholds = await storageGet('order-thresholds', {}) || {};
   { const g = await applyFlavorMerge(false); if(g) setTimeout(() => showToast(`Combined like items into ${g} items with flavors`), 2600); }
+  { const so = await applyStandingOrder(false); if(so && so.marked) setTimeout(() => showToast(`Standing order: ${so.marked} items marked required, quantities set`), 4200); }
+  { const ad = await applyStandingOrderAdditions(false); if(ad && ad.added) setTimeout(() => showToast(`Standing order: added ${ad.added} items + 3 flavors, marked required`), 5800); }
   prefAutoCollapseNew = await storageGet('pref-auto-collapse-new', false);
   prefAutoCollapseAlways = await storageGet('pref-auto-collapse-always', false);
   prefAutoCollapseOnComplete = await storageGet('pref-auto-collapse-on-complete', true);
