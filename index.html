@@ -148,6 +148,11 @@
   #homeScreen.active{ display:flex; animation:screen-in 0.34s cubic-bezier(0.22, 0.9, 0.3, 1); }
   #homeScreen{ min-height:100vh; flex-direction:column;
     padding:0 22px 32px; position:relative; }
+  /* v6.6 snow: a few faint flakes behind the home page, on its own layer */
+  .home-snow{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0;
+    opacity:0; transition:opacity 1.2s var(--ease-out, ease-out); }
+  .home-snow.on{ opacity:1; }
+  #homeScreen > .home-inner{ position:relative; z-index:1; }
   .home-inner{ max-width:520px; width:100%; margin:0 auto; flex:1;
     display:flex; flex-direction:column; justify-content:center;
     padding:56px 0 40px; }
@@ -3624,6 +3629,24 @@
   .thresh-scope button{ min-height:38px; margin:0; padding:0 10px; border:none; border-radius:999px; background:transparent; color:var(--muted);
     font-family:var(--font-sans); font-size:14px; font-weight:600; cursor:pointer; transition:background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
   .thresh-scope button[aria-checked="true"]{ background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+
+  /* v6.7 per-flavor status */
+  .ir-flv{ padding-left:14px !important; gap:4px; }
+  .ir-flv-row{ display:grid !important; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:10px; row-gap:6px; min-height:44px; padding:2px 0; }
+  .ir-flv-row > .ir-step{ grid-column:2; justify-self:end; }
+  .flv-gauge{ display:grid; grid-template-columns:auto auto auto; border:1px solid var(--rule-strong); background:var(--paper-alt); overflow:hidden; }
+  .flv-gauge button{ position:relative; min-height:34px; margin:0; padding:0 9px; border:none; border-right:1px solid var(--rule); background:transparent;
+    font-family:var(--font-mono); font-size:9.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); cursor:pointer;
+    transition:background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); -webkit-tap-highlight-color:transparent; }
+  .flv-gauge button:last-child{ border-right:none; }
+  .flv-gauge button::after{ content:''; position:absolute; inset:-5px 0; }
+  .flv-gauge button.active{ color:var(--paper); }
+  .flv-gauge button[data-flv-s="out"].active{ background:var(--oos); }
+  .flv-gauge button[data-flv-s="low"].active{ background:var(--low); }
+  .flv-gauge button[data-flv-s="ok"].active{ background:var(--stocked); }
+  .ir-flv-row.is-ok .ir-flv-name{ color:var(--muted); }
+  .rw-flv{ margin-top:14px; padding-top:10px; border-top:1px solid var(--rule); text-align:left; }
+  .rw-flv .ir-flv{ padding:0 !important; background:transparent; }
   /* v6.3 per-flavor flags */
   .ir-fflags{ display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; }
   .ir-fflag{ display:inline-flex; align-items:baseline; font-family:var(--font-sans); font-size:12.5px; font-weight:550; line-height:1.3; color:var(--ink-2); }
@@ -3708,6 +3731,7 @@
 
 <!-- HOME -->
 <div class="screen active" id="homeScreen">
+  <canvas class="home-snow" id="homeSnow" aria-hidden="true"></canvas>
   <div class="home-inner">
     <div class="home-logo">
       <img src="data:image/png;base64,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" alt="26N">
@@ -4387,6 +4411,7 @@
     <div class="filter-section">
       <div class="filter-section-title">Animations</div>
       <label class="filter-check"><input type="checkbox" id="prefItemSettle"><span>Item card "settle" animation on status change</span></label>
+      <label class="filter-check"><input type="checkbox" id="prefSnow"><span>Snow on the home page</span></label>
     </div>
     <div class="filter-section">
       <div class="filter-section-title">Mobile gestures</div>
@@ -4526,6 +4551,7 @@
         <div class="rw-name" id="rwName"></div>
         <div class="rw-meta" id="rwMeta"></div>
         <div class="rw-note" id="rwNote"></div>
+        <div class="rw-flv" id="rwFlv" hidden></div>
       </div>
     </div>
     <div class="rw-gauge" id="rwGauge" role="radiogroup" aria-label="Stock status">
@@ -4701,7 +4727,7 @@ const FLOORS = ["11","20","24","25","26"];
 const STATUSES = ["out","low","ok","over"];
 const STATUS_LABEL = {out:"Out", low:"Low", ok:"Stocked", over:"Over"};
 const STATUS_STAMP_LABEL = {out:"OUT", low:"LOW", ok:"OK", over:"OVER"};
-const VERSION = "6.5";
+const VERSION = "6.7";
 
 let allItems = [];
 let sessionItems = [];
@@ -4740,6 +4766,7 @@ let prefStockCountRespectsHidden = false;
 let prefSuggestedQty = true;
 let prefAutoFlagRecurringOOS = true;
 let prefHideThemeToggle = false;
+let prefSnow = true;
 let prefHideVersionStamp = false;
 let prefHideScrollTop = false;      // lived in the Restock log's settings until v5.7
 let accentColor = null; // null = use CSS default
@@ -4955,7 +4982,62 @@ function showScreen(name){
   $$('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(name).classList.add('active');
   applyThemeToggleVisibility();
+  Snow.sync();
 }
+
+// ============ HOME SNOW (v6.6) ============
+// A light snowfall behind the home page: about one flake per 22,000 px² of
+// screen (≈15 on an iPhone), small, faint and slow, drifting side to side.
+// Runs only while Home is showing, the app is in front, the "Snow on the
+// home page" preference is on, and the phone isn't set to reduce motion.
+// Cool grey-blue flakes on the light paper, soft white ones in night mode.
+const Snow = (() => {
+  const cv = document.getElementById('homeSnow');
+  if(!cv) return { sync(){} };
+  const ctx = cv.getContext('2d');
+  const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
+  let flakes = [], raf = 0, last = 0, w = 0, h = 0, dpr = 1, running = false;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function make(top){
+    const z = Math.random();                               // depth: far flakes are smaller, slower, fainter
+    return { x: rnd(0, w), y: top ? rnd(-h, 0) : rnd(0, h), r: 0.7 + z * 1.6, vy: 10 + z * 22,
+             a: 0.22 + z * 0.38, sway: rnd(6, 18), ph: rnd(0, Math.PI * 2), sp: rnd(0.25, 0.6) };
+  }
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(12, Math.min(40, Math.round(w * h / 22000)));
+    while(flakes.length < n) flakes.push(make(false));
+    flakes.length = n;
+  }
+  function frame(t){
+    if(!running) return;
+    const dt = Math.min(0.05, last ? (t - last) / 1000 : 0); last = t;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const rgb = dark ? '255,255,255' : '128,150,178';
+    ctx.clearRect(0, 0, w, h);
+    for(const f of flakes){
+      f.y += f.vy * dt; f.ph += f.sp * dt;
+      if(f.y - f.r > h){ Object.assign(f, make(true)); f.y = -f.r; }
+      const x = f.x + Math.sin(f.ph) * f.sway;
+      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${rgb},${dark ? f.a : f.a * 0.9})`; ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if(running) return; running = true; size(); last = 0; raf = requestAnimationFrame(frame); cv.classList.add('on'); }
+  function stop(){ running = false; cancelAnimationFrame(raf); cv.classList.remove('on'); }
+  function sync(){
+    const want = prefSnow && !reduce.matches && !document.hidden && !!document.querySelector('#homeScreen.active');
+    want ? start() : stop();
+  }
+  window.addEventListener('resize', () => { if(running) size(); });
+  document.addEventListener('visibilitychange', sync);
+  if(reduce.addEventListener) reduce.addEventListener('change', sync);
+  return { sync, get running(){ return running; }, get count(){ return flakes.length; } };
+})();
 
 // Floor picker
 async function openFloorPicker(){
@@ -5199,13 +5281,13 @@ function renderItemRow(it){
              + (isSessionItem(it.id) ? '<span class="ir-tag">Session</span>' : '');
   if(active){
     const flv = itemFlavors(it), picks = chosenFlavors(it.id).filter(c => flv.some(f => f.id === c.id));
-    const canFlavor = flv.length && (active === 'out' || active === 'low');
+    const canFlavor = flv.length && (active === 'out' || active === 'low' || flavorMarks(it.id).length > 0);
     const step = (active === 'out' || active === 'low') && !picks.length
       ? `<div class="ir-step" role="group" aria-label="Quantity"><button type="button" data-ir-qty="-1" aria-label="Fewer">−</button><output>${escapeHtml(String(st.qty || 1))}</output><button type="button" data-ir-qty="1" aria-label="More">+</button></div>` : '';
     row.innerHTML = `<div class="ir-inner">
       <button type="button" class="ir-pill s-${active}" data-ir-undo aria-label="${STATUS_LABEL[active]}, tap to unmark">${STATUS_LABEL[active]}</button>
       <button type="button" class="ir-name-btn" data-ir-open${reqTitle ? ` title="${reqTitle}"` : ''}><span class="ir-name">${name}</span></button>${step}
-    </div>${canFlavor ? flavorBlockHtml(it, flv, picks) : ''}`;
+    </div>${canFlavor ? flavorBlockHtml(it) : ''}`;
   } else {
     const suggestion = suggestedQty(it.id);
     const vendor = it.vendor && !/^fresh\s*direct$/i.test(it.vendor.trim()) ? `<span class="ir-vendor">${escapeHtml(it.vendor)}</span>` : '';
@@ -5247,10 +5329,14 @@ function renderItemRow(it){
       });
       return;
     }
-    const fp = e.target.closest('[data-flv-pick]');
-    if(fp){ e.stopPropagation(); haptic('soft'); addFlavorPick(it, fp.dataset.flvPick); return; }
-    const fo = e.target.closest('[data-flv-open]');
-    if(fo){ e.stopPropagation(); FlavorMenu.toggle(fo, it); return; }
+    const fs = e.target.closest('[data-flv-s]');
+    if(fs){
+      e.stopPropagation();
+      fs.classList.add('active');                         // the choice shows at once
+      haptic(STATUS_HAPTIC[fs.dataset.flvS]);
+      setFlavorStatus(it, fs.closest('[data-fid]').dataset.fid, fs.dataset.flvS);
+      return;
+    }
     const fq = e.target.closest('[data-flv-qty]');
     if(fq){
       e.stopPropagation();
@@ -5289,20 +5375,26 @@ function renderItemRow(it){
   });
   return row;
 }
-function flavorBlockHtml(it, flv, picks){
+const FLV_STATES = ['out', 'low', 'ok'];
+function flavorBlockHtml(it){
+  const st = statuses[it.id] || {};
   const rq = requiredFlavorIds(it.id), ht = hotFlavorIds(it.id);
   const icons = (fid) => (rq.includes(fid) ? IR_STAR : '') + (ht.includes(fid) ? IR_FLAME : '');
-  const lines = picks.map(c => {
-    const f = flv.find(x => x.id === c.id);
-    return `<div class="ir-flv-row" data-fid="${escapeHtml(f.id)}"><span class="ir-flv-name">${icons(f.id)}${escapeHtml(f.name)}</span>
-      <div class="ir-step" role="group" aria-label="${escapeHtml(f.name)} quantity"><button type="button" data-flv-qty="-1" aria-label="Fewer">−</button><output>${escapeHtml(String(c.qty || 1))}</output><button type="button" data-flv-qty="1" aria-label="More">+</button></div>
-      <button type="button" class="ir-flv-del" data-flv-del aria-label="Remove ${escapeHtml(f.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></button></div>`;
+  const marks = new Map(flavorMarks(it.id).map(c => [c.id, c]));
+  // required and hot first, then the rest in order; hidden flavors only if already marked
+  const wt = (f) => (rq.includes(f.id) ? 2 : 0) + (ht.includes(f.id) ? 1 : 0);
+  const hid = new Set(hiddenFlavorIds(it.id));
+  const list = itemFlavors(it).filter(f => !hid.has(f.id) || marks.has(f.id))
+    .map((f, i) => [f, i]).sort((x, y) => wt(y[0]) - wt(x[0]) || x[1] - y[1]).map(x => x[0]);
+  const lines = list.map(f => {
+    const c = marks.get(f.id), cs = c ? flvStatusOf(st, c) : null, ordering = cs === 'out' || cs === 'low';
+    const nm = escapeHtml(f.name);
+    return `<div class="ir-flv-row${cs ? ' is-' + cs : ''}" data-fid="${escapeHtml(f.id)}"><span class="ir-flv-name">${icons(f.id)}${nm}</span>
+      <div class="flv-gauge" role="group" aria-label="${nm}">${FLV_STATES.map(k => `<button type="button" data-flv-s="${k}" class="${cs === k ? 'active' : ''}" aria-pressed="${cs === k}">${STATUS_LABEL[k]}</button>`).join('')}</div>${
+      ordering ? `<div class="ir-step" role="group" aria-label="${nm} quantity"><button type="button" data-flv-qty="-1" aria-label="Fewer">−</button><output>${escapeHtml(String(c.qty || 1))}</output><button type="button" data-flv-qty="1" aria-label="More">+</button></div>` : ''}
+    </div>`;
   }).join('');
-  const left = visibleFlavors(it).filter(f => !picks.some(c => c.id === f.id));
-  const quick = left.filter(f => rq.includes(f.id) || ht.includes(f.id)).map(f =>
-    `<button type="button" class="ir-flv-quick" data-flv-pick="${escapeHtml(f.id)}" aria-label="Add ${escapeHtml(f.name)}">${icons(f.id)}<span>${escapeHtml(f.name)}</span></button>`).join('');
-  const add = left.length ? `<button type="button" class="ir-flv-add" data-flv-open aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>${picks.length ? 'Add another flavor' : 'Choose flavor'}</span></button>` : '';
-  return `<div class="ir-flv">${lines}${quick ? `<div class="ir-flv-quicks">${quick}</div>` : ''}${add}</div>`;
+  return `<div class="ir-flv">${lines}</div>`;
 }
 // keep a row's quantity in step when checkout or the walkthrough changes it
 function refreshRowQty(id){
@@ -5388,7 +5480,7 @@ function setStatus(itemId, categoryName, status){
       }
     }
     statuses[itemId] = { status, qty: seedQty, currentStock: preservedStock };
-    if(cur && Array.isArray(cur.flavors) && cur.flavors.length && (status === 'low' || status === 'out')) statuses[itemId].flavors = cur.flavors;
+    if(cur && Array.isArray(cur.flavors) && cur.flavors.length && (status === 'low' || status === 'out')) statuses[itemId].flavors = cur.flavors.map(c => ({ ...c, status: c.status || cur.status }));
     // Floor checks only store a date, so "last floor logged" is recorded
     // here, at the moment an item is actually marked.
     if(currentFloor){
@@ -5651,8 +5743,9 @@ function buildOrderRows(){
       ? chosenFlavors(it.id).map(c => [c, flv.find(f => f.id === c.id)]).filter(x => x[1]) : [];
     if(picks.length){
       // one line per flavor: its own product, quantity and price
-      picks.forEach(([c, f]) => rows.push({ ...base, id: it.id + FLV_SEP + f.id, baseId: it.id, flavorId: f.id, flavor: f.name,
-        name: flavorTitle(it, f), weight: f.weight || it.weight, price: typeof f.price === 'number' ? f.price : it.price, qty: c.qty || '1' }));
+      picks.forEach(([c, f]) => { const fs = c.status || it.status, fa = actionForStatus(fs);
+        rows.push({ ...base, action: fa.label, tag: fa.tag, status: fs, id: it.id + FLV_SEP + f.id, baseId: it.id, flavorId: f.id, flavor: f.name,
+          name: flavorTitle(it, f), weight: f.weight || it.weight, price: typeof f.price === 'number' ? f.price : it.price, qty: c.qty || '1' }); });
     } else {
       rows.push({ ...base, id: it.id, baseId: it.id, name: it.name, weight: it.weight, price: it.price, qty });
     }
@@ -7693,7 +7786,7 @@ async function performReopen(){
     if(to.fid){
       const cur = restoredStatuses[to.id];
       const st = cur && (rank[cur.status] || 0) >= (rank[e.status] || 0) ? cur : { ...(cur || {}), status: e.status, qty: (cur && cur.qty) || e.qty || '', currentStock: (cur && cur.currentStock) || e.currentStock || '' };
-      st.flavors = [...((cur && cur.flavors) || []).filter(x => x.id !== to.fid), { id: to.fid, qty: String(e.qty || '1') }];
+      st.flavors = [...((cur && cur.flavors) || []).filter(x => x.id !== to.fid), { id: to.fid, status: ['out', 'low'].includes(e.status) ? e.status : 'low', qty: String(e.qty || '1') }];
       restoredStatuses[to.id] = st;
       return;
     }
@@ -8109,6 +8202,7 @@ function openPreferencesModal(){
   $('#prefSuggestedQty').checked = prefSuggestedQty;
   $('#prefAutoFlagRecurringOOS').checked = prefAutoFlagRecurringOOS;
   $('#prefHideThemeToggle').checked = prefHideThemeToggle;
+  $('#prefSnow').checked = prefSnow;
   $('#prefHideVersionStamp').checked = prefHideVersionStamp;
   $('#prefHideScrollTop').checked = prefHideScrollTop;
   $('#settingsOverlay').classList.add('hidden');
@@ -8125,6 +8219,7 @@ async function savePreferences(){
   prefSuggestedQty = $('#prefSuggestedQty').checked;
   prefAutoFlagRecurringOOS = $('#prefAutoFlagRecurringOOS').checked;
   prefHideThemeToggle = $('#prefHideThemeToggle').checked;
+  prefSnow = $('#prefSnow').checked;
   prefHideVersionStamp = $('#prefHideVersionStamp').checked;
   prefHideScrollTop = $('#prefHideScrollTop').checked;
   document.body.classList.toggle('no-scrolltop', prefHideScrollTop);
@@ -8138,6 +8233,8 @@ async function savePreferences(){
   await storageSet('pref-suggested-qty', prefSuggestedQty);
   await storageSet('pref-auto-flag-oos', prefAutoFlagRecurringOOS);
   await storageSet('pref-hide-theme-toggle', prefHideThemeToggle);
+  await storageSet('pref-snow', prefSnow);
+  Snow.sync();
   await storageSet('pref-hide-version-stamp', prefHideVersionStamp);
   await storageSet('pref-hide-scrolltop', prefHideScrollTop);
   applyThemeToggleVisibility();
@@ -8529,7 +8626,11 @@ function renderReqWalk(dir){
     b.setAttribute('aria-checked', on ? 'true' : 'false');
   });
 
-  const needsQty = active === 'out' || active === 'low';
+  // flavors: each gets its own Out / Low / Stocked; their quantities replace the item's
+  const hasFlv = itemFlavors(it).length > 0, showFlv = hasFlv && (active === 'out' || active === 'low' || flavorMarks(it.id).length > 0);
+  $('#rwFlv').hidden = !showFlv;
+  $('#rwFlv').innerHTML = showFlv ? flavorBlockHtml(it) : '';
+  const needsQty = (active === 'out' || active === 'low') && !chosenFlavors(it.id).length;
   $('#rwQty').classList.toggle('rw-off', !needsQty);
   $('#rwQtyInput').value = needsQty ? (st.qty ?? '') : '';
 
@@ -8611,6 +8712,23 @@ function initReqWalk(){
   $('#rwBackBtn').addEventListener('click', () => rwGo(-1));
   $('#rwNextBtn').addEventListener('click', () => rwGo(1));
   $$('#rwGauge button').forEach(b => b.addEventListener('click', () => rwPick(b.dataset.s)));
+  $('#rwFlv').addEventListener('click', (e) => {
+    if(!reqWalk) return;
+    const it = reqWalk.items[reqWalk.i];
+    const fs = e.target.closest('[data-flv-s]'), fq = e.target.closest('[data-flv-qty]');
+    if(fs){
+      clearTimeout(rwAdvanceTimer);
+      haptic(STATUS_HAPTIC[fs.dataset.flvS]);
+      setFlavorStatus(it, fs.closest('[data-fid]').dataset.fid, fs.dataset.flvS);
+      const y = $('#rwStage').scrollTop; renderReqWalk(0); $('#rwStage').scrollTop = y;
+    } else if(fq){
+      const c = chosenFlavors(it.id).find(x => x.id === fq.closest('[data-fid]').dataset.fid);
+      if(!c) return;
+      c.qty = String(Math.max(1, (parseInt(c.qty, 10) || 0) + parseInt(fq.dataset.flvQty, 10)));
+      fq.parentElement.querySelector('output').textContent = c.qty;
+      refreshRowQty(it.id); persistCurrentDebounced(); updateTotalBubble();
+    }
+  });
   $('#rwQtyMinus').addEventListener('click', () => rwSetQty((parseInt($('#rwQtyInput').value, 10) || 0) - 1));
   $('#rwQtyPlus').addEventListener('click', () => rwSetQty((parseInt($('#rwQtyInput').value, 10) || 0) + 1));
   $('#rwQtyInput').addEventListener('change', (e) => rwSetQty(e.target.value));
@@ -9776,7 +9894,43 @@ function itemFlavors(it){ return it && Array.isArray(it.flavors) ? it.flavors : 
 function flavorBaseName(it){ return (it.name || '').replace(/,?\s*any flavou?r\s*$/i, '').trim(); }
 function flavorTitle(it, f){ return f.title || `${flavorBaseName(it)}, ${f.name}`; }
 function splitRowId(id){ id = String(id); const i = id.indexOf(FLV_SEP); return i < 0 ? [id, null] : [id.slice(0, i), id.slice(i + 1)]; }
-function chosenFlavors(id){ const st = statuses[id]; return st && Array.isArray(st.flavors) ? st.flavors : []; }
+// v6.7: statuses[id].flavors = [{ id, status, qty }]. A flavor's own status
+// ('out' | 'low' | 'ok'); older entries without one take the item's.
+// chosenFlavors = the ones being ordered (Out / Low); flavorMarks = every mark.
+const FLV_RANK = { ok:1, over:2, low:3, out:4 };
+function flvStatusOf(st, c){ return c.status || st.status; }
+function chosenFlavors(id){ const st = statuses[id]; return st && Array.isArray(st.flavors) ? st.flavors.filter(c => ['out', 'low'].includes(flvStatusOf(st, c))) : []; }
+function flavorMarks(id){ const st = statuses[id]; return st && Array.isArray(st.flavors) ? st.flavors : []; }
+// a flavor's starting quantity: its own order quantity, then the item's, then 1
+function flvStartQty(it, fid, s){
+  const own = getItemThreshold(it.id + FLV_SEP + fid, s);
+  if(own != null) return String(own);
+  const item = getItemThreshold(it.id, s);
+  return item != null ? String(item) : '1';
+}
+// mark one flavor Out / Low / Stocked; the same again clears it.
+// The item shows the most urgent of its flavors.
+function setFlavorStatus(it, fid, s){
+  let st = statuses[it.id];
+  if(!st){ st = statuses[it.id] = { status: s, qty: '', currentStock: '', byFlavor: true, at: Date.now() }; }
+  if(!Array.isArray(st.flavors)) st.flavors = [];
+  if(!st.flavors.length && !st.byFlavor) st.gaugeStatus = st.status;   // what you gave the whole item, to fall back to
+  st.flavors.forEach(c => { if(!c.status) c.status = ['out', 'low'].includes(st.status) ? st.status : 'low'; });   // write down older picks' status first
+  const c = st.flavors.find(x => x.id === fid);
+  const ordering = s === 'out' || s === 'low';
+  if(c && c.status === s) st.flavors = st.flavors.filter(x => x !== c);
+  else if(c){ c.status = s; c.qty = ordering ? (c.qty || flvStartQty(it, fid, s)) : ''; }
+  else st.flavors.push({ id: fid, status: s, qty: ordering ? flvStartQty(it, fid, s) : '' });
+  if(st.flavors.length) st.status = st.flavors.reduce((a, x) => FLV_RANK[x.status] > FLV_RANK[a] ? x.status : a, 'ok');
+  else if(st.gaugeStatus) st.status = st.gaugeStatus;   // cleared every flavor: back to the whole-item mark
+  else delete statuses[it.id];                         // …or to unmarked if it started from a flavor
+  if(currentFloor){ lastLogged = { floor: currentFloor, at: Date.now() }; storageSet('last-logged', lastLogged); }
+  persistCurrent();
+  const row = document.querySelector(`.item-row[data-id="${CSS.escape(it.id)}"]`);
+  if(row) restateRow(row, it.id);
+  updateCategoryProgress(it.category);
+  renderFab();
+}
 const FD_FLAVORS_KEY = 'flavors-2026-11-27';
 const FD_FLAVORS = {"cmrf5mezr2":[{"id":"f1","name":"Pistachio Chocolate","title":"Mezcla Puff-Crispy Bar, Pistachio Chocolate","price":12.59,"weight":"1.4oz"},{"id":"f2","name":"Frosted Strawberry","title":"Mezcla Puff-Crispy Bar, Frosted Strawberry","price":12.59,"weight":"1.4oz"},{"id":"f3","name":"Peanut Butter Chocolate","title":"Mezcla Puff-Crispy Bar, Peanut Butter Chocolate","price":12.59,"weight":"1.4oz"},{"id":"f4","name":"Maple Blueberry","title":"Mezcla Puff-Crispy Bar, Maple Blueberry","price":12.59,"weight":"1.4oz"},{"id":"f5","name":"Matcha Vanilla","title":"Mezcla Puff-Crispy Bar, Matcha Vanilla","price":12.59,"weight":"1.4oz"}],"cmux1rc4zpe":[{"id":"f1","name":"Churro","title":"Built Puff Bars, Churro","price":36.29,"weight":"1.41oz"},{"id":"f2","name":"Brownie Batter","title":"Built Puff Bars, Brownie Batter","price":36.29,"weight":"1.41oz"},{"id":"f3","name":"Mint Chip","title":"Built Puff Bars, Mint Chip","price":36.29,"weight":"1.41oz"},{"id":"f4","name":"Cookie Dough Chunk","title":"Built Puff Bars, Cookie Dough Chunk","price":36.29,"weight":"1.55oz"},{"id":"f5","name":"Peanut Butter Cup","title":"Built Puff Bars, Peanut Butter Cup","price":36.29,"weight":"1.41oz"},{"id":"f6","name":"Coconut Marshmallow","title":"Built Puff Bars, Coconut Marshmallow","price":36.29,"weight":"1.41oz"}],"cmux1uc5n8x":[{"id":"f1","name":"Mango","title":"Solely Organic Fruit Jerky, Mango","price":2.69,"weight":"0.8oz"}],"cmux1xco2d5":[{"id":"f1","name":"Chocolate Chip Cookie Dough","title":"Clif Builders Protein Bars, Chocolate Chip Cookie Dough","price":36.79,"weight":"28.80oz"},{"id":"f2","name":"Chocolate Peanut Butter","title":"Clif Builders Protein Bars, Chocolate Peanut Butter","price":36.79,"weight":"2.4oz"}],"cmwdljkop6a":[{"id":"f1","name":"Sea Salt","title":"Just FreshDirect Organic Roasted Seaweed Snack, Sea Salt","price":3.79,"weight":"0.17oz"},{"id":"f2","name":"Wasabi","title":"Just FreshDirect Organic Roasted Seaweed Snack, Wasabi","price":3.79,"weight":"0.17oz"},{"id":"f3","name":"Sweet Onion","title":"Just FreshDirect Organic Roasted Seaweed Snack, Sweet Onion","price":3.79,"weight":"0.17oz"}],"i124":[{"id":"f1","name":"Sea Minerals","title":"Method Foam Hand Wash, Sea Minerals","price":6.99,"weight":"10fl oz"},{"id":"f2","name":"Sweet Water","title":"Method Foam Hand Wash, Sweet Water","price":6.99,"weight":"10fl oz"}],"i20":[{"id":"f1","name":"Creamy Coconut","title":"Outshine Fruit Bars, Creamy Coconut","price":5.79,"weight":"2.5oz"},{"id":"f2","name":"Watermelon","title":"Outshine Fruit Bars, Watermelon","price":5.79,"weight":"2.4oz"},{"id":"f3","name":"Lime","title":"Outshine Fruit Bars, Lime","price":5.79,"weight":"2.7oz"},{"id":"f4","name":"Mango","title":"Outshine Fruit Bars, Mango","price":5.79,"weight":"14.7fl oz"},{"id":"f5","name":"Strawberry","title":"Outshine Fruit Bars, Strawberry","price":5.79,"weight":"2.7oz"},{"id":"f6","name":"Pineapple","title":"Outshine Fruit Bars, Pineapple","price":5.79,"weight":"14.7fl oz"},{"id":"f7","name":"Cherry Limeade","title":"Outshine Fruit Bars, Cherry Limeade","price":5.79,"weight":"2.9oz"}],"i210":[{"id":"f1","name":"Peanut Butter Cup","title":"Aloha Organic Plant-Based Protein Bar, Peanut Butter Cup","price":35.19,"weight":"1.98oz"},{"id":"f2","name":"Peanut Butter Chocolate Chip","title":"Aloha Organic Plant-Based Protein Bar, Peanut Butter Chocolate Chip","price":35.19,"weight":"1.98oz"},{"id":"f3","name":"Chocolate Chip Cookie Dough","title":"Aloha Organic Plant-Based Protein Bar, Chocolate Chip Cookie Dough","price":35.19,"weight":"1.98oz"},{"id":"f4","name":"Coconut Chocolate Almond","title":"Aloha Organic Plant-Based Protein Bar, Coconut Chocolate Almond","price":35.19,"weight":"1.98oz"},{"id":"f5","name":"Chocolate Caramel Pecan","title":"Aloha Organic Plant-Based Protein Bar, Chocolate Caramel Pecan","price":35.19,"weight":"1.98oz"},{"id":"f6","name":"Vanilla Almond Crunch","title":"Aloha Organic Plant-Based Protein Bar, Vanilla Almond Crunch","price":35.19,"weight":"1.98oz"}],"i216":[{"id":"f1","name":"Chocolate Chip","title":"Clif Energy Bars, Chocolate Chip","price":10.49,"weight":"2.4oz"},{"id":"f2","name":"Chocolate Brownie","title":"Clif Energy Bars, Chocolate Brownie","price":10.49,"weight":"2.4oz"},{"id":"f3","name":"Crunchy Peanut Butter","title":"Clif Energy Bars, Crunchy Peanut Butter","price":10.49,"weight":"2.4oz"}],"i217":[{"id":"f1","name":"Chocolate Chip Cookie Dough","title":"David Protein Bars, Chocolate Chip Cookie Dough","price":46.79,"weight":"2.05oz"},{"id":"f2","name":"Fudge Brownie","title":"David Protein Bars, Fudge Brownie","price":46.79,"weight":"2.05oz"},{"id":"f3","name":"Salted Peanut Butter","title":"David Protein Bars, Salted Peanut Butter","price":46.79,"weight":"2.05oz"},{"id":"f4","name":"Peanut Butter Chocolate Chunk","title":"David Protein Bars, Peanut Butter Chocolate Chunk","price":49.39,"weight":"2.19oz"},{"id":"f5","name":"Blueberry Pie","title":"David Protein Bars, Blueberry Pie","price":49.39,"weight":"2.19oz"}],"i22":[{"id":"f1","name":"Mango Tango","title":"Woodstock Fruit Bars, Mango Tango","price":6.99,"weight":"2.87fl oz"},{"id":"f2","name":"Berry Medley","title":"Woodstock Fruit Bars, Berry Medley","price":6.99,"weight":"2.87fl oz"}],"i229":[{"id":"f1","name":"Apple Pie","title":"Lärabar Fruit & Nut Bars, Apple Pie","price":13.19,"weight":"1.6oz"},{"id":"f2","name":"Cashew Cookie","title":"Lärabar Fruit & Nut Bars, Cashew Cookie","price":13.19,"weight":"1.7oz"},{"id":"f3","name":"Double Chocolate Truffle","title":"Lärabar Fruit & Nut Bars, Double Chocolate Truffle","price":13.19,"weight":"1.6oz"},{"id":"f4","name":"Chocolate Chip Cookie Dough","title":"Lärabar Fruit & Nut Bars, Chocolate Chip Cookie Dough","price":13.19,"weight":"1.6oz"},{"id":"f5","name":"Cherry Pie","title":"Lärabar Fruit & Nut Bars, Cherry Pie","price":13.19,"weight":"1.7oz"},{"id":"f6","name":"Peanut Butter Chocolate Chip","title":"Lärabar Fruit & Nut Bars, Peanut Butter Chocolate Chip","price":13.19,"weight":"1.6oz"}],"i232":[{"id":"f1","name":"Chocolate Chip","title":"Made Good Mornings Soft Baked Oat Bars, Chocolate Chip","price":5.99,"weight":"1.06oz"},{"id":"f2","name":"Blueberry","title":"Made Good Mornings Soft Baked Oat Bars, Blueberry","price":5.99,"weight":"1.06oz"},{"id":"f3","name":"Cinnamon Bun","title":"Made Good Mornings Soft Baked Oat Bars, Cinnamon Bun","price":5.99,"weight":"1.06oz"}],"i238":[{"id":"f1","name":"Chocolate Sea Salt","title":"RXBAR Protein Bars, Chocolate Sea Salt","price":28.99,"weight":"1.83oz"},{"id":"f2","name":"Peanut Butter Chocolate","title":"RXBAR Protein Bars, Peanut Butter Chocolate","price":28.99,"weight":"1.83oz"},{"id":"f3","name":"Blueberry","title":"RXBAR Protein Bars, Blueberry","price":28.99,"weight":"1.83oz"}],"i241":[{"id":"f1","name":"Apple + Mango","title":"That's It Fruit Bars, Apple + Mango","price":21.59,"weight":"1.2oz"},{"id":"f2","name":"Apple + Blueberries","title":"That's It Fruit Bars, Apple + Blueberries","price":21.59,"weight":"1.2oz"},{"id":"f3","name":"Apple + Apricots","title":"That's It Fruit Bars, Apple + Apricots","price":21.59,"weight":"1.2oz"},{"id":"f4","name":"Apple + Cherries","title":"That's It Fruit Bars, Apple + Cherries","price":21.59,"weight":"1.2oz"},{"id":"f5","name":"Apple + Banana","title":"That's It Fruit Bars, Apple + Banana","price":21.59,"weight":"1.2oz"}],"i246":[{"id":"f1","name":"Brownie Crunch","title":"Think! High Protein Bars, Brownie Crunch","price":27.29,"weight":"2.1oz"},{"id":"f2","name":"Chunky Peanut Butter","title":"Think! High Protein Bars, Chunky Peanut Butter","price":27.29,"weight":"2.1oz"},{"id":"f3","name":"Chocolate Fudge","title":"Think! High Protein Bars, Chocolate Fudge","price":27.29,"weight":"2.1oz"},{"id":"f4","name":"Creamy Peanut Butter","title":"Think! High Protein Bars, Creamy Peanut Butter","price":27.29,"weight":"2.1oz"}]};
 // attach the Fresh Direct flavors once (and again after an import), never over flavors you've edited
@@ -10049,7 +10203,7 @@ function addFlavorPick(it, fid){
   if(st.flavors.some(x => x.id === fid)) return;
   // the flavor's own order quantity first; otherwise the first flavor takes over the quantity you'd already set
   const own = getItemThreshold(it.id + FLV_SEP + fid, st.status);
-  st.flavors.push({ id: fid, qty: own != null ? String(own) : (st.flavors.length ? '1' : String(st.qty || 1)) });
+  st.flavors.push({ id: fid, status: ['out', 'low'].includes(st.status) ? st.status : 'low', qty: own != null ? String(own) : (st.flavors.length ? '1' : String(st.qty || 1)) });
   persistCurrent();
   const row = document.querySelector(`.item-row[data-id="${CSS.escape(it.id)}"]`);
   if(row) restateRow(row, it.id);
@@ -10766,10 +10920,17 @@ async function performImport(){
   };
   try{
   const p = pendingImport;
+  // v6.5.1: each one-time update runs only on a backup made before it existed.
+  // A newer backup already holds its result plus any edits you made since
+  // (an unmarked Required, a changed quantity, a deleted item), so it's left alone.
+  const bver = String(p.version || '0');
+  const older = (v) => { const a = bver.split('.').map(Number), b = v.split('.').map(Number);
+    for(let i = 0; i < Math.max(a.length, b.length); i++){ const x = a[i] || 0, y = b[i] || 0; if(x !== y) return x < y; } return false; };
+  const already = async (key) => window.__storageSetImpl(key, { at: new Date().toISOString(), skipped: 'backup v' + bver + ' already has it' });
   allItems = p.allItems || [];
   await storageSet('all-items', allItems);
-  await applyFdCatalogFix(true);            // an older backup gets the Nov 27 Fresh Direct fixes too
-  await applyFdFlavors(true);
+  if(older('6.1')) await applyFdCatalogFix(true); else await already(FD_CATALOG_FIX_KEY);   // the Nov 27 Fresh Direct fixes
+  if(older('6.2')) await applyFdFlavors(true); else await already(FD_FLAVORS_KEY);
   deletedSeedIds = p.deletedSeedIds || [];
   await storageSet('deleted-seed-ids', deletedSeedIds);
   historyLog = p.historyLog || [];
@@ -10834,9 +10995,9 @@ async function performImport(){
   $('#importConfirmOverlay').classList.add('hidden');
   // a restored backup may bring Amazon items with it — send them over too
   const movedOnImport = await moveAmazonItemsToLog({ storedOnly:true });
-  await applyFlavorMerge(true);             // an older backup gets the like-items merge too
-  await applyStandingOrder(true);           // …and the Nov 30 standing order marks
-  await applyStandingOrderAdditions(true);  // …and the items added for it on Dec 2
+  if(older('6.3')) await applyFlavorMerge(true); else await already(FD_MERGE_KEY);                 // like items → flavors
+  if(older('6.4')) await applyStandingOrder(true); else await already(FD_SO_KEY);                   // Nov 30 standing order marks
+  if(older('6.5')) await applyStandingOrderAdditions(true); else await already(FD_SO_ADD_KEY);      // items added for it on Dec 2
   // the floor open in memory is now out of date; reload it from what was
   // just restored so nothing stale can be saved back over it later
   if(currentFloor){
@@ -10945,6 +11106,8 @@ async function init(){
   prefSuggestedQty = await storageGet('pref-suggested-qty', true);
   prefAutoFlagRecurringOOS = await storageGet('pref-auto-flag-oos', true);
   prefHideThemeToggle = await storageGet('pref-hide-theme-toggle', false);
+  prefSnow = await storageGet('pref-snow', true);
+  Snow.sync();
   prefHideVersionStamp = await storageGet('pref-hide-version-stamp', false);
   checkoutListCollapsed = !!(await storageGet('checkout-list-collapsed', false));
   lastBackupAt = await storageGet('last-backup-at', null);
@@ -11079,7 +11242,7 @@ async function init(){
   $('#guidedDoneBtn').addEventListener('click', () => guidedMarkDone());
   // Preferences (save on change)
   ['#prefAutoCollapseNew','#prefAutoCollapseAlways','#prefAutoCollapseOnComplete','#prefItemSettle','#prefShakeToUndo',
-   '#prefStockCountRespectsHidden','#prefSuggestedQty','#prefAutoFlagRecurringOOS','#prefHideThemeToggle','#prefHideVersionStamp','#prefHideScrollTop'].forEach(sel => {
+   '#prefStockCountRespectsHidden','#prefSuggestedQty','#prefAutoFlagRecurringOOS','#prefHideThemeToggle','#prefSnow','#prefHideVersionStamp','#prefHideScrollTop'].forEach(sel => {
     $(sel).addEventListener('change', savePreferences);
   });
   $('#resetAccentBtn').addEventListener('click', resetAccentColor);
